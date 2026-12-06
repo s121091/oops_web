@@ -5,11 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="COMP3423 HCI 人機互動課程筆記目錄：涵蓋 Lecture 3–7、Tutorial 精華、Last Minute 複習面板與速查筆記。" />
   <title>HCI 互動學習筆記 | oops</title>
-  <link rel="icon" type="image/svg+xml" href="../../assets/images/favicon.svg" />
+  <link rel="icon" type="image/jpeg" href="../../assets/images/favicon.jpg" />
+  <link rel="apple-touch-icon" href="../../assets/images/favicon.jpg" />
   <link rel="stylesheet" href="../../assets/css/styles.css" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="hci-reader.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" /></noscript>
 </head>
-<body>
+<body class="hci-hub-page">
   <a href="#main-content" class="skip-link" data-i18n="skipLink">跳至主要內容</a>
 
   <nav aria-label="主導航">
@@ -30,65 +33,232 @@
     </div>
   </nav>
 
-  <main id="main-content" class="games-container">
-    <a href="../../index.html" class="back-home-btn">
-      <i class="fas fa-arrow-left" aria-hidden="true"></i> <span data-i18n="common.backHome">返回主頁</span>
-    </a>
+  <main id="main-content" class="hci-hub-container">
+    <section class="hci-hub-hero" aria-labelledby="hciHubTitle">
+      <div class="hci-hub-hero-top">
+        <a href="../../index.html" class="back-home-btn" style="margin-bottom: 0;">
+          <i class="fas fa-arrow-left" aria-hidden="true"></i> <span data-i18n="common.backHome">返回主頁</span>
+        </a>
+        <span class="hci-hub-course-pill">
+          <i class="fas fa-book-reader" aria-hidden="true"></i>
+          <span data-i18n="hciHub.coursePill">COMP3423 · Human-Computer Interaction</span>
+        </span>
+      </div>
 
-    <div class="journey-header" style="text-align: left; margin-bottom: 28px;">
-      <h1 data-i18n="hciHub.title">HCI 課程互動筆記</h1>
-      <p class="subtitle" data-i18n="hciHub.subtitle">-- 人機互動核心理論、認知模型與考前視覺化梳理 --</p>
-    </div>
+      <h1 id="hciHubTitle" data-i18n="hciHub.title">HCI 課程互動筆記</h1>
+      <p class="subtitle" data-i18n="hciHub.subtitle">以人機互動理論為主線，涵蓋認知模型、視覺感知、介面排版、對話狀態機與考前視覺化互動自測。</p>
 
-    <div class="hci-grid">
-      <a href="./lecture-03.html" class="hci-card">
-        <h2><i class="fas fa-brain" aria-hidden="true"></i> <span data-i18n="hciHub.n1Title">Lecture 02 / 03</span></h2>
-        <p data-i18n="hciHub.n1Desc">人類資訊處理模型（記憶系統、認知負荷與反應時間）。</p>
-        <div class="play-now-link"><span data-i18n="hciHub.openNote">開啟筆記</span> <i class="fas fa-chevron-right" aria-hidden="true"></i></div>
-      </a>
+      <div class="hci-hub-hero-actions">
+        <a href="./lecture-03.html" class="hci-hub-cta-primary">
+          <span data-i18n="hciHub.startReading">從 Lecture 02/03 開始閱讀</span>
+          <i class="fas fa-arrow-right" aria-hidden="true"></i>
+        </a>
+        <a href="./ultimate-notes.html" class="hci-hub-cta-secondary">
+          <i class="fas fa-search" aria-hidden="true"></i>
+          <span data-i18n="hciHub.quickCheat">考前一頁通速查</span>
+        </a>
+      </div>
+    </section>
 
-      <a href="./lecture-04.html" class="hci-card">
-        <h2><i class="fas fa-bullseye" aria-hidden="true"></i> <span data-i18n="hciHub.n2Title">Lecture 04</span></h2>
-        <p data-i18n="hciHub.n2Desc">問題表徵、動作輸出與 Fitts 定律計算。</p>
-        <div class="play-now-link"><span data-i18n="hciHub.openNote">開啟筆記</span> <i class="fas fa-chevron-right" aria-hidden="true"></i></div>
-      </a>
+    <!-- Track 1: Core Lectures -->
+    <section class="hci-track-section" aria-labelledby="trackLecturesHeading">
+      <div class="hci-track-head">
+        <h2 id="trackLecturesHeading" class="hci-track-title">
+          <span class="hci-track-dot" aria-hidden="true"></span>
+          <span data-i18n="hciHub.trackLectures">核心講座 · Core Lectures</span>
+        </h2>
+        <span class="hci-track-note" data-i18n="hciHub.trackLecturesNote">依教學進度系統化梳理（共 5 講）</span>
+      </div>
 
-      <a href="./lecture-05.html" class="hci-card">
-        <h2><i class="fas fa-eye" aria-hidden="true"></i> <span data-i18n="hciHub.n3Title">Lecture 05</span></h2>
-        <p data-i18n="hciHub.n3Desc">視覺感知、格式塔原則與計算機圖形學基礎。</p>
-        <div class="play-now-link"><span data-i18n="hciHub.openNote">開啟筆記</span> <i class="fas fa-chevron-right" aria-hidden="true"></i></div>
-      </a>
+      <div class="hci-syllabus-grid">
+        <a href="./lecture-03.html" class="hci-note-card">
+          <div>
+            <div class="hci-note-card-top">
+              <span class="hci-note-num">01 / L03</span>
+              <span class="hci-note-kind" data-i18n="hciHub.kindLecture">核心講座</span>
+            </div>
+            <h3><i class="fas fa-brain" aria-hidden="true"></i> <span data-i18n="hciHub.n1Title">Lecture 02 / 03</span></h3>
+            <p data-i18n="hciHub.n1Desc">人類資訊處理模型（HIP）、工作記憶容量限制、認知負荷與問題空間搜尋。</p>
+            <div class="hci-note-topics">
+              <span>HIP Model</span>
+              <span>Working Memory</span>
+              <span>Problem Space</span>
+            </div>
+          </div>
+          <div class="hci-note-cta">
+            <span data-i18n="hciHub.openNote">開啟筆記</span>
+            <i class="fas fa-chevron-right" aria-hidden="true"></i>
+          </div>
+        </a>
 
-      <a href="./lecture-06.html" class="hci-card">
-        <h2><i class="fas fa-align-left" aria-hidden="true"></i> <span data-i18n="hciHub.n4Title">Lecture 06</span></h2>
-        <p data-i18n="hciHub.n4Desc">文本閱讀、語義啟動與介面排版設計。</p>
-        <div class="play-now-link"><span data-i18n="hciHub.openNote">開啟筆記</span> <i class="fas fa-chevron-right" aria-hidden="true"></i></div>
-      </a>
+        <a href="./lecture-04.html" class="hci-note-card">
+          <div>
+            <div class="hci-note-card-top">
+              <span class="hci-note-num">02 / L04</span>
+              <span class="hci-note-kind" data-i18n="hciHub.kindLecture">核心講座</span>
+            </div>
+            <h3><i class="fas fa-bullseye" aria-hidden="true"></i> <span data-i18n="hciHub.n2Title">Lecture 04</span></h3>
+            <p data-i18n="hciHub.n2Desc">問題表徵三層次（Ice Melting）、兩種思維模式、Fitts 定律互動仿真與反應時間。</p>
+            <div class="hci-note-topics">
+              <span>Fitts' Law Lab</span>
+              <span>S-Curve</span>
+              <span>EPP Reaction Time</span>
+            </div>
+          </div>
+          <div class="hci-note-cta">
+            <span data-i18n="hciHub.openNote">開啟筆記</span>
+            <i class="fas fa-chevron-right" aria-hidden="true"></i>
+          </div>
+        </a>
 
-      <a href="./lecture-07.html" class="hci-card">
-        <h2><i class="fas fa-comments" aria-hidden="true"></i> <span data-i18n="hciHub.n5Title">Lecture 07</span></h2>
-        <p data-i18n="hciHub.n5Desc">語言、通訊與對話設計技術。</p>
-        <div class="play-now-link"><span data-i18n="hciHub.openNote">開啟筆記</span> <i class="fas fa-chevron-right" aria-hidden="true"></i></div>
-      </a>
+        <a href="./lecture-05.html" class="hci-note-card">
+          <div>
+            <div class="hci-note-card-top">
+              <span class="hci-note-num">03 / L05</span>
+              <span class="hci-note-kind" data-i18n="hciHub.kindLecture">核心講座</span>
+            </div>
+            <h3><i class="fas fa-eye" aria-hidden="true"></i> <span data-i18n="hciHub.n3Title">Lecture 05</span></h3>
+            <p data-i18n="hciHub.n3Desc">視角定律、赫曼方格與殘像實驗、3D 光流視差、Gestalt 格式塔原則與數據視覺化偏見。</p>
+            <div class="hci-note-topics">
+              <span>Visual Angle</span>
+              <span>Optic Flow Canvas</span>
+              <span>Gestalt SVG</span>
+            </div>
+          </div>
+          <div class="hci-note-cta">
+            <span data-i18n="hciHub.openNote">開啟筆記</span>
+            <i class="fas fa-chevron-right" aria-hidden="true"></i>
+          </div>
+        </a>
 
-      <a href="./tutorial.html" class="hci-card">
-        <h2><i class="fas fa-chalkboard-teacher" aria-hidden="true"></i> <span data-i18n="hciHub.n6Title">Tutorial 精華</span></h2>
-        <p data-i18n="hciHub.n6Desc">Weeks 1–8 去 Figma 純考點互動看板。</p>
-        <div class="play-now-link"><span data-i18n="hciHub.openNote">開啟筆記</span> <i class="fas fa-chevron-right" aria-hidden="true"></i></div>
-      </a>
+        <a href="./lecture-06.html" class="hci-note-card">
+          <div>
+            <div class="hci-note-card-top">
+              <span class="hci-note-num">04 / L06</span>
+              <span class="hci-note-kind" data-i18n="hciHub.kindLecture">核心講座</span>
+            </div>
+            <h3><i class="fas fa-align-left" aria-hidden="true"></i> <span data-i18n="hciHub.n4Title">Lecture 06</span></h3>
+            <p data-i18n="hciHub.n4Desc">閱讀三階段與詞形遮罩、語義啟動（POST / Lock / C）、心智模型與 CRAP 排版設計。</p>
+            <div class="hci-note-topics">
+              <span>Word Shape Lab</span>
+              <span>Semantic Priming</span>
+              <span>CRAP Layout</span>
+            </div>
+          </div>
+          <div class="hci-note-cta">
+            <span data-i18n="hciHub.openNote">開啟筆記</span>
+            <i class="fas fa-chevron-right" aria-hidden="true"></i>
+          </div>
+        </a>
 
-      <a href="./last-minute.html" class="hci-card">
-        <h2><i class="fas fa-bolt" aria-hidden="true"></i> <span data-i18n="hciHub.n7Title">Last Minute 衝刺</span></h2>
-        <p data-i18n="hciHub.n7Desc">Week 1–7 考前終極視覺化互動複習面板。</p>
-        <div class="play-now-link"><span data-i18n="hciHub.openNote">開啟筆記</span> <i class="fas fa-chevron-right" aria-hidden="true"></i></div>
-      </a>
+        <a href="./lecture-07.html" class="hci-note-card">
+          <div>
+            <div class="hci-note-card-top">
+              <span class="hci-note-num">05 / L07</span>
+              <span class="hci-note-kind" data-i18n="hciHub.kindLecture">核心講座</span>
+            </div>
+            <h3><i class="fas fa-comments" aria-hidden="true"></i> <span data-i18n="hciHub.n5Title">Lecture 07</span></h3>
+            <p data-i18n="hciHub.n5Desc">編譯器流水線、對話設計三層次、STN 狀態轉換圖、UML 建模與中文分詞 NLP 實驗。</p>
+            <div class="hci-note-topics">
+              <span>STN Stepper</span>
+              <span>UML Modeling</span>
+              <span>NLP Tokenization</span>
+            </div>
+          </div>
+          <div class="hci-note-cta">
+            <span data-i18n="hciHub.openNote">開啟筆記</span>
+            <i class="fas fa-chevron-right" aria-hidden="true"></i>
+          </div>
+        </a>
+      </div>
+    </section>
 
-      <a href="./ultimate-notes.html" class="hci-card">
-        <h2><i class="fas fa-book-open" aria-hidden="true"></i> <span data-i18n="hciHub.n8Title">Ultimate 速查筆記</span></h2>
-        <p data-i18n="hciHub.n8Desc">Week 1–7 考前終極一頁通速查筆記。</p>
-        <div class="play-now-link"><span data-i18n="hciHub.openNote">開啟筆記</span> <i class="fas fa-chevron-right" aria-hidden="true"></i></div>
-      </a>
-    </div>
+    <!-- Track 2: Tutorials -->
+    <section class="hci-track-section" aria-labelledby="trackTutorialHeading">
+      <div class="hci-track-head">
+        <h2 id="trackTutorialHeading" class="hci-track-title">
+          <span class="hci-track-dot" aria-hidden="true"></span>
+          <span data-i18n="hciHub.trackTutorial">實戰導修 · Tutorials</span>
+        </h2>
+        <span class="hci-track-note" data-i18n="hciHub.trackTutorialNote">Weeks 1–8 去冗餘純考點與標準題庫</span>
+      </div>
+
+      <div class="hci-syllabus-grid cols-1">
+        <a href="./tutorial.html" class="hci-note-card">
+          <div>
+            <div class="hci-note-card-top">
+              <span class="hci-note-num">TUT · W1–W8</span>
+              <span class="hci-note-kind" data-i18n="hciHub.kindTutorial">導修精要</span>
+            </div>
+            <h3><i class="fas fa-chalkboard-teacher" aria-hidden="true"></i> <span data-i18n="hciHub.n6Title">Tutorial 精華 (Weeks 1–8)</span></h3>
+            <p data-i18n="hciHub.n6Desc">整理需求 vs 規格、PACT 框架、Design Thinking、FSM、Login STN 畫法、NLP 解答公式與官方題庫自測。</p>
+            <div class="hci-note-topics">
+              <span>PACT &amp; Maze</span>
+              <span>7 Bad Designs</span>
+              <span>FSM &amp; Login STN</span>
+              <span>Official Quiz Bank</span>
+            </div>
+          </div>
+          <div class="hci-note-cta">
+            <span data-i18n="hciHub.openNote">開啟筆記</span>
+            <i class="fas fa-chevron-right" aria-hidden="true"></i>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Track 3: Exam Sprint -->
+    <section class="hci-track-section" aria-labelledby="trackSprintHeading">
+      <div class="hci-track-head">
+        <h2 id="trackSprintHeading" class="hci-track-title">
+          <span class="hci-track-dot" aria-hidden="true"></span>
+          <span data-i18n="hciHub.trackSprint">考前衝刺 · Exam Sprint &amp; Cheat Sheets</span>
+        </h2>
+        <span class="hci-track-note" data-i18n="hciHub.trackSprintNote">錯題急救、仿真測驗與全文極速檢索</span>
+      </div>
+
+      <div class="hci-syllabus-grid cols-2">
+        <a href="./last-minute.html" class="hci-note-card">
+          <div>
+            <div class="hci-note-card-top">
+              <span class="hci-note-num">SPRINT 01</span>
+              <span class="hci-note-kind" data-i18n="hciHub.kindSprint">考前衝刺</span>
+            </div>
+            <h3><i class="fas fa-bolt" aria-hidden="true"></i> <span data-i18n="hciHub.n7Title">Last Minute 衝刺</span></h3>
+            <p data-i18n="hciHub.n7Desc">Week 1–7 錯題急救卡、HCI 先驅時間軸、Fitts &amp; Gestalt 視覺實驗與考前 3 分鐘互動刷題。</p>
+            <div class="hci-note-topics">
+              <span>錯題急救卡</span>
+              <span>Fitts Arena</span>
+              <span>3-Min Interactive Quiz</span>
+            </div>
+          </div>
+          <div class="hci-note-cta">
+            <span data-i18n="hciHub.openNote">開啟筆記</span>
+            <i class="fas fa-chevron-right" aria-hidden="true"></i>
+          </div>
+        </a>
+
+        <a href="./ultimate-notes.html" class="hci-note-card">
+          <div>
+            <div class="hci-note-card-top">
+              <span class="hci-note-num">SPRINT 02</span>
+              <span class="hci-note-kind" data-i18n="hciHub.kindSprint">考前衝刺</span>
+            </div>
+            <h3><i class="fas fa-book-open" aria-hidden="true"></i> <span data-i18n="hciHub.n8Title">Ultimate 速查筆記</span></h3>
+            <p data-i18n="hciHub.n8Desc">Week 1–7 單頁結構化總覽，內建即時關鍵詞過濾搜尋、模考錯題標記與考場短答萬能公式。</p>
+            <div class="hci-note-topics">
+              <span>Live Search Filter</span>
+              <span>8 Summary Tables</span>
+              <span>Answer Templates</span>
+            </div>
+          </div>
+          <div class="hci-note-cta">
+            <span data-i18n="hciHub.openNote">開啟筆記</span>
+            <i class="fas fa-chevron-right" aria-hidden="true"></i>
+          </div>
+        </a>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -115,6 +285,6 @@
     </div>
   </footer>
 
-  <script src="../../assets/js/main.js"></script>
+  <script src="../../assets/js/main.js" defer></script>
 </body>
 </html>

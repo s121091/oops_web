@@ -123,7 +123,6 @@ button,
 .btn-primary:hover {
   background: var(--primary-hover);
   border-color: var(--primary-hover);
-  transform: translateY(-2px);
 }
 
 .btn-outline {

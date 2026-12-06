@@ -106,13 +106,15 @@ main {
   color: var(--secondary-color);
   text-decoration: none;
   font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 10px;
   margin-bottom: 22px;
-  transition: color var(--transition-speed), transform var(--transition-speed);
+  transition: color var(--transition-speed), background-color var(--transition-speed);
 }
 
 .back-home-btn:hover {
+  background: #FFF7F4;
   color: var(--primary-color);
-  transform: translateX(-4px);
 }
 
 .page-header {
@@ -321,7 +323,6 @@ input[type="range"] {
 
 .btn-primary:hover {
   background: var(--primary-hover);
-  transform: translateY(-2px);
 }
 
 .btn-secondary {

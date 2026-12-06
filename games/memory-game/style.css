@@ -121,12 +121,14 @@ nav {
   text-decoration: none;
   font-weight: 600;
   font-size: 1rem;
-  transition: color var(--transition-speed), transform var(--transition-speed);
+  padding: 6px 12px;
+  border-radius: 10px;
+  transition: color var(--transition-speed), background-color var(--transition-speed);
 }
 
 .back-home-btn:hover {
+  background: #FFF7F4;
   color: var(--primary-color);
-  transform: translateX(-4px);
 }
 
 /* Desktop keeps sidebar on the left via flex-direction: row-reverse (DOM keeps main game first for logical mobile order) */

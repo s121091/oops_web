@@ -170,7 +170,7 @@ nav {
   left: 0;
   width: 100%;
   height: var(--nav-height);
-  padding: 0 5%;
+  padding: 0 max(5%, calc((100% - 1200px) / 2));
   background: rgba(247, 248, 249, 0.88);
   backdrop-filter: blur(var(--blur-value));
   -webkit-backdrop-filter: blur(var(--blur-value));
@@ -208,13 +208,12 @@ nav {
   white-space: nowrap;
   padding: 0.35rem 0.65rem;
   border-radius: 10px;
-  transition: color var(--transition-speed), transform var(--transition-speed), background-color var(--transition-speed);
+  transition: color var(--transition-speed), background-color var(--transition-speed);
 }
 
 .nav-links a:hover {
   color: var(--primary-color);
-  background: rgba(200, 67, 18, 0.06);
-  transform: translateY(-1px);
+  background: var(--primary-light);
 }
 
 .nav-actions {
@@ -271,13 +270,10 @@ nav {
 .hero-section {
   margin-top: var(--nav-height);
   min-height: calc(100vh - var(--nav-height) - 40px);
-  padding: calc(var(--spacing-base) * 2.2) 5%;
+  padding: calc(var(--spacing-base) * 2.2) max(5%, calc((100% - 1200px) / 2));
   display: flex;
   align-items: center;
   gap: calc(var(--spacing-base) * 3.5);
-  max-width: 1320px;
-  margin-left: auto;
-  margin-right: auto;
 }
 
 .left-panel {
@@ -356,12 +352,13 @@ nav {
   background: var(--white);
   text-align: center;
   cursor: default;
-  transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+  transition: background-color var(--transition-speed), color var(--transition-speed), border-color var(--transition-speed);
 }
 
 .tag:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(200, 67, 18, 0.14);
+  background: var(--primary-color);
+  color: var(--white);
+  border-color: var(--primary-color);
 }
 
 /* =========================================
@@ -460,7 +457,15 @@ nav {
 .terminal-btn {
   width: 12px;
   height: 12px;
+  padding: 0;
+  border: none;
   border-radius: 50%;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.terminal-btn:hover {
+  opacity: 0.8;
 }
 
 .terminal-btn.red    { background: #FF5F56; }
@@ -477,6 +482,74 @@ nav {
   padding: 16px 20px;
   font-size: 0.84rem;
   line-height: 1.65;
+  max-height: 290px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  cursor: text;
+}
+
+.terminal-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.terminal-body::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+}
+
+.hackintosh-terminal.is-expanded .terminal-body {
+  max-height: 440px;
+}
+
+.hackintosh-terminal.is-minimized .terminal-body {
+  display: none;
+}
+
+.terminal-output {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.terminal-line {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.term-muted  { color: #94A3B8; }
+.term-accent { color: #FCD34D; font-weight: 700; }
+.term-ok     { color: #4ADE80; }
+.term-err    { color: #FCA5A5; }
+
+.terminal-input-row {
+  display: flex;
+  align-items: center;
+  margin-top: 6px;
+}
+
+.terminal-input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #FFFFFF;
+  font-size: 0.84rem;
+  line-height: 1.65;
+  caret-color: #4ADE80;
+  padding: 0;
+}
+
+.terminal-input::placeholder {
+  color: #6B7280;
+}
+
+.terminal-input:focus-visible {
+  outline: none;
+}
+
+.hackintosh-terminal:has(.terminal-input:focus-visible) {
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.18), var(--shadow-lg);
 }
 
 .prompt {
@@ -524,8 +597,8 @@ nav {
   flex: 1;
   min-width: 0;
   position: relative;
-  overflow: hidden;
-  padding: 6px 0 16px;
+  overflow: visible;
+  padding: 0 0 16px;
 }
 
 .scroll-mask-container {
@@ -539,7 +612,7 @@ nav {
   top: 0;
   right: 0;
   width: 48px;
-  height: calc(100% - 62px);
+  bottom: 54px;
   background: linear-gradient(to right, rgba(247, 248, 249, 0), var(--background-color));
   pointer-events: none;
   z-index: 6;
@@ -557,7 +630,9 @@ nav {
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
-  padding: 10px 6px 22px;
+  scroll-padding-left: 26px;
+  padding: 22px 44px 42px 26px;
+  margin: -22px 0 -24px -26px;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
 }
@@ -576,26 +651,31 @@ nav {
   background: var(--white);
   border-radius: 22px;
   overflow: hidden;
-  box-shadow: var(--shadow-md);
-  border: 1px solid rgba(0, 0, 0, 0.05);
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.06);
+  border: 1.5px solid rgba(0, 0, 0, 0.06);
   scroll-snap-align: start;
-  transition: transform 0.3s var(--transition-smooth), box-shadow 0.3s ease, border-color 0.3s ease;
+  transition: border-color 0.22s ease;
   cursor: pointer;
 }
 
 .scroll-card:hover {
-  transform: translateY(-6px);
-  box-shadow: var(--shadow-lg);
-  border-color: rgba(249, 84, 28, 0.28);
+  border-color: var(--primary-vibrant);
 }
 
 .scroll-card-thumbnail {
   height: 210px;
   flex-shrink: 0;
-  background-size: cover;
-  background-position: center;
   background-color: #EAECEF;
   position: relative;
+  overflow: hidden;
+}
+
+.scroll-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
 }
 
 .card-tag {
@@ -856,14 +936,22 @@ nav {
   width: 260px;
   height: 260px;
   border-radius: var(--global-border-radius);
-  background-size: cover;
-  background-position: center;
   background-color: #333;
   border: none;
+  padding: 0;
+  overflow: hidden;
   box-shadow: 0 15px 35px -5px rgba(0, 0, 0, 0.22);
   transition: all 0.45s var(--transition-smooth);
   cursor: pointer;
   backface-visibility: hidden;
+}
+
+.stack-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
 }
 
 .stack-card.active {
@@ -1038,12 +1126,11 @@ nav {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: transform 0.25s var(--transition-bounce), background-color 0.25s ease;
+  transition: background-color 0.2s ease, color 0.2s ease;
   box-shadow: 0 6px 18px rgba(249, 84, 28, 0.34);
 }
 
 .hero-play-btn:hover {
-  transform: scale(1.08);
   background: var(--primary-vibrant-hover);
 }
 
@@ -1349,7 +1436,6 @@ nav {
 .pro-controls .play-btn-main:hover {
   background: var(--primary-vibrant-hover);
   color: var(--white);
-  transform: scale(1.06);
 }
 
 .pro-controls #pro-like-btn.liked i {
@@ -1888,9 +1974,9 @@ nav {
 }
 
 .ping-refresh-btn:hover {
+  background: var(--primary-light);
   color: var(--primary-color);
-  border-color: var(--primary-color);
-  transform: translateY(-2px);
+  border-color: var(--primary-vibrant);
 }
 
 .link-container {
@@ -1910,20 +1996,18 @@ nav {
   min-height: 112px;
   overflow: hidden;
   cursor: pointer;
-  transition: transform 0.3s var(--transition-bounce), box-shadow 0.3s ease, border-color 0.3s ease;
+  transition: border-color 0.22s ease;
   display: flex;
   align-items: center;
   background:
     radial-gradient(circle at top right, var(--card-bg-tint, rgba(200, 67, 18, 0.08)), transparent 65%),
     var(--white);
-  border: 1px solid rgba(0, 0, 0, 0.06);
+  border: 1.5px solid rgba(0, 0, 0, 0.06);
   box-shadow: var(--shadow-sm);
 }
 
 .link-card:hover {
-  transform: translateY(-5px);
-  box-shadow: var(--shadow-md);
-  border-color: var(--brand-color, var(--primary-color));
+  border-color: var(--brand-color, var(--primary-vibrant));
 }
 
 .link-card h3 {
@@ -1953,7 +2037,7 @@ nav {
 }
 
 .link-card:hover h3 i {
-  transform: scale(1.1) rotate(8deg);
+  background: var(--card-bg-tint, var(--primary-light));
 }
 
 .network-status {
@@ -2001,10 +2085,7 @@ nav {
   display: block;
   margin-top: var(--nav-height);
   min-height: calc(100vh - var(--nav-height) - 240px);
-  padding: calc(var(--spacing-base) * 2) 5%;
-  max-width: 1200px;
-  margin-left: auto;
-  margin-right: auto;
+  padding: calc(var(--spacing-base) * 2) max(5%, calc((100% - 1200px) / 2));
 }
 
 .back-home-btn {
@@ -2014,13 +2095,15 @@ nav {
   color: var(--secondary-color);
   text-decoration: none;
   font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 10px;
   margin-bottom: 28px;
-  transition: color var(--transition-speed), transform var(--transition-speed);
+  transition: color var(--transition-speed), background-color var(--transition-speed);
 }
 
 .back-home-btn:hover {
+  background: var(--primary-light);
   color: var(--primary-color);
-  transform: translateX(-4px);
 }
 
 .games-grid {
@@ -2035,8 +2118,8 @@ nav {
   border-radius: 24px;
   overflow: hidden;
   box-shadow: var(--shadow-sm);
-  border: 1px solid rgba(0, 0, 0, 0.05);
-  transition: transform 0.35s var(--transition-bounce), box-shadow 0.35s ease;
+  border: 1.5px solid rgba(0, 0, 0, 0.06);
+  transition: border-color 0.22s ease;
   display: flex;
   flex-direction: row;
   min-height: 220px;
@@ -2046,8 +2129,7 @@ nav {
 }
 
 .game-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 15px 35px rgba(200, 67, 18, 0.14);
+  border-color: var(--primary-vibrant);
 }
 
 .game-thumbnail {
@@ -2122,20 +2204,18 @@ nav {
   background: var(--white);
   border-radius: 20px;
   padding: 26px;
-  border: 1px solid rgba(0, 0, 0, 0.06);
+  border: 1.5px solid rgba(0, 0, 0, 0.06);
   box-shadow: var(--shadow-sm);
   text-decoration: none;
   color: inherit;
   display: flex;
   flex-direction: column;
   gap: 10px;
-  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  transition: border-color 0.22s ease;
 }
 
 .hci-card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-md);
-  border-color: var(--primary-color);
+  border-color: var(--primary-vibrant);
 }
 
 .hci-card h2 {
@@ -2168,10 +2248,7 @@ main.journey-container {
   display: block;
   margin-top: var(--nav-height);
   min-height: calc(100vh - var(--nav-height) - 100px);
-  padding: calc(var(--spacing-base) * 2) 5%;
-  max-width: 1200px;
-  margin-left: auto;
-  margin-right: auto;
+  padding: calc(var(--spacing-base) * 2) max(5%, calc((100% - 1200px) / 2));
 }
 
 .journey-header {
@@ -2299,12 +2376,12 @@ main.journey-container {
   padding: 12px;
   border-radius: 12px;
   font-weight: 600;
-  transition: background-color var(--transition-speed), transform var(--transition-speed);
+  transition: background-color var(--transition-speed), color var(--transition-speed);
 }
 
 .github-btn:hover {
   background: var(--primary-color);
-  transform: translateY(-2px);
+  color: var(--white);
 }
 
 .story-card h2 {
@@ -2694,15 +2771,17 @@ a.thanks-tag:hover {
   background: linear-gradient(15deg, #1A1E2C, #2D3548);
   color: #CBD5E1;
   margin-top: 64px;
-  padding: 44px 0 36px;
+  padding: 44px max(5%, calc((100% - 1200px) / 2)) 36px;
 }
 
 .footer-container {
   max-width: 1200px;
+  width: 100%;
   margin: 0 auto;
-  padding: 0 5%;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  padding: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
   gap: 36px;
 }
 
@@ -2710,6 +2789,14 @@ a.thanks-tag:hover {
   color: #FDA4AF;
   font-size: 1.12rem;
   margin-bottom: 1rem;
+}
+
+.footer-section:last-child {
+  text-align: right;
+}
+
+.footer-section:last-child .social-links {
+  align-items: flex-end;
 }
 
 .footer-links {
@@ -2722,13 +2809,15 @@ a.thanks-tag:hover {
   color: inherit;
   text-decoration: none;
   display: inline-block;
-  padding: 6px 0;
-  transition: color var(--transition-speed), transform var(--transition-speed);
+  padding: 6px 10px;
+  margin-left: -10px;
+  border-radius: 8px;
+  transition: color var(--transition-speed), background-color var(--transition-speed);
 }
 
 .footer-links a:hover {
   color: #5EEAD4;
-  transform: translateX(6px);
+  background: rgba(94, 234, 212, 0.12);
 }
 
 .social-links {
@@ -2741,7 +2830,7 @@ a.thanks-tag:hover {
   padding: 10px 18px;
   border-radius: 25px;
   border: 1px solid rgba(255, 255, 255, 0.16);
-  transition: border-color var(--transition-speed), transform var(--transition-speed);
+  transition: border-color var(--transition-speed), background-color var(--transition-speed), color var(--transition-speed);
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -2752,7 +2841,8 @@ a.thanks-tag:hover {
 
 .social-links a:hover {
   border-color: #5EEAD4;
-  transform: translateY(-2px);
+  background: rgba(94, 234, 212, 0.14);
+  color: #FFFFFF;
 }
 
 /* =========================================
@@ -2816,6 +2906,12 @@ a.thanks-tag:hover {
     width: 100%;
   }
 
+  .cards-scroll-container {
+    padding: 18px 16px 36px 16px;
+    margin: -18px -16px -20px -16px;
+    scroll-padding-left: 16px;
+  }
+
   .podcast-layout {
     flex-direction: column;
     align-items: center;
@@ -2863,6 +2959,19 @@ a.thanks-tag:hover {
 @media (max-width: 768px) {
   .nav-toggle {
     display: inline-flex;
+  }
+
+  .footer-container {
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .footer-section:last-child {
+    text-align: left;
+  }
+
+  .footer-section:last-child .social-links {
+    align-items: flex-start;
   }
 
   .nav-links {
@@ -2923,6 +3032,10 @@ a.thanks-tag:hover {
   .cards-scroll-container .scroll-card {
     flex: 0 0 min(82vw, 310px);
     height: 360px;
+  }
+
+  .terminal-input {
+    font-size: 16px;
   }
 
   .scroll-card-thumbnail {

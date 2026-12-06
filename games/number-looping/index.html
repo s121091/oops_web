@@ -5,8 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Counter 0→9→0：透過 Start、Resume 與 Stop 按鈕控制 0 至 9 數字圖片自動循環遞增遞減。" />
   <title>Counter 0→9→0 | oops</title>
-  <link rel="icon" type="image/svg+xml" href="../../assets/images/favicon.svg" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="icon" type="image/jpeg" href="../../assets/images/favicon.jpg" />
+  <link rel="apple-touch-icon" href="../../assets/images/favicon.jpg" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" /></noscript>
   <style>
     :root {
       --primary: #D33807;
@@ -156,7 +158,6 @@
       background-color: var(--primary-hover);
       border-color: var(--primary-hover);
       color: #FFFFFF;
-      transform: translateY(-2px);
     }
 
     button:disabled {
