@@ -1,265 +1,449 @@
 {
-    "pageTitle": "oops",
-    "username": "oops",
-    "langSwitch": "中文",
+  "pageTitle": "oops | Personal Site & Lab",
+  "username": "oops",
+  "langSwitch": "中文",
+  "langSwitchAria": "切換至繁體中文",
+  "skipLink": "Skip to main content",
 
-    "nav": {
-        "home": "Profile",
-        "podcast": "Podcast",
-        "tools": "Tools",
-        "projects": "Projects & Essays",
-        "music": "Music"
+  "nav": {
+    "home": "Profile",
+    "projects": "Projects & Essays",
+    "podcast": "Podcast",
+    "music": "Music",
+    "tools": "Tools",
+    "hci": "HCI",
+    "menuOpen": "Open navigation menu",
+    "menuClose": "Close navigation menu"
+  },
+
+  "userTitle": "oops",
+  "userSubtitle": "ISFP-T / Tech Enthusiast",
+
+  "tag": {
+    "hackintosh": "Hackintosh",
+    "opencore": "OpenCore",
+    "diy": "DIY",
+    "programming": "Programming",
+    "webdev": "Web Dev",
+    "photography": "Photography",
+    "design": "Design",
+    "swift": "Swift",
+    "doglover": "Dog lover"
+  },
+
+  "projects": {
+    "title": "Lab & Essays",
+    "statTech": "Tech",
+    "statLaboratory": "Laboratory",
+    "statDesign": "Design",
+    "statLife": "& Life",
+    "terminalUser": "user@hackintosh ~",
+    "terminalNeofetch": "neofetch",
+    "terminalOs": "macOS Sequoia 15.5",
+    "terminalHost": "Hackintosh",
+    "terminalKernel": "OpenCore 0.9.8",
+    "terminalCpu": "Intel Core i7-6700",
+    "terminalGpu": "AMD Radeon RX 6950 XT",
+    "terminalMemory": "16GB DDR5",
+    "creatorBio": "Tinkering never ends; achieving perfect drivers is the greatest satisfaction. Here I document my projects and Hackintosh notes.",
+    "swipeGuide": "Swipe or use controls to explore projects",
+    "nextBtn": "Next",
+    "prevAria": "Previous project",
+    "nextAria": "Next project",
+    "project1Tag": "Story",
+    "project1Title": "My Hackintosh Journey & Configuration Sharing",
+    "project1Desc": "From accidentally wiping Windows to perfect drivers: documenting the Hackintosh journey that led me into programming.",
+    "project2Tag": "iOS",
+    "project2Title": "Carbon Footprint Tracker",
+    "project2Desc": "My first AI-assisted SwiftUI iOS app built through prompt engineering, MVVM architecture, and iterative debugging.",
+    "project3Tag": "FYP",
+    "project3Title": "Reaction Training Game Console",
+    "project3Desc": "An ESP32 physical-button cognitive rehabilitation console with a cloud analytics dashboard for seniors.",
+    "project4Tag": "Devlog",
+    "project4Title": "Genshin UGC Editor Devlog",
+    "project4Desc": "Lessons learned, node-graph challenges, load optimization, and an honest post-mortem from building a training arena.",
+    "project5Tag": "Games",
+    "project5Title": "Mini Games Lab",
+    "project5Desc": "A collection of interactive web mini-games built during coursework. Click to play now!",
+    "project6Tag": "Notes",
+    "project6Title": "HCI Interactive Study Notes",
+    "project6Desc": "Visual interactive summaries covering Human Information Processing, Fitts' Law, perception, and dialogue design."
+  },
+
+  "podcast": {
+    "title": "Podcast",
+    "datePlaceholder": "Loading date...",
+    "titlePlaceholder": "Loading latest episode...",
+    "descPlaceholder": "Fetching latest news stories...",
+    "currentTime": "00:00",
+    "totalTime": "--:--",
+    "playlistHeader": "Episodes List",
+    "playlistLoading": "Loading episodes...",
+    "play": "Play podcast",
+    "pause": "Pause podcast",
+    "toggleDesc": "Expand or collapse episode description",
+    "seekLabel": "Podcast playback progress",
+    "switching": "Switching show...",
+    "noEpisodes": "No episodes available.",
+    "loadError": "Error loading podcast",
+    "loadErrorDesc": "Could not fetch the RSS feed. Please try again later.",
+    "listError": "Failed to load episode list."
+  },
+
+  "music": {
+    "title": "Music",
+    "noSong": "No song selected",
+    "playlistHeader": "Playlist",
+    "sortLabel": "Sort playlist",
+    "sortDefault": "Default Order",
+    "sortAlpha": "A-Z (Title)",
+    "sortArtist": "By Artist",
+    "sortLiked": "❤️ Liked",
+    "noLikedMsg": "No liked songs yet! Click the heart icon to favorite a track.",
+    "modeList": "Play mode: Repeat All",
+    "modeSingle": "Play mode: Repeat One",
+    "modeShuffle": "Play mode: Shuffle",
+    "play": "Play",
+    "pause": "Pause",
+    "prev": "Previous track",
+    "next": "Next track",
+    "like": "Like track",
+    "unlike": "Unlike track",
+    "seekLabel": "Music playback progress",
+    "songs": [
+      {
+        "title": "Radio Wave",
+        "artist": "By The Coast",
+        "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/cf/b6/7c/cfb67c76-5e4b-04e4-7109-68729fc21b4c/859745921435_cover.jpg/632x632bb-60.jpg",
+        "audio": "assets/music/radio-wave.m4a"
+      },
+      {
+        "title": "Blank Space",
+        "artist": "Taylor Swift",
+        "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/db/91/88/db918861-6232-a2d1-16f6-b92f8cb415dc/00602537993772.rgb.jpg/632x632bb.webp",
+        "audio": "assets/music/blank-space.m4a"
+      },
+      {
+        "title": "Everywhere We Go",
+        "artist": "陳冠希、MC仁、廚房仔",
+        "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/11/33/d1/1133d149-ace3-3970-ad99-ffa5077cc43a/19620120727D01_IMAGE.jpg/592x592bf-60.jpg",
+        "audio": "assets/music/everywhere-we-go.m4a"
+      },
+      {
+        "title": "最佳損友",
+        "artist": "陳奕迅",
+        "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/a4/fa/86/a4fa86d6-c23a-c37f-1251-00376ff144cd/00602498378830.rgb.jpg/592x592bf-60.jpg",
+        "audio": "assets/music/zjsy.m4a"
+      },
+      {
+        "title": "畫",
+        "artist": "鄧紫棋",
+        "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/48/74/fe/4874fe6c-d349-36d2-aa5b-d76b5f1f764f/190374733809.jpg/632x632bb-60.jpg",
+        "audio": "assets/music/hua.m4a"
+      },
+      {
+        "title": "逆光白",
+        "artist": "林俊傑",
+        "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/53/01/ca/5301cac3-425e-a155-f471-a341937daf32/4711099723225.jpg/416x416bb.webp",
+        "audio": "assets/music/liv-a-little.m4a"
+      },
+      {
+        "title": "我不曾忘記",
+        "artist": "Yuh_ChiliChili",
+        "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/4b/ad/0e/4bad0ee9-0c07-25ec-d11b-c6a861b03341/193017095494.jpg/592x592bb.webp",
+        "audio": "assets/music/ive-never-forgotten.m4a"
+      },
+      {
+        "title": "讓風告訴你",
+        "artist": "Yuh_ChiliChili",
+        "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/0c/98/30/0c983024-3556-ec38-5473-5fbf55da14c6/193017043648.jpg/592x592bb.webp",
+        "audio": "assets/music/let-the-wind-tell-you.m4a"
+      },
+      {
+        "title": "如果突然想起我",
+        "artist": "Yuh_ChiliChili",
+        "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/38/59/ee/3859ee83-6e26-f1d8-3c4c-28d817d07b64/193017075304.jpg/592x592bb.webp",
+        "audio": "assets/music/if-you-think-of-me.m4a"
+      },
+      {
+        "title": "唯一",
+        "artist": "鄧紫棋",
+        "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/0e/8e/5f/0e8e5f85-b496-d4e4-066e-b92b0e94e0d6/196871486996.jpg/592x592bb.webp",
+        "audio": "assets/music/only-one.m4a"
+      },
+      {
+        "title": "Stay",
+        "artist": "Zedd, Alessia Cara",
+        "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/e5/08/90/e50890a8-205e-a810-dcda-44b614f99f5f/00602557442878.rgb.jpg/592x592bb.webp",
+        "audio": "assets/music/stay.m4a"
+      },
+      {
+        "title": "Sugar",
+        "artist": "Maroon 5",
+        "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/b7/25/76/b72576f1-072e-3da2-60d5-2724a9bccf4a/14UMGIM31673.rgb.jpg/592x592bb.webp",
+        "audio": "assets/music/sugar.m4a"
+      },
+      {
+        "title": "I Really Want to Stay at Your House",
+        "artist": "Samuel Kim, Lorien",
+        "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/16/bb/0c/16bb0cad-ad6c-b0e0-422b-74f8be80ed47/384.jpg/592x592bb.webp",
+        "audio": "assets/music/i-really-want-to-stay-at-your-house.m4a"
+      },
+      {
+        "title": "So Tired",
+        "artist": "Nueki, Tolchonov",
+        "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/f0/c3/5d/f0c35d05-fd45-6dbb-9f8c-434e3e3215e9/197188881757.jpg/592x592bb.webp",
+        "audio": "assets/music/so-tired.m4a"
+      },
+      {
+        "title": "Empty Love",
+        "artist": "Lulleaux",
+        "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/bb/14/cd/bb14cd7e-ff5b-ea74-6e1f-efef735b46d8/8715576192746_cover.jpg/592x592bb.webp",
+        "audio": "assets/music/empty-love.m4a"
+      }
+    ]
+  },
+
+  "tools": {
+    "title": "Tools",
+    "retestNet": "Refresh network info",
+    "retestPing": "Retest Latency",
+    "dashboardTitle": "Network Connection Info",
+    "ipv4": "IPv4: Detecting...",
+    "ipv6": "IPv6: ...",
+    "location": "Country/Region",
+    "asn": "ASN / Organization",
+    "analyzing": "Analyzing...",
+    "ipType": "IP Type",
+    "fraud": "Risk Estimate",
+    "calculating": "Calculating...",
+    "privacy": "Privacy Detection",
+    "vpn": "VPN",
+    "proxy": "Proxy",
+    "tor": "Tor Exit",
+    "relay": "Relay",
+    "hosting": "Hosting",
+    "network": "Network Detection",
+    "serviceType": "Service Type",
+    "detecting": "Detecting...",
+    "anycast": "AnyCast",
+    "mobile": "Mobile Network",
+    "edu": "Education Network",
+    "satellite": "Satellite Network",
+    "linkCloudflare": "CloudFlare IP",
+    "linkGoogle": "Google",
+    "linkGithub": "GitHub",
+    "linkYoutube": "YouTube",
+    "linkBilibili": "Bilibili",
+    "linkChatgpt": "ChatGPT",
+    "linkStatus": "Testing...",
+    "apiError": "⚠️ Unable to fetch network info",
+    "unavailable": "Unavailable",
+    "timeout": "Timeout",
+    "idcTag": "IDC (Datacenter)",
+    "ispTag": "ISP (Residential)",
+    "anycastTag": "Anycast IP",
+    "hostingTag": "Non-native (Hosting)",
+    "nativeTag": "Native IP"
+  },
+
+  "footer": {
+    "copyrightTitle": "Copyright",
+    "copyright": "© 2026 oops. All rights reserved.",
+    "navTitle": "Navigation Links",
+    "navHome": "Home",
+    "navGames": "Mini Games Lab",
+    "navHci": "HCI Notes",
+    "signalTitle": "Signal Tracking",
+    "email": "mail@oops.us.kg",
+    "github": "s121091"
+  },
+
+  "common": {
+    "backHome": "Back to Home",
+    "backGames": "Back to Mini Games Lab",
+    "backHci": "Back to HCI Notes"
+  },
+
+  "fyp": {
+    "backHome": "Back to Home",
+    "title": "Reaction Training Game Console",
+    "subtitle": "-- A Cognitive Rehabilitation Device for the Elderly --",
+    "statusTitle": "Project Status",
+    "statusLabel": "Status:",
+    "statusValue": "✅ Completed (MVP)",
+    "durationLabel": "Duration:",
+    "durationValue": "~ 4 months",
+    "modeLabel": "Development Mode:",
+    "modeValue": "Iterative (MVP → Cloud Integration)",
+    "bottleneckLabel": "Main Bottleneck:",
+    "bottleneckValue": "ESP32 Memory & SPI Driver",
+    "demoBtn": "Watch Project Demo",
+    "techTitle": "Tech Stack",
+    "bgmTitle": "Recommended BGM",
+    "bgmDesc": "Click to play",
+    "s1": {
+      "title": "Why This Project?",
+      "p1": "With the global aging population, cognitive decline and slower reaction times have become serious challenges. According to WHO (2025), the number of people over 60 will double in the coming years, and falls are a leading cause of injury among the elderly, with high medical costs. Traditional rehabilitation methods are often repetitive, boring, or purely touchscreen-based, lacking interactivity and real-time feedback, making it difficult to sustain patient engagement.",
+      "p2": "So we set out to build a dedicated reaction training console tailored for seniors. By combining physical buttons, an intuitive visual interface, and cloud data tracking, we aim to make rehabilitation both engaging and measurable. The device must work offline, have ultra-low latency, be intuitive to operate, and automatically log training data."
     },
-
-    "userTitle": "oops",
-    "userSubtitle": "ISFP-T / Tech Enthusiast",
-
-    "tag": {
-        "hackintosh": "Hackintosh",
-        "opencore": "OpenCore",
-        "diy": "DIY",
-        "programming": "Programming",
-        "webdev": "Web Dev",
-        "photography": "Photography",
-        "design": "Design",
-        "swift": "Swift",
-        "doglover": "Dog lover"
+    "s2": {
+      "title": "How We Achieved It",
+      "h1": "Hardware Design",
+      "p1": "Core: ESP32 microcontroller with a 3.5-inch TFT touchscreen (ILI9341) and a 3x3 matrix keypad. We designed an ergonomic 3D-printed enclosure with large buttons (>1.2 cm diameter) and wide spacing. High-contrast UI and adjustable font sizes ensure readability for users with vision impairment.",
+      "p2": "A non-slip grip on the left side prevents accidental drops, and internal reinforcements prevent deformation from repeated pressing.",
+      "imgcaption": "▲ 3D-printed enclosure",
+      "h2": "Firmware & Game Logic",
+      "p3": "We used FreeRTOS on the ESP32 to handle multi-tasking (input scanning, game logic, UI rendering), keeping button latency below 100ms. Two games are included: a Memory Game (repeat a sequence of lit buttons) and a Counting Game (count shapes and press the corresponding number). Difficulty levels: Easy, Hard, and Auto (dynamically adjusts to performance).",
+      "p4": "All game data (score, reaction time, mode) is stored locally in NVS and automatically syncs to Firebase Realtime Database when Wi-Fi is available.",
+      "h3": "Cloud Dashboard",
+      "p5": "We built a Web Dashboard (React + Chart.js) to visualize training records. Caregivers can view total sessions, highest scores, performance trends, and generate PDF reports. A nursing log is also included for recording observations and suggestions.",
+      "imgcaptionDashboard": "▲ Dashboard overview",
+      "imgcaptionTrend": "▲ Dashboard showing record list and trend chart"
     },
-
-    "podcast": {
-        "title": "Podcast",
-        "datePlaceholder": "Loading date...",
-        "titlePlaceholder": "Loading latest episode...",
-        "descPlaceholder": "Fetching latest news stories...",
-        "currentTime": "00:00",
-        "totalTime": "--:--",
-        "playlistHeader": "Episodes List",
-        "playlistLoading": "Loading episodes..."
+    "s3": {
+      "title": "Testing & Results",
+      "p1": "We conducted thorough unit and system integration tests covering key response, offline storage, Wi-Fi connectivity, and cloud sync. Results show:",
+      "li1": "✅ Button latency consistently under 60ms",
+      "li2": "✅ Offline data is fully preserved and automatically uploaded when reconnected",
+      "li3": "✅ High-contrast mode and large font switch seamlessly",
+      "li4": "✅ Dashboard reflects latest records in real-time",
+      "imgcaption": "▲ Firebase Realtime Database receiving data"
     },
-
-    "tools": {
-        "title": "Tools",
-        "dashboardTitle": "Network Connection Info",
-        "ipv4": "IPv4: Detecting...",
-        "ipv6": "IPv6: ...",
-        "location": "Country/Region",
-        "asn": "ASN / Organization",
-        "analyzing": "Analyzing...",
-        "ipType": "IP Type",
-        "fraud": "Fraud Score",
-        "calculating": "Calculating...",
-        "privacy": "Privacy Detection",
-        "vpn": "VPN",
-        "proxy": "Proxy",
-        "tor": "Tor Exit",
-        "relay": "Relay",
-        "hosting": "Hosting",
-        "network": "Network Detection",
-        "serviceType": "Service Type",
-        "detecting": "Detecting...",
-        "anycast": "AnyCast",
-        "mobile": "Mobile Network",
-        "edu": "Education Network",
-        "satellite": "Satellite Network",
-        "linkCloudflare": "CloudFlare IP",
-        "linkGoogle": "Google",
-        "linkGithub": "GitHub",
-        "linkYoutube": "YouTube",
-        "linkBilibili": "Bilibili",
-        "linkChatgpt": "ChatGPT",
-        "linkStatus": "Testing..."
+    "s4": {
+      "title": "Technical Challenges & Solutions",
+      "h1": "Graphics Library Compatibility & SPI Timing",
+      "p1": "Initial attempts with LVGL and TFT_eSPI failed, causing a white screen. We switched to Adafruit_GFX + Adafruit_ILI9341 and adjusted SPI pins (CS=5, DC=17, RST=16) based on open-source references. We also fixed a deadlock issue caused by FreeRTOS mutex.",
+      "h2": "Non-blocking Delay",
+      "p2": "In the Memory Game, displaying a sequence required delays. Using delay() blocked button scanning. We implemented non-blocking timing with millis(), allowing users to interrupt or exit at any time.",
+      "h3": "Offline Data Serialization",
+      "p3": "ESP32's Preferences library doesn't support struct storage. We serialized game records into a 17-byte buffer, stored via putBytes(), and deserialized on boot, ensuring no data loss during prolonged offline use."
     },
-
-    "projects": {
-        "title": "Lab & Essays (Under Construction🚧)",
-        "statTech": "Tech",
-        "statLaboratory": "Laboratory",
-        "statDesign": "Design",
-        "statLife": "& Life",
-        "terminalUser": "user@hackintosh ~",
-        "terminalNeofetch": "neofetch",
-        "terminalOs": "macOS Sequoia 15.5",
-        "terminalHost": "Hackintosh",
-        "terminalKernel": "OpenCore 0.9.8",
-        "terminalCpu": "Intel Core i7-6700",
-        "terminalGpu": "AMD Radeon RX 6950 XT",
-        "terminalMemory": "16GB DDR5",
-        "creatorBio": "Tinkering never ends; the moment of perfect driver is the greatest satisfaction. Here I record my project development and Hackintosh tinkering notes.",
-        "project1Tag": "Story",
-        "project1Title": "My Hackintosh Journey & Configuration Sharing",
-        "project1Desc": "From accidentally deleting Windows to perfect drivers: documenting the Hackintosh enlightenment journey that led me into programming and tinkering.",
-        "project2Tag": "Games",
-        "project2Title": "Mini Games Lab",
-        "project2Desc": "A collection of fun web mini-games developed in school. Click to play now!"
+    "s5": {
+      "title": "Future Scope",
+      "li1": "Global leaderboard and social features (via Firebase extension)",
+      "li2": "Voice-guided instructions (integrating TTS)",
+      "li3": "Built-in battery for wireless portability",
+      "li4": "Machine learning model for personalized difficulty prediction"
     },
+    "thanksTitle": "Acknowledgements",
+    "thanksText": "Thanks to our supervisor Mr. Sunny Wan, HKU SPACE CC Lab for equipment, all family members who helped test, and the open-source community."
+  },
 
-    "music": {
-        "title": "Music",
-        "songs": [
-            {
-                "title": "Radio Wave",
-                "artist": "By The Coast",
-                "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/cf/b6/7c/cfb67c76-5e4b-04e4-7109-68729fc21b4c/859745921435_cover.jpg/632x632bb-60.jpg",
-                "audio": "assets/Music/Radio Wave.m4a"
-            },
-            {
-                "title": "Blank Space",
-                "artist": "Taylor Swift",
-                "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/db/91/88/db918861-6232-a2d1-16f6-b92f8cb415dc/00602537993772.rgb.jpg/632x632bb.webp",
-                "audio": "assets/Music/Blank Space.m4a"
-            },
-            {
-                "title": "Everywhere We Go",
-                "artist": "陳冠希、MC仁、廚房仔",
-                "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/11/33/d1/1133d149-ace3-3970-ad99-ffa5077cc43a/19620120727D01_IMAGE.jpg/592x592bf-60.jpg",
-                "audio": "assets/Music/Everywhere We Go.m4a"
-            },
-            {
-                "title": "最佳損友",
-                "artist": "陳奕迅",
-                "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/a4/fa/86/a4fa86d6-c23a-c37f-1251-00376ff144cd/00602498378830.rgb.jpg/592x592bf-60.jpg",
-                "audio": "assets/Music/ZJSY.m4a"
-            },
-            {
-                "title": "畫",
-                "artist": "鄧紫棋",
-                "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/48/74/fe/4874fe6c-d349-36d2-aa5b-d76b5f1f764f/190374733809.jpg/632x632bb-60.jpg",
-                "audio": "assets/Music/HUA.m4a"
-            },
-            {
-                "title": "逆光白",
-                "artist": "林俊杰",
-                "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/53/01/ca/5301cac3-425e-a155-f471-a341937daf32/4711099723225.jpg/416x416bb.webp",
-                "audio": "assets/Music/Liv' a Little.m4a"
-            },
-            {
-                "title": "我不曾忘記",
-                "artist": "Yuh_ChiliChili",
-                "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/4b/ad/0e/4bad0ee9-0c07-25ec-d11b-c6a861b03341/193017095494.jpg/592x592bb.webp",
-                "audio": "assets/Music/I've Never Forgotten.m4a"
-            },
-            {
-                "title": "讓風告訴你",
-                "artist": "Yuh_ChiliChili",
-                "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/0c/98/30/0c983024-3556-ec38-5473-5fbf55da14c6/193017043648.jpg/592x592bb.webp",
-                "audio": "assets/Music/Let the Wind Tell You.m4a"
-            },
-            {
-                "title": "如果突然想起我",
-                "artist": "Yuh_ChiliChili",
-                "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/38/59/ee/3859ee83-6e26-f1d8-3c4c-28d817d07b64/193017075304.jpg/592x592bb.webp",
-                "audio": "assets/Music/If You Think of Me.m4a"
-            },
-            {
-                "title": "唯一",
-                "artist": "鄧紫棋",
-                "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/0e/8e/5f/0e8e5f85-b496-d4e4-066e-b92b0e94e0d6/196871486996.jpg/592x592bb.webp",
-                "audio": "assets/Music/Only One.m4a"
-            },
-            {
-                "title": "Stay",
-                "artist": "Zedd, Alessia Cara",
-                "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/e5/08/90/e50890a8-205e-a810-dcda-44b614f99f5f/00602557442878.rgb.jpg/592x592bb.webp",
-                "audio": "assets/Music/Stay.m4a"
-            },
-            {
-                "title": "Sugar",
-                "artist": "Maroon 5",
-                "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/b7/25/76/b72576f1-072e-3da2-60d5-2724a9bccf4a/14UMGIM31673.rgb.jpg/592x592bb.webp",
-                "audio": "assets/Music/Sugar.m4a"
-            },
-            {
-                "title": "I Really Want to Stay at Your House",
-                "artist": "Samyel Kim, Lorien",
-                "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/16/bb/0c/16bb0cad-ad6c-b0e0-422b-74f8be80ed47/384.jpg/592x592bb.webp",
-                "audio": "assets/Music/I Really Want to Stay at Your House.m4a"
-            },
-            {
-                "title": "So Tired",
-                "artist": "Nueki, Tolchonov",
-                "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/f0/c3/5d/f0c35d05-fd45-6dbb-9f8c-434e3e3215e9/197188881757.jpg/592x592bb.webp",
-                "audio": "assets/Music/SO TIRED.m4a"
-            },
-            {
-                "title": "Empty Love",
-                "artist": "Lulleaux",
-                "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/bb/14/cd/bb14cd7e-ff5b-ea74-6e1f-efef735b46d8/8715576192746_cover.jpg/592x592bb.webp",
-                "audio": "assets/Music/Empty Love.m4a"
-            }
-        ]
+  "carbon": {
+    "backHome": "Back to Home",
+    "title": "Carbon Footprint Tracker",
+    "subtitle": "-- An AI-Assisted SwiftUI iOS App --",
+    "statusTitle": "Project Status",
+    "statusLabel": "Status:",
+    "statusValue": "✅ Completed (MVP)",
+    "durationLabel": "Duration:",
+    "durationValue": "~ 2 weeks",
+    "modeLabel": "Development Mode:",
+    "modeValue": "AI-Assisted (Prompt Engineering + Iterative Debugging)",
+    "bottleneckLabel": "Main Bottleneck:",
+    "bottleneckValue": "SwiftUI State Management & Calculation Debugging",
+    "techTitle": "Tech Stack",
+    "bgmTitle": "Recommended BGM",
+    "bgmDesc": "Click to play",
+    "s1": {
+      "title": "Why This Project?",
+      "p1": "Every day we generate carbon emissions from driving, electricity, diet, and shopping—yet most people lack a concrete sense of their environmental impact. Existing carbon calculators are either overly simplified or require dozens of tedious inputs.",
+      "p2": "I wanted to build a simple, intuitive, and responsive iOS app that lets users log daily activities with minimal friction and immediately visualize their footprint through an engaging tree-planting metaphor.",
+      "imgcaption": "▲ App Home Screen: Overview & Activity List"
     },
+    "s2": {
+      "title": "How It Works",
+      "h1": "Core Feature Design",
+      "p1": "Daily activities are grouped into four categories: Transportation, Home Energy, Diet, and Shopping. Users simply pick an activity (e.g., driving a petrol car, running AC, eating red meat) and enter a quantity to calculate emissions automatically.",
+      "p2": "The calculation engine uses Emission Factors (e.g., 0.18 kgCO2e/km for petrol cars, 25 kgCO2e/kg for red meat) and supports eco-friendly modifiers such as local sourcing, organic food, and second-hand purchases.",
+      "h2": "Visual Feedback",
+      "p3": "Beyond raw numbers, the app provides category breakdown cards and a tree-absorption metaphor showing how many trees and photosynthesis days are needed to offset the logged emissions.",
+      "h3": "Technical Architecture",
+      "p4": "Built with SwiftUI using the MVVM pattern (with ActivityStore as the ViewModel). Domain models (ActivityType, ActivityDetail, ActivityRecord) leverage Swift enums and structs for strict type safety and clean testability.",
+      "imgcaption": "▲ Full App Interaction Demo"
+    },
+    "s3": {
+      "title": "AI-Assisted Development Workflow",
+      "p1": "The unique aspect of this project is that all SwiftUI source code was generated with AI assistance, while I acted as Product Manager, Prompt Engineer, and QA Tester.",
+      "li1": "🎯 Designed product requirements and user flows",
+      "li2": "📝 Crafted structured prompts to guide clean MVVM code generation",
+      "li3": "🐛 Iteratively debugged compiler errors, calculation edge cases, and UI glitches",
+      "li4": "🏗️ Governed overall architecture and module integration",
+      "p2": "This process reinforced that a developer's core value lies in problem-solving, architecture, and quality assurance—not just typing syntax."
+    },
+    "s4": {
+      "title": "Testing & Results",
+      "p1": "After multiple rounds of testing and refinement, the MVP runs smoothly with:",
+      "li1": "✅ Carbon emission calculation across 4 categories and dozens of activities",
+      "li2": "✅ Persistent local storage for activity logs",
+      "li3": "✅ Category emission overview and color-coded cards",
+      "li4": "✅ Dynamic tree-offset calculation"
+    },
+    "s5": {
+      "title": "Future Scope",
+      "li1": "Long-term trend charts (line and bar charts)",
+      "li2": "Personalized emission reduction goals and progress tracking",
+      "li3": "Localized grid carbon-intensity factors by region",
+      "li4": "CSV / PDF data export"
+    },
+    "thanksTitle": "Acknowledgements",
+    "thanksText": "Thanks to AI development assistants (ChatGPT / Claude) for code generation and debugging support that enabled rapid MVP delivery."
+  },
 
-    "footer": {
-        "copyrightTitle": "Copyright",
-        "copyright": "© 2026 oops. All rights reserved.",
-        "navTitle": "Navigation Links",
-        "navLink": "To be continued...",
-        "signalTitle": "Signal Tracking",
-        "email": "mail@oops.us.kg",
-        "github": "s121091"
-    },
-    
-    "fyp": {
-        "backHome": "Back to Home",
-        "title": "Reaction Training Game Console",
-        "subtitle": "-- A Cognitive Rehabilitation Device for the Elderly --",
-        "statusTitle": "Project Status",
-        "statusLabel": "Status:",
-        "statusValue": "✅ Completed (MVP)",
-        "durationLabel": "Duration:",
-        "durationValue": "~ 4 months",
-        "modeLabel": "Development Mode:",
-        "modeValue": "Iterative (MVP → Cloud Integration)",
-        "bottleneckLabel": "Main Bottleneck:",
-        "bottleneckValue": "ESP32 Memory & SPI Driver",
-        "techTitle": "Tech Stack",
-        "bgmTitle": "Recommended BGM",
-        "bgmDesc": "Click to play",
-        "s1": {
-            "title": "Why This Project?",
-            "p1": "With the global aging population, cognitive decline and slower reaction times have become serious challenges. According to WHO (2025), the number of people over 60 will double in the coming years, and falls are a leading cause of injury among the elderly, with high medical costs. Traditional rehabilitation methods are often repetitive, boring, or purely touchscreen-based, lacking interactivity and real-time feedback, making it difficult to sustain patient engagement.",
-            "p2": "So we set out to build a dedicated reaction training console tailored for seniors. By combining physical buttons, an intuitive visual interface, and cloud data tracking, we aim to make rehabilitation both engaging and measurable. The device must work offline, have ultra-low latency, be intuitive to operate, and automatically log training data.",
-            "imgcaption": "▲ Elderly user operating the training console"
-        },
-        "s2": {
-            "title": "How We Achieved It",
-            "h1": "Hardware Design",
-            "p1": "Core: ESP32 microcontroller with a 3.5-inch TFT touchscreen (ILI9341) and a 3x3 matrix keypad. We designed an ergonomic 3D-printed enclosure with large buttons (>1.2 cm diameter) and wide spacing. High-contrast UI and adjustable font sizes ensure readability for users with vision impairment.",
-            "p2": "A non-slip grip on the left side prevents accidental drops, and internal reinforcements prevent deformation from repeated pressing.",
-            "imgcaption": "▲ 3D-printed enclosure",
-            "h2": "Firmware & Game Logic",
-            "p3": "We used FreeRTOS on the ESP32 to handle multi-tasking (input scanning, game logic, UI rendering), keeping button latency below 100ms. Two games are included: a Memory Game (repeat a sequence of lit buttons) and a Counting Game (count shapes and press the corresponding number). Difficulty levels: Easy, Hard, and Auto (dynamically adjusts to performance).",
-            "p4": "All game data (score, reaction time, mode) is stored locally in NVS and automatically syncs to Firebase Realtime Database when Wi-Fi is available.",
-            "h3": "Cloud Dashboard",
-            "p5": "We built a Web Dashboard (React + Chart.js) to visualize training records. Caregivers can view total sessions, highest scores, performance trends, and generate PDF reports. A nursing log is also included for recording observations and suggestions.",
-            "imgcaption2": "▲ Dashboard showing record list and trend chart"
-        },
-        "s3": {
-            "title": "Testing & Results",
-            "p1": "We conducted thorough unit and system integration tests covering key response, offline storage, Wi-Fi connectivity, and cloud sync. Results show:",
-            "li1": "✅ Button latency consistently under 60ms",
-            "li2": "✅ Offline data is fully preserved and automatically uploaded when reconnected",
-            "li3": "✅ High-contrast mode and large font switch seamlessly",
-            "li4": "✅ Dashboard reflects latest records in real-time",
-            "imgcaption": "▲ Firebase Realtime Database receiving data"
-        },
-        "s4": {
-            "title": "Technical Challenges & Solutions",
-            "h1": "Graphics Library Compatibility & SPI Timing",
-            "p1": "Initial attempts with LVGL and TFT_eSPI failed, causing a white screen. We switched to Adafruit_GFX + Adafruit_ILI9341 and adjusted SPI pins (CS=5, DC=17, RST=16) based on open-source references. We also fixed a deadlock issue caused by FreeRTOS mutex.",
-            "h2": "Non-blocking Delay",
-            "p2": "In the Memory Game, displaying a sequence required delays. Using `delay()` blocked button scanning. We implemented non-blocking timing with `millis()`, allowing users to interrupt or exit at any time.",
-            "h3": "Offline Data Serialization",
-            "p3": "ESP32's Preferences library doesn't support struct storage. We serialized game records into a 17-byte buffer, stored via `putBytes()`, and deserialized on boot, ensuring no data loss during prolonged offline use."
-        },
-        "s5": {
-            "title": "Future Scope",
-            "li1": "Global leaderboard and social features (via Firebase extension)",
-            "li2": "Voice-guided instructions (integrating TTS)",
-            "li3": "Built-in battery for wireless portability",
-            "li4": "Machine learning model for personalized difficulty prediction"
-        },
-        "thanksTitle": "Acknowledgements",
-        "thanksText": "Thanks to our supervisor Mr. Sunny Wan, HKU SPACE CC Lab for equipment, all family members who helped test, and the open-source community."
-    }
+  "journey": {
+    "title": "My Hackintosh Journey",
+    "subtitle": "-- Tinkering never ends --",
+    "bgmTitle": "Recommended Track",
+    "bgmDesc": "Listen while you read (click to play)",
+    "buildTitle": "Current Build",
+    "githubBtn": "View GitHub Repository",
+    "thanksTitle": "Acknowledgements"
+  },
+
+  "ugc": {
+    "title": "Genshin Training Arena",
+    "subtitle": "-- 千星奇域 (Miliastra Wonderland) Devlog --",
+    "statusTitle": "Project Status",
+    "demoBtn": "Watch Project Demo",
+    "techTitle": "Tech Stack",
+    "bgmTitle": "Recommended BGM",
+    "bgmDesc": "Click to play",
+    "thanksTitle": "Acknowledgements"
+  },
+
+  "gamesHub": {
+    "title": "Mini Games Lab",
+    "enter": "Play Now",
+    "g1Title": "Coin Tossing Lab",
+    "g1Desc": "Explore probability distributions and percentages by configuring toss count and heads probability with live Chart.js curves.",
+    "g2Title": "Random Animal Slideshow",
+    "g2Desc": "Displays six animals in a randomized no-repeat cycle with direct Wikipedia links for educational discovery.",
+    "g3Title": "Counter 0→9→0",
+    "g3Desc": "Control an auto-reversing 0–9 image counter with Start, Resume, and Stop controls demonstrating timer state management.",
+    "g4Title": "Coffee & Tea Memory Game",
+    "g4Desc": "Flip and match coffee & tea cards across Basic (4x4) and Advanced (4x6) modes with a peek helper and interactive coffee bar."
+  },
+
+  "hciHub": {
+    "title": "HCI Interactive Study Notes",
+    "subtitle": "-- Human-Computer Interaction Core Theory, Cognitive Models & Visual Review --",
+    "openNote": "Open Note",
+    "n1Title": "Lecture 02 / 03",
+    "n1Desc": "Human Information Processing: memory systems, cognitive load, and reaction time.",
+    "n2Title": "Lecture 04",
+    "n2Desc": "Problem representation, motor output, and Fitts' Law calculations.",
+    "n3Title": "Lecture 05",
+    "n3Desc": "Visual perception, Gestalt principles, and computer graphics fundamentals.",
+    "n4Title": "Lecture 06",
+    "n4Desc": "Text reading, semantic priming, and UI typography & layout design.",
+    "n5Title": "Lecture 07",
+    "n5Desc": "Language, communication, and dialogue design techniques.",
+    "n6Title": "Tutorial Highlights",
+    "n6Desc": "Weeks 1–8 exam-focused interactive tutorial dashboard.",
+    "n7Title": "Last Minute Review",
+    "n7Desc": "Weeks 1–7 pre-exam interactive visualization review board.",
+    "n8Title": "Ultimate Cheat Sheet",
+    "n8Desc": "Weeks 1–7 all-in-one quick reference sheet."
+  }
 }

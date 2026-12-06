@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="oops 網頁小遊戲實驗室：包含硬幣概率實驗室、隨機動物圖鑒、數字循環計數器與咖啡茶飲記憶翻牌遊戲。" />
+  <title>小遊戲實驗室 | oops</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg" />
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link" data-i18n="skipLink">跳至主要內容</a>
+
+  <nav aria-label="主導航">
+    <a href="../index.html" class="username" data-i18n="username">oops</a>
+    <div id="primaryNavLinks" class="nav-links">
+      <a href="../index.html#Ps" data-i18n="nav.home">個人卡片</a>
+      <a href="../index.html#Projects" data-i18n="nav.projects">項目&amp;隨筆</a>
+      <a href="../index.html#PodcastHero" data-i18n="nav.podcast">播客</a>
+      <a href="../index.html#Music" data-i18n="nav.music">音樂</a>
+      <a href="../index.html#Link" data-i18n="nav.tools">實用工具</a>
+      <a href="../notes/hci/index.html" data-i18n="nav.hci">HCI</a>
+    </div>
+    <div class="nav-actions">
+      <button type="button" class="lang-switch" data-action="toggle-lang" data-i18n="langSwitch" aria-label="Switch to English">EN</button>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primaryNavLinks" aria-label="開啟導航選單">
+        <i class="fas fa-bars" aria-hidden="true"></i>
+      </button>
+    </div>
+  </nav>
+
+  <main id="main-content" class="games-container">
+    <a href="../index.html" class="back-home-btn">
+      <i class="fas fa-arrow-left" aria-hidden="true"></i> <span data-i18n="common.backHome">返回主頁</span>
+    </a>
+
+    <div class="section-header">
+      <h1 class="section-title">
+        <span data-i18n="gamesHub.title">網頁小遊戲實驗室</span>
+        <span class="rocket-icon" aria-hidden="true">🎮</span>
+      </h1>
+    </div>
+
+    <div class="games-grid">
+      <a href="./coin-tossing/index.html" class="game-card">
+        <div class="game-thumbnail" style="background-image: url('./coin-tossing/preview.jpg')">
+          <div class="game-tags">
+            <span class="game-inner-tag">概率模擬</span>
+            <span class="game-inner-tag">硬幣投擲</span>
+            <span class="game-inner-tag">統計可視化</span>
+          </div>
+        </div>
+        <div class="game-card-content">
+          <h2 data-i18n="gamesHub.g1Title">Coin Tossing Lab</h2>
+          <p data-i18n="gamesHub.g1Desc">通過設定投擲次數和正面概率，直觀展示隨機結果的分布與百分比，適合概率教學與自主探索。</p>
+          <div class="play-now-link"><span data-i18n="gamesHub.enter">進入遊戲</span> <i class="fas fa-chevron-right" aria-hidden="true"></i></div>
+        </div>
+      </a>
+
+      <a href="./random-animals/index.html" class="game-card">
+        <div class="game-thumbnail" style="background-image: url('./random-animals/preview.jpg')">
+          <div class="game-tags">
+            <span class="game-inner-tag">隨機展示</span>
+            <span class="game-inner-tag">動物圖鑒</span>
+            <span class="game-inner-tag">無重複輪播</span>
+          </div>
+        </div>
+        <div class="game-card-content">
+          <h2 data-i18n="gamesHub.g2Title">Random Animal Slideshow</h2>
+          <p data-i18n="gamesHub.g2Desc">採用「不重複」規則，隨機展示六種可愛動物，每輪全部出現一次。點擊描述按鈕可跳轉維基百科，寓教於樂。</p>
+          <div class="play-now-link"><span data-i18n="gamesHub.enter">進入遊戲</span> <i class="fas fa-chevron-right" aria-hidden="true"></i></div>
+        </div>
+      </a>
+
+      <a href="./number-looping/index.html" class="game-card">
+        <div class="game-thumbnail" style="background-image: url('./number-looping/preview.jpg')">
+          <div class="game-tags">
+            <span class="game-inner-tag">數字循環</span>
+            <span class="game-inner-tag">自動計數</span>
+            <span class="game-inner-tag">交互控制</span>
+          </div>
+        </div>
+        <div class="game-card-content">
+          <h2 data-i18n="gamesHub.g3Title">Counter 0→9→0</h2>
+          <p data-i18n="gamesHub.g3Desc">通過 Start / Resume / Stop 按鈕控制數字在 0 - 9 之間自動循環滾動，直觀演示定時器、方向切換與狀態管理。</p>
+          <div class="play-now-link"><span data-i18n="gamesHub.enter">進入遊戲</span> <i class="fas fa-chevron-right" aria-hidden="true"></i></div>
+        </div>
+      </a>
+
+      <a href="./memory-game/index.html" class="game-card">
+        <div class="game-thumbnail" style="background-image: url('./memory-game/preview.jpg')">
+          <div class="game-tags">
+            <span class="game-inner-tag">記憶翻牌</span>
+            <span class="game-inner-tag">咖啡與茶</span>
+            <span class="game-inner-tag">雙難度模式</span>
+          </div>
+        </div>
+        <div class="game-card-content">
+          <h2 data-i18n="gamesHub.g4Title">Coffee &amp; Tea Memory Game</h2>
+          <p data-i18n="gamesHub.g4Desc">翻牌配對咖啡與茶飲圖鑒，考驗記憶力。基礎/進階兩種難度，配有趣味「偷看」功能，適合所有年齡層。</p>
+          <div class="play-now-link"><span data-i18n="gamesHub.enter">進入遊戲</span> <i class="fas fa-chevron-right" aria-hidden="true"></i></div>
+        </div>
+      </a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-section">
+        <h4 data-i18n="footer.copyrightTitle">版權</h4>
+        <p data-i18n="footer.copyright">© 2026 oops. 保留一切權利.</p>
+      </div>
+      <div class="footer-section">
+        <h4 data-i18n="footer.navTitle">導航鏈接</h4>
+        <ul class="footer-links">
+          <li><a href="../index.html" data-i18n="footer.navHome">返回首頁</a></li>
+          <li><a href="./index.html" data-i18n="footer.navGames">小遊戲實驗室</a></li>
+          <li><a href="../notes/hci/index.html" data-i18n="footer.navHci">HCI 筆記</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4 data-i18n="footer.signalTitle">信號追蹤</h4>
+        <div class="social-links">
+          <a href="mailto:mail@oops.us.kg"><i class="fas fa-envelope" aria-hidden="true"></i> <span data-i18n="footer.email">mail@oops.us.kg</span></a>
+          <a href="https://github.com/s121091" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> <span data-i18n="footer.github">s121091</span></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

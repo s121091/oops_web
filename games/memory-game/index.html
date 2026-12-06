@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Coffee & Tea 記憶翻牌小遊戲：支援基礎 4x4 與進階 4x6 模式、即時時鐘與減壓咖啡站。" />
+  <title>Coffee &amp; Tea Memory Game | oops</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/images/favicon.svg" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link" data-i18n="skipLink">跳至主要內容</a>
+
+  <nav aria-label="遊戲導航">
+    <a href="../../index.html" class="username">
+      <i class="fas fa-mug-hot" aria-hidden="true"></i> oops | Lab
+    </a>
+    <div class="nav-links">
+      <button type="button" class="lang-switch" id="lang-switch" aria-label="Switch to English">EN</button>
+    </div>
+  </nav>
+
+  <div class="top-action-bar">
+    <a href="../index.html" class="back-home-btn">
+      <i class="fas fa-arrow-left" aria-hidden="true"></i> <span data-i18n="backHome">返回小遊戲實驗室</span>
+    </a>
+  </div>
+
+  <main id="main-content" class="main-container">
+    <section class="game-core" aria-label="記憶翻牌遊戲區">
+      <header class="game-header">
+        <h1 data-i18n="gameTitle">Coffee &amp; Tea Memory</h1>
+        <p data-i18n="gameSub">-- 測試你的瞬間記憶力 / Test Your Memory --</p>
+      </header>
+
+      <div class="controls">
+        <button type="button" id="btn-basic" class="oops-btn active-mode" aria-pressed="true">
+          <i class="fas fa-th-large" aria-hidden="true"></i> <span data-i18n="btnBasic">基礎模式 (4x4)</span>
+        </button>
+        <button type="button" id="btn-advanced" class="oops-btn" aria-pressed="false">
+          <i class="fas fa-th" aria-hidden="true"></i> <span data-i18n="btnAdv">進階模式 (4x6)</span>
+        </button>
+        <button type="button" id="btn-peek" class="oops-btn">
+          <i class="fas fa-eye" aria-hidden="true"></i> <span data-i18n="btnPeek">偷看卡牌</span>
+        </button>
+        <button type="button" id="btn-reset" class="oops-btn">
+          <i class="fas fa-redo" aria-hidden="true"></i> <span data-i18n="btnReset">重置遊戲</span>
+        </button>
+      </div>
+
+      <div id="game-board" class="board" role="region" aria-label="翻牌棋盤"></div>
+    </section>
+
+    <aside class="sidebar" aria-label="遊戲數據與小工具">
+      <div class="glass-card stats-board" aria-live="polite">
+        <div class="stat-item">
+          <span class="label" data-i18n="movesLabel">嘗試步數</span>
+          <span class="value" id="move-counter">0</span>
+        </div>
+        <div class="stat-item">
+          <span class="label" data-i18n="matchedLabel">已匹配</span>
+          <span class="value" id="match-counter">0/8</span>
+        </div>
+      </div>
+
+      <div class="glass-card clock-container">
+        <canvas id="canvas" width="200" height="200" role="img" aria-label="類比時鐘"></canvas>
+        <div class="digital-clock">
+          <p><span data-i18n="dayLabel">今日</span> <span id="day"></span></p>
+          <p><span data-i18n="timeLabel">時間</span> <span id="time"></span></p>
+        </div>
+      </div>
+
+      <div class="glass-card toy-card">
+        <h2><i class="fas fa-mug-hot" aria-hidden="true"></i> <span data-i18n="toyTitle">解壓咖啡站</span></h2>
+        <div class="toy-scene" aria-hidden="true">
+          <div class="cup-container">
+            <div class="steam-container" id="steam-effect">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="cup-wrapper-inner">
+              <div class="cup-handle"></div>
+              <div class="cup-body">
+                <div class="liquid" id="coffee-liquid"></div>
+              </div>
+            </div>
+            <div class="saucer"></div>
+          </div>
+        </div>
+        <div class="toy-controls">
+          <button type="button" class="oops-btn" id="btn-pour">
+            <i class="fas fa-fill-drip" aria-hidden="true"></i> <span data-i18n="pourBtn">倒咖啡</span>
+          </button>
+          <button type="button" class="oops-btn" id="btn-drink">
+            <i class="fas fa-check" aria-hidden="true"></i> <span data-i18n="drinkBtn">喝掉</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <div id="win-banner" class="win-banner" role="dialog" aria-modal="false" aria-live="polite" aria-labelledby="win-title">
+    <h2 id="win-title" data-i18n="winTitle">🎉 恭喜通關！</h2>
+    <p><span data-i18n="winDesc1">你總共使用了 </span><strong id="final-moves">0</strong><span data-i18n="winDesc2"> 步完成匹配。</span></p>
+    <button type="button" id="win-play-again" class="oops-btn">
+      <span data-i18n="winBtn">再來一局</span>
+    </button>
+  </div>
+
+  <footer class="site-footer">
+    <p data-i18n="footerText">© 2026 oops. 保留一切權利.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

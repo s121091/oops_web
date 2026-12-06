@@ -1,138 +1,275 @@
-<html>
-    <head>
-        <title>Exercise 1 - Counter 0→9→0</title>
-        <style>
-            body {
-                text-align: center;
-                font-family: Arial, sans-serif;
-                margin-top: 50px;
-                background-image: url('background_Ex1.jpg');
-                background-size: cover;
-            }
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Counter 0→9→0：透過 Start、Resume 與 Stop 按鈕控制 0 至 9 數字圖片自動循環遞增遞減。" />
+  <title>Counter 0→9→0 | oops</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/images/favicon.svg" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    :root {
+      --primary: #D33807;
+      --primary-hover: #B82E04;
+      --primary-vibrant: #F9541C;
+      --secondary: #2E3038;
+      --bg: #F7F8F9;
+    }
 
-            .counter-box {
-                background: lightgoldenrodyellow;
-                border: black solid 2px;
-                width: fit-content;
-                margin: 0 auto;
-                padding: 30px;
-                border-radius: 30px;
-            }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-            #numberImage {
-                width: 200px;
-                height: 200px;
-                border: lightslategrey solid 2px;
-                border-radius: 30px;
-                margin: auto;
-                overflow: hidden;
-            }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+      min-height: 100vh;
+      color: var(--secondary);
+      background:
+        linear-gradient(rgba(247, 248, 249, 0.86), rgba(247, 248, 249, 0.9)),
+        url('background.jpg') center/cover fixed no-repeat;
+      display: flex;
+      flex-direction: column;
+    }
 
-            #numberImage span{
-                height: 22vh;
-                display: table-cell;
-                vertical-align: middle;
-            }
+    :focus-visible {
+      outline: 3px solid var(--primary);
+      outline-offset: 3px;
+    }
 
-            button {
-                font-size: 18px;
-                padding: 8px 20px;
-                margin: 0 10px;
-                cursor: pointer;
-                border: blue dashed 2px;
-                border-radius: 30px;
-                background-color: lightcoral;
-                color: white;
-            }
+    .top-nav {
+      height: 72px;
+      padding: 0 5%;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
 
-            button:hover { 
-                background-color: rgba(255, 127, 80, 0.322)
-            }
-            
-        </style>
+    .brand {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--secondary);
+      text-decoration: none;
+    }
 
-        <script type="text/javascript">
-            let currentNumber = 0;      // Store the current number being shown (0 to 9)
-            let direction = 1;          // Direction: 1 = counting up, -1 = counting down
-            let timerFlag = null;       // Stores the timer ID so we can stop it later
-            let hasStarted = false;     // Tells if the user has ever clicked Start (so Resume can work properly)
+    .back-link {
+      color: var(--secondary);
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
 
-            // Update the picture shown on the webpage
-            function updateDisplay() {
+    .back-link:hover {
+      color: var(--primary);
+    }
 
-                // Put an <img> tag inside the numberImage div
-                // The picture file name is the current number + ".jpg"
-                document.getElementById('numberImage').innerHTML = '<img src="' + currentNumber + '.jpg" alt="Number ' + currentNumber + '" style="width: 100%; height: 100%; border-radius: 20px;">';}
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 5%;
+    }
 
-            // Change to the next number (following direction, and reverse at ends)
-            function changeNumber() {
-                let next = currentNumber + direction;   // Calculate the next number
-                if (next > 9) {                         // If we go above 9, switch to counting down
-                    direction = -1;
-                    next = currentNumber + direction;
-                } else if (next < 0) {                  // If we go below 0, switch to counting up
-                    direction = 1;
-                    next = currentNumber + direction;
-                }
-                currentNumber = next;       // Update current number and show it
-                updateDisplay();
-            }
+    .counter-box {
+      background: #FFFFFF;
+      border: 1px solid #E5E7EB;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+      border-radius: 28px;
+      padding: 36px 40px;
+      max-width: 440px;
+      width: 100%;
+      text-align: center;
+    }
 
-            // Start the counter from 0 (reset everything)
-            function Start() {
-                Stop();     // First stop any running timer
+    .counter-box h1 {
+      font-size: 1.9rem;
+      margin-bottom: 6px;
+      color: var(--secondary);
+    }
 
-                currentNumber = 0;  // Start at 0
-                direction = 1;      // Go upwards
-                hasStarted = true;  // Mark that we've started at least once
+    .counter-sub {
+      color: var(--primary-vibrant);
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 24px;
+    }
 
-                updateDisplay();    // Show the first number (0)
+    #numberImage {
+      width: 220px;
+      height: 220px;
+      border: 2px solid #E5E7EB;
+      border-radius: 22px;
+      margin: 0 auto 20px;
+      overflow: hidden;
+      background: #F9FAFB;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
 
-                // If a timer is already running, exit the function early. Do NOT start another timer.
-                if (timerFlag !== null){
-                    return;
-                } else {
-                timerFlag = setInterval(changeNumber, 500);     // Start a new timer that calls changeNumber every 500ms
-                }
-            }
+    #numberImage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
 
-            // Stop the counter
-            function Stop() {
-                if (timerFlag !== null) {
-                    clearInterval(timerFlag);   // Stop the timer
-                    timerFlag = null;           // Clear the timer ID
-                }
-            }
+    .status-text {
+      font-size: 0.95rem;
+      color: #595959;
+      font-weight: 600;
+      margin-bottom: 22px;
+    }
 
-             // Resume counting from where it stopped
-            function Resume() {
+    .btn-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
 
-                // Only resume if we have started before AND no timer is running
-                if (hasStarted && timerFlag === null) {
-                timerFlag = setInterval(changeNumber, 500);
-                }
-            }
+    button {
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 10px 22px;
+      cursor: pointer;
+      border: 2px solid var(--primary);
+      border-radius: 30px;
+      background-color: var(--primary);
+      color: #FFFFFF;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
 
-            // Initial setup when page loads
-            currentNumber = 0;
-            direction = 1;
+    button.btn-outline {
+      background-color: #FFFFFF;
+      color: var(--primary);
+    }
 
-            // Show the starting picture (0.jpg)
-            updateDisplay();
-            
-        </script>
+    button:hover {
+      background-color: var(--primary-hover);
+      border-color: var(--primary-hover);
+      color: #FFFFFF;
+      transform: translateY(-2px);
+    }
 
-    </head>
-    <body>
-        <div class="counter-box">
-            <div id="numberImage">
-                <span>Click start to show the number</span>
-            </div>
-            <div style="margin-top: 20px;">
-                <button onclick="Start()">Start</button>
-                <button onclick="Resume()">Resume</button>
-                <button onclick="Stop()">Stop</button>
-            </div>
-        </div>
-    </body>
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+  </style>
+</head>
+<body>
+  <header class="top-nav">
+    <a href="../../index.html" class="brand">oops | Lab</a>
+    <a href="../index.html" class="back-link">
+      <i class="fas fa-arrow-left" aria-hidden="true"></i> 返回小遊戲實驗室
+    </a>
+  </header>
+
+  <main>
+    <section class="counter-box" aria-label="數字循環計數器">
+      <h1>Counter 0 → 9 → 0</h1>
+      <p class="counter-sub">Auto-Reversing Timer Demo</p>
+
+      <div id="numberImage" aria-live="polite"></div>
+      <p id="statusText" class="status-text" aria-live="polite">Current Number: 0 (Ready)</p>
+
+      <div class="btn-row">
+        <button type="button" id="btnStart">Start</button>
+        <button type="button" id="btnResume" class="btn-outline" disabled>Resume</button>
+        <button type="button" id="btnStop" class="btn-outline" disabled>Stop</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      'use strict';
+
+      let currentNumber = 0;
+      let direction = 1;
+      let timerFlag = null;
+      let hasStarted = false;
+
+      const imgContainer = document.getElementById('numberImage');
+      const statusText = document.getElementById('statusText');
+      const btnStart = document.getElementById('btnStart');
+      const btnResume = document.getElementById('btnResume');
+      const btnStop = document.getElementById('btnStop');
+
+      function updateControls() {
+        const running = timerFlag !== null;
+        btnStop.disabled = !running;
+        btnResume.disabled = running || !hasStarted;
+      }
+
+      function updateDisplay(stateLabel) {
+        if (!imgContainer) return;
+        imgContainer.textContent = '';
+        const img = document.createElement('img');
+        img.src = `images/${currentNumber}.jpg`;
+        img.alt = `Number ${currentNumber}`;
+        imgContainer.appendChild(img);
+
+        if (statusText) {
+          const dirText = direction === 1 ? '▲ Up' : '▼ Down';
+          statusText.textContent = `Current Number: ${currentNumber} (${stateLabel || dirText})`;
+        }
+        updateControls();
+      }
+
+      function changeNumber() {
+        let next = currentNumber + direction;
+        if (next > 9) {
+          direction = -1;
+          next = currentNumber + direction;
+        } else if (next < 0) {
+          direction = 1;
+          next = currentNumber + direction;
+        }
+        currentNumber = next;
+        updateDisplay();
+      }
+
+      function startCounter() {
+        stopCounter(true);
+        currentNumber = 0;
+        direction = 1;
+        hasStarted = true;
+        timerFlag = setInterval(changeNumber, 500);
+        updateDisplay('▲ Up');
+      }
+
+      function stopCounter(silent = false) {
+        if (timerFlag !== null) {
+          clearInterval(timerFlag);
+          timerFlag = null;
+        }
+        if (!silent) updateDisplay('Paused');
+      }
+
+      function resumeCounter() {
+        if (hasStarted && timerFlag === null) {
+          timerFlag = setInterval(changeNumber, 500);
+          updateDisplay();
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        btnStart.addEventListener('click', startCounter);
+        btnResume.addEventListener('click', resumeCounter);
+        btnStop.addEventListener('click', () => stopCounter(false));
+        updateDisplay('Ready');
+      });
+    })();
+  </script>
+</body>
 </html>

@@ -1,265 +1,449 @@
 {
-    "pageTitle": "oops",
-    "username": "oops",
-    "langSwitch": "EN",
+  "pageTitle": "oops | 個人主頁 & 實驗室",
+  "username": "oops",
+  "langSwitch": "EN",
+  "langSwitchAria": "Switch to English",
+  "skipLink": "跳至主要內容",
 
-    "nav": {
-        "home": "個人卡片",
-        "podcast": "播客",
-        "tools": "實用工具",
-        "projects": "項目&隨筆",
-        "music": "音樂"
+  "nav": {
+    "home": "個人卡片",
+    "projects": "項目&隨筆",
+    "podcast": "播客",
+    "music": "音樂",
+    "tools": "實用工具",
+    "hci": "HCI",
+    "menuOpen": "開啟導航選單",
+    "menuClose": "關閉導航選單"
+  },
+
+  "userTitle": "oops",
+  "userSubtitle": "ISFP-T / Tech Enthusiast",
+
+  "tag": {
+    "hackintosh": "黑蘋果",
+    "opencore": "OpenCore",
+    "diy": "DIY",
+    "programming": "編程",
+    "webdev": "網頁開發",
+    "photography": "攝影",
+    "design": "設計",
+    "swift": "Swift",
+    "doglover": "愛狗人士"
+  },
+
+  "projects": {
+    "title": "實驗室 & 隨筆",
+    "statTech": "Tech",
+    "statLaboratory": "Laboratory",
+    "statDesign": "Design",
+    "statLife": "& Life",
+    "terminalUser": "user@hackintosh ~",
+    "terminalNeofetch": "neofetch",
+    "terminalOs": "macOS Sequoia 15.5",
+    "terminalHost": "黑蘋果",
+    "terminalKernel": "OpenCore 0.9.8",
+    "terminalCpu": "Intel Core i7-6700",
+    "terminalGpu": "AMD Radeon RX 6950 XT",
+    "terminalMemory": "16GB DDR5",
+    "creatorBio": "折騰永無止境，完美驅動的那一刻是最大的滿足。這裡記錄我的項目開發與黑蘋果折騰筆記。",
+    "swipeGuide": "左右滑動或點擊按鈕探索項目",
+    "nextBtn": "下一項",
+    "prevAria": "上一個項目",
+    "nextAria": "下一個項目",
+    "project1Tag": "故事",
+    "project1Title": "我的黑蘋果之旅 & 配置分享",
+    "project1Desc": "從誤刪 Windows 到完美驅動：記錄引領我走入程式與折騰世界的黑蘋果啟蒙之旅。",
+    "project2Tag": "iOS",
+    "project2Title": "碳足跡追蹤器",
+    "project2Desc": "初嘗 AI 輔助開發（提示詞工程 + 架構規劃 + 迭代除錯）的 SwiftUI App。",
+    "project3Tag": "畢設",
+    "project3Title": "反應訓練遊戲主機",
+    "project3Desc": "為銀髮族設計的 ESP32 實體按鍵認知復健裝置與雲端追蹤儀表板。",
+    "project4Tag": "開發筆記",
+    "project4Title": "原神千星奇域開發分享",
+    "project4Desc": "千星編輯器訓練營項目的節點圖踩坑實錄、負載分析與復盤總結。",
+    "project5Tag": "遊戲",
+    "project5Title": "小遊戲實驗室",
+    "project5Desc": "收錄在學校開發的各種趣味網頁小遊戲，點擊立即開玩！",
+    "project6Tag": "筆記",
+    "project6Title": "HCI 互動學習筆記",
+    "project6Desc": "人機互動課程 Week 1–7 視覺化知識梳理、Fitts 定律與考前速查面板。"
+  },
+
+  "podcast": {
+    "title": "播客",
+    "datePlaceholder": "加載日期...",
+    "titlePlaceholder": "加載最新集...",
+    "descPlaceholder": "獲取最新新聞...",
+    "currentTime": "00:00",
+    "totalTime": "--:--",
+    "playlistHeader": "劇集列表",
+    "playlistLoading": "加載劇集...",
+    "play": "播放播客",
+    "pause": "暫停播客",
+    "toggleDesc": "展開或收合劇集簡介",
+    "seekLabel": "播客播放進度",
+    "switching": "正在切換節目...",
+    "noEpisodes": "暫無可用劇集。",
+    "loadError": "無法載入播客",
+    "loadErrorDesc": "暫時無法取得 RSS 訂閱內容，請稍後再試。",
+    "listError": "劇集列表載入失敗。"
+  },
+
+  "music": {
+    "title": "音樂",
+    "noSong": "未選擇歌曲",
+    "playlistHeader": "播放列表",
+    "sortLabel": "排序方式",
+    "sortDefault": "默認排序",
+    "sortAlpha": "A-Z (歌名)",
+    "sortArtist": "按歌手",
+    "sortLiked": "❤️ 已喜歡",
+    "noLikedMsg": "還沒有喜歡的歌曲！點擊愛心即可收藏。",
+    "modeList": "播放模式：列表循環",
+    "modeSingle": "播放模式：單曲循環",
+    "modeShuffle": "播放模式：隨機播放",
+    "play": "播放",
+    "pause": "暫停",
+    "prev": "上一首",
+    "next": "下一首",
+    "like": "收藏歌曲",
+    "unlike": "取消收藏",
+    "seekLabel": "音樂播放進度",
+    "songs": [
+      {
+        "title": "Radio Wave",
+        "artist": "By The Coast",
+        "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/cf/b6/7c/cfb67c76-5e4b-04e4-7109-68729fc21b4c/859745921435_cover.jpg/632x632bb-60.jpg",
+        "audio": "assets/music/radio-wave.m4a"
+      },
+      {
+        "title": "Blank Space",
+        "artist": "Taylor Swift",
+        "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/db/91/88/db918861-6232-a2d1-16f6-b92f8cb415dc/00602537993772.rgb.jpg/632x632bb.webp",
+        "audio": "assets/music/blank-space.m4a"
+      },
+      {
+        "title": "Everywhere We Go",
+        "artist": "陳冠希、MC仁、廚房仔",
+        "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/11/33/d1/1133d149-ace3-3970-ad99-ffa5077cc43a/19620120727D01_IMAGE.jpg/592x592bf-60.jpg",
+        "audio": "assets/music/everywhere-we-go.m4a"
+      },
+      {
+        "title": "最佳損友",
+        "artist": "陳奕迅",
+        "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/a4/fa/86/a4fa86d6-c23a-c37f-1251-00376ff144cd/00602498378830.rgb.jpg/592x592bf-60.jpg",
+        "audio": "assets/music/zjsy.m4a"
+      },
+      {
+        "title": "畫",
+        "artist": "鄧紫棋",
+        "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/48/74/fe/4874fe6c-d349-36d2-aa5b-d76b5f1f764f/190374733809.jpg/632x632bb-60.jpg",
+        "audio": "assets/music/hua.m4a"
+      },
+      {
+        "title": "逆光白",
+        "artist": "林俊傑",
+        "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/53/01/ca/5301cac3-425e-a155-f471-a341937daf32/4711099723225.jpg/416x416bb.webp",
+        "audio": "assets/music/liv-a-little.m4a"
+      },
+      {
+        "title": "我不曾忘記",
+        "artist": "Yuh_ChiliChili",
+        "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/4b/ad/0e/4bad0ee9-0c07-25ec-d11b-c6a861b03341/193017095494.jpg/592x592bb.webp",
+        "audio": "assets/music/ive-never-forgotten.m4a"
+      },
+      {
+        "title": "讓風告訴你",
+        "artist": "Yuh_ChiliChili",
+        "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/0c/98/30/0c983024-3556-ec38-5473-5fbf55da14c6/193017043648.jpg/592x592bb.webp",
+        "audio": "assets/music/let-the-wind-tell-you.m4a"
+      },
+      {
+        "title": "如果突然想起我",
+        "artist": "Yuh_ChiliChili",
+        "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/38/59/ee/3859ee83-6e26-f1d8-3c4c-28d817d07b64/193017075304.jpg/592x592bb.webp",
+        "audio": "assets/music/if-you-think-of-me.m4a"
+      },
+      {
+        "title": "唯一",
+        "artist": "鄧紫棋",
+        "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/0e/8e/5f/0e8e5f85-b496-d4e4-066e-b92b0e94e0d6/196871486996.jpg/592x592bb.webp",
+        "audio": "assets/music/only-one.m4a"
+      },
+      {
+        "title": "Stay",
+        "artist": "Zedd, Alessia Cara",
+        "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/e5/08/90/e50890a8-205e-a810-dcda-44b614f99f5f/00602557442878.rgb.jpg/592x592bb.webp",
+        "audio": "assets/music/stay.m4a"
+      },
+      {
+        "title": "Sugar",
+        "artist": "Maroon 5",
+        "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/b7/25/76/b72576f1-072e-3da2-60d5-2724a9bccf4a/14UMGIM31673.rgb.jpg/592x592bb.webp",
+        "audio": "assets/music/sugar.m4a"
+      },
+      {
+        "title": "I Really Want to Stay at Your House",
+        "artist": "Samuel Kim, Lorien",
+        "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/16/bb/0c/16bb0cad-ad6c-b0e0-422b-74f8be80ed47/384.jpg/592x592bb.webp",
+        "audio": "assets/music/i-really-want-to-stay-at-your-house.m4a"
+      },
+      {
+        "title": "So Tired",
+        "artist": "Nueki, Tolchonov",
+        "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/f0/c3/5d/f0c35d05-fd45-6dbb-9f8c-434e3e3215e9/197188881757.jpg/592x592bb.webp",
+        "audio": "assets/music/so-tired.m4a"
+      },
+      {
+        "title": "Empty Love",
+        "artist": "Lulleaux",
+        "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/bb/14/cd/bb14cd7e-ff5b-ea74-6e1f-efef735b46d8/8715576192746_cover.jpg/592x592bb.webp",
+        "audio": "assets/music/empty-love.m4a"
+      }
+    ]
+  },
+
+  "tools": {
+    "title": "實用工具",
+    "retestNet": "重新獲取網絡資訊",
+    "retestPing": "重新測試延遲",
+    "dashboardTitle": "網絡連接信息",
+    "ipv4": "IPv4: 檢測中...",
+    "ipv6": "IPv6: ...",
+    "location": "國家/地區",
+    "asn": "ASN / 機構",
+    "analyzing": "分析中...",
+    "ipType": "IP 類型",
+    "fraud": "風險估算 (Risk Estimate)",
+    "calculating": "計算中...",
+    "privacy": "隱私檢測",
+    "vpn": "VPN",
+    "proxy": "代理 (Proxy)",
+    "tor": "Tor 出口",
+    "relay": "中繼 (Relay)",
+    "hosting": "託管 (Hosting)",
+    "network": "網絡檢測",
+    "serviceType": "服務類型",
+    "detecting": "檢測中...",
+    "anycast": "AnyCast",
+    "mobile": "移動網絡",
+    "edu": "教育網",
+    "satellite": "衛星網絡",
+    "linkCloudflare": "CloudFlare IP",
+    "linkGoogle": "Google",
+    "linkGithub": "GitHub",
+    "linkYoutube": "YouTube",
+    "linkBilibili": "Bilibili",
+    "linkChatgpt": "ChatGPT",
+    "linkStatus": "測試中...",
+    "apiError": "⚠️ 無法獲取網絡資訊",
+    "unavailable": "暫不可用",
+    "timeout": "逾時",
+    "idcTag": "IDC (機房)",
+    "ispTag": "ISP (住宅)",
+    "anycastTag": "廣播 IP (Anycast)",
+    "hostingTag": "非原生 (Hosting)",
+    "nativeTag": "原生 IP (Native)"
+  },
+
+  "footer": {
+    "copyrightTitle": "版權",
+    "copyright": "© 2026 oops. 保留一切權利.",
+    "navTitle": "導航鏈接",
+    "navHome": "返回首頁",
+    "navGames": "小遊戲實驗室",
+    "navHci": "HCI 筆記",
+    "signalTitle": "信號追蹤",
+    "email": "mail@oops.us.kg",
+    "github": "s121091"
+  },
+
+  "common": {
+    "backHome": "返回主頁",
+    "backGames": "返回小遊戲實驗室",
+    "backHci": "返回 HCI 筆記目錄"
+  },
+
+  "fyp": {
+    "backHome": "返回主頁",
+    "title": "反應訓練遊戲主機",
+    "subtitle": "-- 為銀髮族設計的認知復健裝置 --",
+    "statusTitle": "專案狀態",
+    "statusLabel": "狀態：",
+    "statusValue": "✅ 已完成（MVP）",
+    "durationLabel": "開發時長：",
+    "durationValue": "約 4 個月",
+    "modeLabel": "開發模式：",
+    "modeValue": "迭代式 (MVP → 雲端整合)",
+    "bottleneckLabel": "主要瓶頸：",
+    "bottleneckValue": "ESP32 記憶體限制 & SPI 驅動",
+    "demoBtn": "查看項目演示",
+    "techTitle": "技術棧",
+    "bgmTitle": "好歌推薦",
+    "bgmDesc": "點擊播放",
+    "s1": {
+      "title": "為什麼想做這個？",
+      "p1": "隨著全球人口高齡化，認知衰退與反應速度下降已成為嚴峻的挑戰。根據世界衛生組織（2025），60 歲以上人口將在未來幾年內倍增；而跌倒更是老年人受傷的主因，醫療成本高昂。傳統的復健方式多為重複性、枯燥的紙筆或單純觸控螢幕遊戲，缺乏互動性與即時反饋，難以維持患者的參與意願。",
+      "p2": "所以我們希望打造一台專為銀髮族設計的反應訓練主機。通過使用實體按鍵、直觀的視覺化介面與雲端數據追蹤，讓復健變得有趣且數據可量化。而且這臺裝置必須能離線運作、延遲極低、操作符合直覺，並能自動記錄訓練數據。"
     },
-
-    "userTitle": "oops",
-    "userSubtitle": "ISFP-T / Tech Enthusiast",
-
-    "tag": {
-        "hackintosh": "黑蘋果",
-        "opencore": "OpenCore",
-        "diy": "DIY",
-        "programming": "編程",
-        "webdev": "網頁開發",
-        "photography": "攝影",
-        "design": "設計",
-        "swift": "Swift",
-        "doglover": "愛狗人士"
+    "s2": {
+      "title": "如何實現目標？",
+      "h1": "硬體設計",
+      "p1": "核心採用 ESP32 微控制器，搭配 3.5 吋 TFT 觸控螢幕（ILI9341）與 3x3 實體矩陣鍵盤。我們設計了符合人體工學的 3D 列印外殼，將按鍵加大（直徑 > 1.2 cm）、間距加寬；顯示採用高對比度 UI 與可調字型大小，確保視力退化的長者也能輕鬆操作。",
+      "p2": "外殼左側增設防滑握把，避免遊戲過程中不慎掉落；內部強化按鍵支撐結構，防止反覆按壓導致變形。",
+      "imgcaption": "▲ 3D 列印外殼",
+      "h2": "韌體與遊戲邏輯",
+      "p3": "我們在 ESP32 上使用 FreeRTOS 實現多任務處理（輸入掃描、遊戲邏輯、UI 渲染），確保按鍵延遲低於 100ms。內建兩款遊戲：記憶遊戲（依序重複亮起的按鈕序列）與計數遊戲（計算螢幕上圖形數量並按對應次數）。遊戲難度分為「簡單」、「困難」與「自動」三種模式，自動模式會根據玩家表現動態調整。",
+      "p4": "所有遊戲數據（分數、反應時間、模式）都會儲存在本地 NVS（非揮發性記憶體），當 Wi-Fi 可用時自動同步至 Firebase Realtime Database。",
+      "h3": "雲端儀表板",
+      "p5": "我們開發了一個 Web Dashboard（React + Chart.js），可視化玩家的訓練記錄。醫護人員或家屬能透過此儀表板查看累計場次、最高分、近期表現趨勢，並匯出 PDF 報告。儀表板也包含護理日誌功能，方便記錄觀察與建議。",
+      "imgcaptionDashboard": "▲ 儀表板總覽介面",
+      "imgcaptionTrend": "▲ 儀表板 - 記錄列表與趨勢圖"
     },
-
-    "podcast": {
-        "title": "播客",
-        "datePlaceholder": "加載日期...",
-        "titlePlaceholder": "加載最新集...",
-        "descPlaceholder": "獲取最新新聞...",
-        "currentTime": "00:00",
-        "totalTime": "--:--",
-        "playlistHeader": "劇集列表",
-        "playlistLoading": "加載劇集..."
+    "s3": {
+      "title": "測試與成果",
+      "p1": "我們進行了完整的單元測試與系統整合測試，涵蓋按鍵響應、離線儲存、Wi-Fi 連線與雲端同步。結果顯示：",
+      "li1": "✅ 按鍵延遲穩定在 60ms 以內",
+      "li2": "✅ 離線時數據完整保存，連線後自動補傳",
+      "li3": "✅ 高對比度模式與大字體切換順暢",
+      "li4": "✅ 儀表板即時呈現最新訓練記錄",
+      "imgcaption": "▲ Firebase 即時資料庫接收記錄"
     },
-
-    "tools": {
-        "title": "實用工具",
-        "dashboardTitle": "網絡連接信息",
-        "ipv4": "IPv4: 檢測中...",
-        "ipv6": "IPv6: ...",
-        "location": "國家/地區",
-        "asn": "ASN / 機構",
-        "analyzing": "分析中...",
-        "ipType": "IP 類型",
-        "fraud": "欺詐值 (Fraud Score)",
-        "calculating": "計算中...",
-        "privacy": "隱私檢測",
-        "vpn": "VPN",
-        "proxy": "代理 (Proxy)",
-        "tor": "Tor 出口",
-        "relay": "中繼 (Relay)",
-        "hosting": "托管 (Hosting)",
-        "network": "網絡檢測",
-        "serviceType": "服務類型",
-        "detecting": "檢測中...",
-        "anycast": "AnyCast",
-        "mobile": "移動網絡",
-        "edu": "教育網",
-        "satellite": "衛星網絡",
-        "linkCloudflare": "CloudFlare IP",
-        "linkGoogle": "Google",
-        "linkGithub": "GitHub",
-        "linkYoutube": "YouTube",
-        "linkBilibili": "Bilibili",
-        "linkChatgpt": "ChatGPT",
-        "linkStatus": "測試中..."
+    "s4": {
+      "title": "技術挑戰與解決方案",
+      "h1": "圖形庫相容性與 SPI 時序",
+      "p1": "初期使用 LVGL 搭配 TFT_eSPI 失敗，導致白屏。最後切換至 Adafruit_GFX + Adafruit_ILI9341，並參考開源專案調整 SPI 腳位（CS=5, DC=17, RST=16），成功驅動螢幕。同時修正了 FreeRTOS 互斥鎖造成的死結問題。",
+      "h2": "非阻塞式延遲",
+      "p2": "記憶遊戲中需連續顯示燈號序列，若使用 delay() 會阻斷按鍵掃描。我們改用 millis() 實現非阻塞計時，確保玩家可隨時按下按鈕中斷或退出。",
+      "h3": "離線數據序列化",
+      "p3": "ESP32 的 Preferences 庫不支援結構體儲存，我們將遊戲記錄序列化為 17 位元組的緩衝區，利用 putBytes() 寫入 NVS，讀取時反序列化，實現在無網路環境下數據不流失。"
     },
-
-    "projects": {
-        "title": "實驗室 & 隨筆 （施工中🚧）",
-        "statTech": "Tech",
-        "statLaboratory": "Laboratory",
-        "statDesign": "Design",
-        "statLife": "& Life",
-        "terminalUser": "user@hackintosh ~",
-        "terminalNeofetch": "neofetch",
-        "terminalOs": "macOS Sequoia 15.5",
-        "terminalHost": "黑蘋果",
-        "terminalKernel": "OpenCore 0.9.8",
-        "terminalCpu": "Intel Core i7-6700",
-        "terminalGpu": "AMD Radeon RX 6950 XT",
-        "terminalMemory": "16GB DDR5",
-        "creatorBio": "折騰永無止境，完美驅動的那一刻是最大的滿足。這裡記錄我的項目開發與黑蘋果折騰筆記。",
-        "project1Tag": "故事",
-        "project1Title": "我的黑蘋果之旅 & 配置分享",
-        "project1Desc": "從誤刪 Windows 到完美驅動：記錄引領我走入程式與折騰世界的黑蘋果啓蒙之旅。",
-        "project2Tag": "遊戲",
-        "project2Title": "小遊戲實驗室",
-        "project2Desc": "收錄在學校開發的各種趣味網頁小遊戲，點擊立即開玩！"
+    "s5": {
+      "title": "未來展望",
+      "li1": "全球排行榜與社交功能（透過 Firebase 擴展）",
+      "li2": "語音引導指令（整合 TTS）",
+      "li3": "內建鋰電池，實現無線攜帶",
+      "li4": "導入機器學習模型，提供個人化難度預測"
     },
+    "thanksTitle": "致謝",
+    "thanksText": "感謝指導老師 Sunny Wan 先生、HKU SPACE CC 實驗室提供設備，以及所有協助測試的家人與開源社群貢獻者。"
+  },
 
-    "music": {
-        "title": "音樂",
-            "songs": [
-            {
-                "title": "Radio Wave",
-                "artist": "By The Coast",
-                "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/cf/b6/7c/cfb67c76-5e4b-04e4-7109-68729fc21b4c/859745921435_cover.jpg/632x632bb-60.jpg",
-                "audio": "assets/Music/Radio Wave.m4a"
-            },
-            {
-                "title": "Blank Space",
-                "artist": "Taylor Swift",
-                "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/db/91/88/db918861-6232-a2d1-16f6-b92f8cb415dc/00602537993772.rgb.jpg/632x632bb.webp",
-                "audio": "assets/Music/Blank Space.m4a"
-            },
-            {
-                "title": "Everywhere We Go",
-                "artist": "陳冠希、MC仁、廚房仔",
-                "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/11/33/d1/1133d149-ace3-3970-ad99-ffa5077cc43a/19620120727D01_IMAGE.jpg/592x592bf-60.jpg",
-                "audio": "assets/Music/Everywhere We Go.m4a"
-            },
-            {
-                "title": "最佳損友",
-                "artist": "陳奕迅",
-                "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/a4/fa/86/a4fa86d6-c23a-c37f-1251-00376ff144cd/00602498378830.rgb.jpg/592x592bf-60.jpg",
-                "audio": "assets/Music/ZJSY.m4a"
-            },
-            {
-                "title": "畫",
-                "artist": "鄧紫棋",
-                "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/48/74/fe/4874fe6c-d349-36d2-aa5b-d76b5f1f764f/190374733809.jpg/632x632bb-60.jpg",
-                "audio": "assets/Music/HUA.m4a"
-            },
-            {
-                "title": "逆光白",
-                "artist": "林俊傑",
-                "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/53/01/ca/5301cac3-425e-a155-f471-a341937daf32/4711099723225.jpg/416x416bb.webp",
-                "audio": "assets/Music/Liv' a Little.m4a"
-            },
-            {
-                "title": "我不曾忘記",
-                "artist": "Yuh_ChiliChili",
-                "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/4b/ad/0e/4bad0ee9-0c07-25ec-d11b-c6a861b03341/193017095494.jpg/592x592bb.webp",
-                "audio": "assets/Music/I've Never Forgotten.m4a"
-            },
-            {
-                "title": "讓風告訴你",
-                "artist": "Yuh_ChiliChili",
-                "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/0c/98/30/0c983024-3556-ec38-5473-5fbf55da14c6/193017043648.jpg/592x592bb.webp",
-                "audio": "assets/Music/Let the Wind Tell You.m4a"
-            },
-            {
-                "title": "如果突然想起我",
-                "artist": "Yuh_ChiliChili",
-                "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/38/59/ee/3859ee83-6e26-f1d8-3c4c-28d817d07b64/193017075304.jpg/592x592bb.webp",
-                "audio": "assets/Music/If You Think of Me.m4a"
-            },
-            {
-                "title": "唯一",
-                "artist": "鄧紫棋",
-                "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/0e/8e/5f/0e8e5f85-b496-d4e4-066e-b92b0e94e0d6/196871486996.jpg/592x592bb.webp",
-                "audio": "assets/Music/Only One.m4a"
-            },
-            {
-                "title": "Stay",
-                "artist": "Zedd, Alessia Cara",
-                "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/e5/08/90/e50890a8-205e-a810-dcda-44b614f99f5f/00602557442878.rgb.jpg/592x592bb.webp",
-                "audio": "assets/Music/Stay.m4a"
-            },
-            {
-                "title": "Sugar",
-                "artist": "Maroon 5",
-                "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/b7/25/76/b72576f1-072e-3da2-60d5-2724a9bccf4a/14UMGIM31673.rgb.jpg/592x592bb.webp",
-                "audio": "assets/Music/Sugar.m4a"
-            },
-            {
-                "title": "I Really Want to Stay at Your House",
-                "artist": "Samyel Kim, Lorien",
-                "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/16/bb/0c/16bb0cad-ad6c-b0e0-422b-74f8be80ed47/384.jpg/592x592bb.webp",
-                "audio": "assets/Music/I Really Want to Stay at Your House.m4a"
-            },
-            {
-                "title": "So Tired",
-                "artist": "Nueki, Tolchonov",
-                "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/f0/c3/5d/f0c35d05-fd45-6dbb-9f8c-434e3e3215e9/197188881757.jpg/592x592bb.webp",
-                "audio": "assets/Music/SO TIRED.m4a"
-            },
-            {
-                "title": "Empty Love",
-                "artist": "Lulleaux",
-                "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/bb/14/cd/bb14cd7e-ff5b-ea74-6e1f-efef735b46d8/8715576192746_cover.jpg/592x592bb.webp",
-                "audio": "assets/Music/Empty Love.m4a"
-            }
-        ]
+  "carbon": {
+    "backHome": "返回主頁",
+    "title": "碳足跡追蹤器",
+    "subtitle": "-- AI 輔助開發的 SwiftUI iOS App --",
+    "statusTitle": "專案狀態",
+    "statusLabel": "狀態：",
+    "statusValue": "✅ 已完成（MVP）",
+    "durationLabel": "開發時長：",
+    "durationValue": "約 2 週",
+    "modeLabel": "開發模式：",
+    "modeValue": "AI 輔助（提示詞工程 + 迭代除錯）",
+    "bottleneckLabel": "主要瓶頸：",
+    "bottleneckValue": "SwiftUI 狀態管理 & 計算邏輯除錯",
+    "techTitle": "技術棧",
+    "bgmTitle": "好歌推薦",
+    "bgmDesc": "點擊播放",
+    "s1": {
+      "title": "為什麼想做這個？",
+      "p1": "在日常生活中，我們每天都會產生碳排放——開車、用電、吃肉、購物……但大多數人對這些行為的環境影響沒有具體概念。市面上的碳足跡計算器要麼過於簡化（只算幾個大項），要麼複雜到需要輸入幾十個數據，讓使用者望而卻步。",
+      "p2": "所以我希望打造一個簡單、直觀、有反饋的 iOS App，讓使用者可以用最少的操作記錄日常活動，並即時看到自己的碳足跡。更重要的是，透過「種樹吸收」的視覺化比喻，讓抽象的碳排放數據變得具體可感。",
+      "imgcaption": "▲ App 主畫面：總覽與記錄列表"
     },
-
-    "footer": {
-        "copyrightTitle": "版權",
-        "copyright": "© 2026 oops. 保留一切權利.",
-        "navTitle": "導航鏈接",
-        "navLink": "未完待續...",
-        "signalTitle": "信號追蹤",
-        "email": "mail@oops.us.kg",
-        "github": "s121091"
+    "s2": {
+      "title": "如何實現目標？",
+      "h1": "核心功能設計",
+      "p1": "App 將日常活動分為四大類別：交通出行、家庭能源、飲食習慣、購物消費。每個類別下再細分具體活動（例如「開汽油車」、「使用空調」、「食用紅肉」等），使用者只需選擇活動並輸入數量（如里程、用電度數、食物克數），系統就會自動計算碳排放。",
+      "p2": "計算引擎基於碳排放係數（Emission Factor），例如汽油車每公里排放 0.18 kgCO2e，紅肉每公斤排放 25 kgCO2e。同時支援「本地採購」、「有機食品」、「二手商品」等減排選項，讓計算更貼近真實情境。",
+      "h2": "視覺化反饋",
+      "p3": "除了數字，App 提供兩種視覺化方式：分類排放概覽（以彩色卡片顯示各類別佔比）和「種樹吸收」比喻（告訴使用者需要種幾棵樹、光合作用多久才能吸收這些碳排放）。這種設計讓抽象的數據變得直觀、有感。",
+      "h3": "技術架構",
+      "p4": "使用 SwiftUI 構建 UI，採用 MVVM 設計模式（ActivityStore 作為 ViewModel 管理數據）。所有數據模型（ActivityType、ActivityDetail、ActivityRecord）都使用 Swift 的 enum 和 struct 定義，確保型別安全。碳排放計算邏輯集中封裝，易於測試和擴展。",
+      "imgcaption": "▲ 整體操作效果演示"
     },
+    "s3": {
+      "title": "AI 輔助開發流程",
+      "p1": "這個專案最特別的地方在於：所有代碼均由 AI 生成（主要是 SwiftUI 程式碼），我扮演的是產品經理 + 提示詞工程師 + QA 測試員的角色。",
+      "li1": "🎯 構思功能需求與用戶流程",
+      "li2": "📝 撰寫精確的提示詞，引導 AI 生成符合架構的代碼",
+      "li3": "🐛 迭代除錯：發現編譯錯誤、邏輯漏洞、UI 異常，回饋給 AI 修正",
+      "li4": "🏗️ 把控整體架構，確保各模組之間協作正確",
+      "p2": "這種開發方式讓我深刻體會到：程式設計師的價值不再僅限於「寫代碼」，而是「解決問題的能力」——包括需求分析、架構設計、品質把關和跨領域溝通。"
+    },
+    "s4": {
+      "title": "測試與成果",
+      "p1": "經過多輪測試與除錯，App 目前已可正常運行，涵蓋以下功能：",
+      "li1": "✅ 四大類別、數十種活動的碳排放計算",
+      "li2": "✅ 數據持久化（活動記錄保存）",
+      "li3": "✅ 分類排放概覽與視覺化卡片",
+      "li4": "✅ 「種樹吸收」比喻（動態計算樹木需求）"
+    },
+    "s5": {
+      "title": "未來展望",
+      "li1": "加入圖表（折線圖、柱狀圖）顯示長期趨勢",
+      "li2": "個人化減排目標設定與達成進度",
+      "li3": "在地化排放係數（根據地區電網碳強度調整）",
+      "li4": "數據匯出（CSV / PDF 報告）"
+    },
+    "thanksTitle": "致謝",
+    "thanksText": "感謝 AI 輔助開發工具（如 ChatGPT / Claude）提供的代碼生成與除錯協助，讓這個專案得以在短時間內完成。"
+  },
 
-    "fyp": {
-        "backHome": "返回主頁",
-        "title": "反應訓練遊戲主機",
-        "subtitle": "-- 為銀髮族設計的認知復健裝置 --",
-        "statusTitle": "專案狀態",
-        "statusLabel": "狀態：",
-        "statusValue": "✅ 已完成（MVP）",
-        "durationLabel": "開發時長：",
-        "durationValue": "約 4 個月",
-        "modeLabel": "開發模式：",
-        "modeValue": "迭代式 (MVP → 雲端整合)",
-        "bottleneckLabel": "主要瓶頸：",
-        "bottleneckValue": "ESP32 記憶體限制 & SPI 驅動",
-        "techTitle": "技術棧",
-        "bgmTitle": "好歌推薦",
-        "bgmDesc": "點擊播放",
-        "s1": {
-            "title": "為什麼想做這個？",
-            "p1": "隨著全球人口高齡化，認知衰退與反應速度下降已成為嚴峻的挑戰。根據世界衛生組織（2025），60 歲以上人口將在未來幾年內倍增；而跌倒更是老年人受傷的主因，醫療成本高昂。傳統的復健方式多為重複性、枯燥的紙筆或單純觸控螢幕遊戲，缺乏互動性與即時反饋，難以維持患者的參與意願。",
-            "p2": "所以我們希望打造一台專為銀髮族設計的反應訓練主機。通過使用實體按鍵、直觀的視覺化介面與雲端數據追蹤，讓復健變得有趣且數據可量化。而且這臺裝置必須能離線運作、延遲極低、操作符合直覺，並能自動記錄訓練數據。",
-            "imgcaption": "▲ 長者在家中操作訓練主機"
-        },
-        "s2": {
-            "title": "如何實現目標？",
-            "h1": "硬體設計",
-            "p1": "核心採用 ESP32 微控制器，搭配 3.5 吋 TFT 觸控螢幕（ILI9341）與 3x3 實體矩陣鍵盤。我們設計了符合人體工學的 3D 列印外殼，將按鍵加大（直徑 > 1.2 cm）、間距加寬；顯示採用高對比度 UI 與可調字型大小，確保視力退化的長者也能輕鬆操作。",
-            "p2": "外殼左側增設防滑握把，避免遊戲過程中不慎掉落；內部強化按鍵支撐結構，防止反覆按壓導致變形。",
-            "imgcaption": "▲ 3D 列印外殼",
-            "h2": "韌體與遊戲邏輯",
-            "p3": "我們在 ESP32 上使用 FreeRTOS 實現多任務處理（輸入掃描、遊戲邏輯、UI 渲染），確保按鍵延遲低於 100ms。內建兩款遊戲：記憶遊戲（依序重複亮起的按鈕序列）與計數遊戲（計算螢幕上圖形數量並按對應次數）。遊戲難度分為「簡單」、「困難」與「自動」三種模式，自動模式會根據玩家表現動態調整。",
-            "p4": "所有遊戲數據（分數、反應時間、模式）都會儲存在本地 NVS（非揮發性記憶體），當 Wi-Fi 可用時自動同步至 Firebase Realtime Database。",
-            "h3": "雲端儀表板",
-            "p5": "我們開發了一個 Web Dashboard（React + Chart.js），可視化玩家的訓練記錄。醫護人員或家屬能透過此儀表板查看累計場次、最高分、近期表現趨勢，並匯出 PDF 報告。儀表板也包含護理日誌功能，方便記錄觀察與建議。",
-            "imgcaption2": "▲ 儀表板顯示記錄列表與趨勢圖"
-        },
-        "s3": {
-            "title": "測試與成果",
-            "p1": "我們進行了完整的單元測試與系統整合測試，涵蓋按鍵響應、離線儲存、Wi-Fi 連線與雲端同步。結果顯示：",
-            "li1": "✅ 按鍵延遲穩定在 60ms 以內",
-            "li2": "✅ 離線時數據完整保存，連線後自動補傳",
-            "li3": "✅ 高對比度模式與大字體切換順暢",
-            "li4": "✅ 儀表板即時呈現最新訓練記錄",
-            "imgcaption": "▲ Firebase 即時資料庫接收記錄"
-        },
-        "s4": {
-            "title": "技術挑戰與解決方案",
-            "h1": "圖形庫相容性與 SPI 時序",
-            "p1": "初期使用 LVGL 搭配 TFT_eSPI 失敗，導致白屏。最後切換至 Adafruit_GFX + Adafruit_ILI9341，並參考開源專案調整 SPI 腳位（CS=5, DC=17, RST=16），成功驅動螢幕。同時修正了 FreeRTOS 互斥鎖造成的死結問題。",
-            "h2": "非阻塞式延遲",
-            "p2": "記憶遊戲中需連續顯示燈號序列，若使用 `delay()` 會阻斷按鍵掃描。我們改用 `millis()` 實現非阻塞計時，確保玩家可隨時按下按鈕中斷或退出。",
-            "h3": "離線數據序列化",
-            "p3": "ESP32 的 Preferences 庫不支援結構體儲存，我們將遊戲記錄序列化為 17 位元組的緩衝區，利用 `putBytes()` 寫入 NVS，讀取時反序列化，實現在無網路環境下數據不流失。"
-        },
-        "s5": {
-            "title": "未來展望",
-            "li1": "全球排行榜與社交功能（透過 Firebase 擴展）",
-            "li2": "語音引導指令（整合 TTS）",
-            "li3": "內建鋰電池，實現無線攜帶",
-            "li4": "導入機器學習模型，提供個人化難度預測"
-        },
-        "thanksTitle": "致謝",
-        "thanksText": "感謝指導老師 Sunny Wan 先生、HKU SPACE CC 實驗室提供設備，以及所有協助測試的家人與開源社群貢獻者。"
-    }
+  "journey": {
+    "title": "My Hackintosh Journey",
+    "subtitle": "-- Tinkering never ends / 折騰永無止境 --",
+    "bgmTitle": "推薦一首歌",
+    "bgmDesc": "可以邊聽歌邊看哦（點擊播放聲音）",
+    "buildTitle": "Current Build",
+    "githubBtn": "查看 GitHub 倉庫",
+    "thanksTitle": "致謝 (Acknowledgements)"
+  },
+
+  "ugc": {
+    "title": "原神「訓練營」",
+    "subtitle": "-- 千星奇域開發記 --",
+    "statusTitle": "專案狀態",
+    "demoBtn": "查看項目演示",
+    "techTitle": "技術棧",
+    "bgmTitle": "好歌推薦",
+    "bgmDesc": "點擊播放",
+    "thanksTitle": "致謝"
+  },
+
+  "gamesHub": {
+    "title": "網頁小遊戲實驗室",
+    "enter": "進入遊戲",
+    "g1Title": "Coin Tossing Lab",
+    "g1Desc": "通過設定投擲次數和正面概率，直觀展示隨機結果的分布與百分比，適合概率教學與自主探索。",
+    "g2Title": "Random Animal Slideshow",
+    "g2Desc": "採用「不重複」規則，隨機展示六種可愛動物，每輪全部出現一次。點擊描述按鈕可跳轉維基百科，寓教於樂。",
+    "g3Title": "Counter 0→9→0",
+    "g3Desc": "通過 Start / Resume / Stop 按鈕控制數字在 0 - 9 之間自動循環滾動，直觀演示定時器、方向切換與狀態管理。",
+    "g4Title": "Coffee & Tea Memory Game",
+    "g4Desc": "翻牌配對咖啡與茶飲圖鑒，考驗記憶力。基礎/進階兩種難度，配有趣味「偷看」功能，適合所有年齡層。"
+  },
+
+  "hciHub": {
+    "title": "HCI 課程互動筆記",
+    "subtitle": "-- 人機互動核心理論、認知模型與考前視覺化梳理 --",
+    "openNote": "開啟筆記",
+    "n1Title": "Lecture 02 / 03",
+    "n1Desc": "人類資訊處理模型（記憶系統、認知負荷與反應時間）。",
+    "n2Title": "Lecture 04",
+    "n2Desc": "問題表徵、動作輸出與 Fitts 定律計算。",
+    "n3Title": "Lecture 05",
+    "n3Desc": "視覺感知、格式塔原則與計算機圖形學基礎。",
+    "n4Title": "Lecture 06",
+    "n4Desc": "文本閱讀、語義啟動與介面排版設計。",
+    "n5Title": "Lecture 07",
+    "n5Desc": "語言、通訊與對話設計技術。",
+    "n6Title": "Tutorial 精華",
+    "n6Desc": "Weeks 1–8 去 Figma 純考點互動看板。",
+    "n7Title": "Last Minute 衝刺",
+    "n7Desc": "Week 1–7 考前終極視覺化互動複習面板。",
+    "n8Title": "Ultimate 速查筆記",
+    "n8Desc": "Week 1–7 考前終極一頁通速查筆記。"
+  }
 }

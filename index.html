@@ -1,445 +1,492 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-Hant">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title data-i18n="pageTitle">oops</title>
-    <link rel="stylesheet" href="styles.css" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="oops 的個人主頁與實驗室：記錄黑蘋果、iOS 開發、ESP32 復健硬體、小遊戲實驗室、HCI 筆記、播客、音樂與網絡檢測工具。" />
+  <meta property="og:title" content="oops | 個人主頁 &amp; 實驗室" />
+  <meta property="og:description" content="ISFP-T / Tech Enthusiast — 項目開發筆記、播客、音樂播放器與實用網絡工具。" />
+  <meta property="og:type" content="website" />
+  <title data-i18n="pageTitle">oops | 個人主頁 &amp; 實驗室</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 </head>
 <body>
+  <a href="#main-content" class="skip-link" data-i18n="skipLink">跳至主要內容</a>
 
-    <!-- ===== NAV ===== -->
-    <nav>
-        <div class="username" data-i18n="username">oops</div>
-        <div class="nav-links">
-            <a href="#Ps" data-i18n="nav.home"></a>
-            <a href="#Projects" data-i18n="nav.projects"></a>
-            <a href="#PodcastHero" data-i18n="nav.podcast"></a>
-            <a href="#Music" data-i18n="nav.music"></a>
-            <a href="#Link" data-i18n="nav.tools"></a>
-            <a href="HCI.html">HCI</a>
-            <button class="lang-switch" data-i18n="langSwitch">EN</button>
-        </div>
-    </nav>
+  <!-- ===== NAV ===== -->
+  <nav aria-label="主導航">
+    <a href="index.html" class="username" data-i18n="username">oops</a>
+    <div id="primaryNavLinks" class="nav-links">
+      <a href="#Ps" data-i18n="nav.home">個人卡片</a>
+      <a href="#Projects" data-i18n="nav.projects">項目&amp;隨筆</a>
+      <a href="#PodcastHero" data-i18n="nav.podcast">播客</a>
+      <a href="#Music" data-i18n="nav.music">音樂</a>
+      <a href="#Link" data-i18n="nav.tools">實用工具</a>
+      <a href="notes/hci/index.html" data-i18n="nav.hci">HCI</a>
+    </div>
+    <div class="nav-actions">
+      <button type="button" class="lang-switch" data-action="toggle-lang" data-i18n="langSwitch" aria-label="Switch to English">EN</button>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primaryNavLinks" aria-label="開啟導航選單">
+        <i class="fas fa-bars" aria-hidden="true"></i>
+      </button>
+    </div>
+  </nav>
 
+  <main id="main-content">
     <!-- ===== HERO ===== -->
-    <main>
-        <div id="Ps" class="left-panel">
-            <div class="avatar-container">
-                <img src="assets/images/Avatar.JPG?raw=true" alt="Avatar" />
-                <div class="avatar-overlay"></div>
-            </div>
+    <section id="Ps" class="hero-section" aria-label="個人簡介">
+      <div class="left-panel">
+        <div class="avatar-container">
+          <img src="assets/images/avatar.jpg" alt="oops 的個人頭像" width="400" height="400" />
+          <div class="avatar-overlay"></div>
         </div>
-        <div class="right-panel">
-            <div class="name-title">
-                <h1 data-i18n="userTitle">oops</h1>
-                <p data-i18n="userSubtitle">ISFP-T / Tech Enthusiast</p>
-            </div>
-            <div class="tags">
-                <div class="tag" data-i18n="tag.hackintosh">Hackintosh</div>
-                <div class="tag" data-i18n="tag.opencore">OpenCore</div>
-                <div class="tag" data-i18n="tag.diy">DIY</div>
-                <div class="tag" data-i18n="tag.programming">Programming</div>
-                <div class="tag" data-i18n="tag.webdev">Web Dev</div>
-                <div class="tag" data-i18n="tag.photography">Photography</div>
-                <div class="tag" data-i18n="tag.design">Design</div>
-                <div class="tag" data-i18n="tag.swift">Swift</div>
-                <div class="tag" data-i18n="tag.doglover">Dog lover</div>
-            </div>
+      </div>
+      <div class="right-panel">
+        <div class="name-title">
+          <h1 data-i18n="userTitle">oops</h1>
+          <p data-i18n="userSubtitle">ISFP-T / Tech Enthusiast</p>
         </div>
-    </main>
-
-    <section>
-        <a href="HCI.html" 
-            style="
-                border: 4px dashed black; 
-                display: block; margin: 10px auto; 
-                width: fit-content; 
-                padding: 20px;
-                color: #FF6B35;
-                text-decoration: none;
-                border-radius: 20px;
-                font-size: 3em;
-                background-color: #ffffff;
-            ">
-            HCI
-        </a>
+        <div class="tags" aria-label="個人標籤">
+          <span class="tag" data-i18n="tag.hackintosh">黑蘋果</span>
+          <span class="tag" data-i18n="tag.opencore">OpenCore</span>
+          <span class="tag" data-i18n="tag.diy">DIY</span>
+          <span class="tag" data-i18n="tag.programming">編程</span>
+          <span class="tag" data-i18n="tag.webdev">網頁開發</span>
+          <span class="tag" data-i18n="tag.photography">攝影</span>
+          <span class="tag" data-i18n="tag.design">設計</span>
+          <span class="tag" data-i18n="tag.swift">Swift</span>
+          <span class="tag" data-i18n="tag.doglover">愛狗人士</span>
+        </div>
+      </div>
     </section>
 
     <!-- ===== PROJECTS ===== -->
     <section id="Projects" class="creator-section">
-        <div class="section-header">
-            <h2 class="section-title">
-                <span data-i18n="projects.title">實驗室 &amp; 隨筆 （施工中🚧）</span>
-                <span class="rocket-icon">🧪</span>
-            </h2>
+      <div class="section-header">
+        <h2 class="section-title">
+          <span data-i18n="projects.title">實驗室 &amp; 隨筆</span>
+          <span class="rocket-icon" aria-hidden="true">🧪</span>
+        </h2>
+      </div>
+
+      <div class="content-container scroll-layout-container">
+        <div class="creator-profile sticky-profile">
+          <div class="creator-header">
+            <div class="creator-avatar">
+              <img src="assets/images/avatar.jpg" alt="創作者頭像" width="96" height="96" loading="lazy" />
+            </div>
+            <div class="creator-stats">
+              <div class="stat-item">
+                <span class="stat-number" data-i18n="projects.statTech">Tech</span>
+                <span data-i18n="projects.statLaboratory">Laboratory</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-number" data-i18n="projects.statDesign">Design</span>
+                <span data-i18n="projects.statLife">&amp; Life</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hackintosh-terminal" aria-label="系統配置終端資訊">
+            <div class="terminal-header" aria-hidden="true">
+              <span class="terminal-btn red"></span>
+              <span class="terminal-btn yellow"></span>
+              <span class="terminal-btn green"></span>
+              <span class="terminal-title" data-i18n="projects.terminalUser">user@hackintosh ~</span>
+            </div>
+            <div class="terminal-body">
+              <p><span class="prompt" aria-hidden="true">➜</span> <span class="cmd" data-i18n="projects.terminalNeofetch">neofetch</span></p>
+              <div class="fetch-grid">
+                <div class="apple-logo" aria-hidden="true"><i class="fab fa-apple"></i></div>
+                <div class="fetch-info">
+                  <p><span class="key">OS:</span> <span data-i18n="projects.terminalOs">macOS Sequoia 15.5</span></p>
+                  <p><span class="key">Host:</span> <span data-i18n="projects.terminalHost">黑蘋果</span></p>
+                  <p><span class="key">Kernel:</span> <span data-i18n="projects.terminalKernel">OpenCore 0.9.8</span></p>
+                  <p><span class="key">CPU:</span> <span data-i18n="projects.terminalCpu">Intel Core i7-6700</span></p>
+                  <p><span class="key">GPU:</span> <span data-i18n="projects.terminalGpu">AMD Radeon RX 6950 XT</span></p>
+                  <p><span class="key">Memory:</span> <span data-i18n="projects.terminalMemory">16GB DDR5</span></p>
+                </div>
+              </div>
+              <p aria-hidden="true"><span class="prompt">➜</span> <span class="cursor">_</span></p>
+            </div>
+          </div>
+
+          <div class="creator-bio">
+            <p data-i18n="projects.creatorBio">折騰永無止境，完美驅動的那一刻是最大的滿足。這裡記錄我的項目開發與黑蘋果折騰筆記。</p>
+            <div class="mobile-swipe-guide">
+              <span class="guide-text" data-i18n="projects.swipeGuide">左右滑動或點擊按鈕探索項目</span>
+              <div class="guide-arrows" aria-hidden="true">
+                <i class="fas fa-chevron-right"></i>
+                <i class="fas fa-chevron-right"></i>
+              </div>
+            </div>
+          </div>
         </div>
 
-        <div class="content-container scroll-layout-container">
-            <!-- 左侧固定资料 -->
-            <div class="creator-profile sticky-profile">
-                <div class="creator-header">
-                    <div class="creator-avatar">
-                        <img src="assets/images/Avatar.JPG?raw=true" alt="創作者頭像" />
-                    </div>
-                    <div class="creator-stats">
-                        <div class="stat-item">
-                            <span class="stat-number" data-i18n="projects.statTech">Tech</span>
-                            <span data-i18n="projects.statLaboratory">Laboratory</span>
-                        </div>
-                        <div class="stat-item">
-                            <span class="stat-number" data-i18n="projects.statDesign">Design</span>
-                            <span data-i18n="projects.statLife">&amp; Life</span>
-                        </div>
-                    </div>
+        <div class="horizontal-scroll-wrapper">
+          <div class="scroll-mask-container" role="region" aria-label="項目卡片輪播">
+            <div class="cards-scroll-container" id="projectSlider">
+              <a class="scroll-card" href="projects/hackintosh-journey.html">
+                <div class="scroll-card-thumbnail" style="background-image:url('assets/images/projects/hackintosh-cover.jpg')">
+                  <span class="card-tag" data-i18n="projects.project1Tag">故事</span>
                 </div>
+                <div class="scroll-card-content">
+                  <h3 data-i18n="projects.project1Title">我的黑蘋果之旅 &amp; 配置分享</h3>
+                  <p data-i18n="projects.project1Desc">從誤刪 Windows 到完美驅動：記錄引領我走入程式與折騰世界的黑蘋果啟蒙之旅。</p>
+                </div>
+              </a>
 
-                <div class="hackintosh-terminal">
-                    <div class="terminal-header">
-                        <span class="terminal-btn red"></span>
-                        <span class="terminal-btn yellow"></span>
-                        <span class="terminal-btn green"></span>
-                        <span class="terminal-title" data-i18n="projects.terminalUser">user@hackintosh ~</span>
-                    </div>
-                    <div class="terminal-body">
-                        <p><span class="prompt">➜</span> <span class="cmd" data-i18n="projects.terminalNeofetch">neofetch</span></p>
-                        <div class="fetch-grid">
-                            <div class="apple-logo"><i class="fab fa-apple"></i></div>
-                            <div class="fetch-info">
-                                <p><span class="key">OS:</span> <span data-i18n="projects.terminalOs">macOS Sequoia 15.5</span></p>
-                                <p><span class="key">Host:</span> <span data-i18n="projects.terminalHost">Hackintosh</span></p>
-                                <p><span class="key">Kernel:</span> <span data-i18n="projects.terminalKernel">OpenCore 0.9.8</span></p>
-                                <p><span class="key">CPU:</span> <span data-i18n="projects.terminalCpu">Intel Core i7-6700</span></p>
-                                <p><span class="key">GPU:</span> <span data-i18n="projects.terminalGpu">AMD Radeon RX 6950 XT</span></p>
-                                <p><span class="key">Memory:</span> <span data-i18n="projects.terminalMemory">16GB DDR5</span></p>
-                            </div>
-                        </div>
-                        <p><span class="prompt">➜</span> <span class="cursor">_</span></p>
-                    </div>
+              <a class="scroll-card" href="projects/carbon-footprint-tracker.html">
+                <div class="scroll-card-thumbnail" style="background-image:url('assets/images/projects/carbon-tracker-cover.jpg')">
+                  <span class="card-tag" data-i18n="projects.project2Tag">iOS</span>
                 </div>
+                <div class="scroll-card-content">
+                  <h3 data-i18n="projects.project2Title">碳足跡追蹤器</h3>
+                  <p data-i18n="projects.project2Desc">初嘗 AI 輔助開發（提示詞工程 + 架構規劃 + 迭代除錯）的 SwiftUI App。</p>
+                </div>
+              </a>
 
-                <div class="creator-bio">
-                    <p data-i18n="creatorBio">折騰永無止境，完美驅動的那一刻是最大的滿足。<br />這裡記錄我的項目開發與黑蘋果折騰筆記。</p>
-                    <div class="mobile-swipe-guide">
-                        <span class="guide-text">滑動探索實驗室項目</span>
-                        <div class="guide-arrows">
-                            <i class="fas fa-chevron-right"></i>
-                            <i class="fas fa-chevron-right"></i>
-                        </div>
-                    </div>
+              <a class="scroll-card" href="projects/reaction-training-console.html">
+                <div class="scroll-card-thumbnail" style="background-image:url('assets/images/projects/reaction-console-cover.jpg')">
+                  <span class="card-tag" data-i18n="projects.project3Tag">畢設</span>
                 </div>
+                <div class="scroll-card-content">
+                  <h3 data-i18n="projects.project3Title">反應訓練遊戲主機</h3>
+                  <p data-i18n="projects.project3Desc">為銀髮族設計的 ESP32 實體按鍵認知復健裝置與雲端追蹤儀表板。</p>
+                </div>
+              </a>
+
+              <a class="scroll-card" href="projects/genshin-ugc-devlog.html">
+                <div class="scroll-card-thumbnail" style="background-image:url('assets/images/projects/genshin-ugc-cover.jpg')">
+                  <span class="card-tag" data-i18n="projects.project4Tag">開發筆記</span>
+                </div>
+                <div class="scroll-card-content">
+                  <h3 data-i18n="projects.project4Title">原神千星奇域開發分享</h3>
+                  <p data-i18n="projects.project4Desc">千星編輯器訓練營項目的節點圖踩坑實錄、負載分析與復盤總結。</p>
+                </div>
+              </a>
+
+              <a class="scroll-card" href="games/index.html">
+                <div class="scroll-card-thumbnail" style="background-image:url('games/memory-game/preview.jpg')">
+                  <span class="card-tag" data-i18n="projects.project5Tag">遊戲</span>
+                </div>
+                <div class="scroll-card-content">
+                  <h3 data-i18n="projects.project5Title">小遊戲實驗室</h3>
+                  <p data-i18n="projects.project5Desc">收錄在學校開發的各種趣味網頁小遊戲，點擊立即開玩！</p>
+                </div>
+              </a>
+
+              <a class="scroll-card" href="notes/hci/index.html">
+                <div class="scroll-card-thumbnail" style="background-image:url('assets/images/projects/hci-cover.svg')">
+                  <span class="card-tag" data-i18n="projects.project6Tag">筆記</span>
+                </div>
+                <div class="scroll-card-content">
+                  <h3 data-i18n="projects.project6Title">HCI 互動學習筆記</h3>
+                  <p data-i18n="projects.project6Desc">人機互動課程 Week 1–7 視覺化知識梳理、Fitts 定律與考前速查面板。</p>
+                </div>
+              </a>
             </div>
 
-            <!-- 右侧项目轮播 -->
-            <div class="horizontal-scroll-wrapper">
-                <div class="scroll-mask-container">
-                    <div class="cards-scroll-container" id="projectSlider">
-                        <!-- 卡片 1 -->
-                        <div class="scroll-card" onclick="window.open('./journey.html', '_self')">
-                            <div class="scroll-card-thumbnail" style="background-image:url('./assets/images/Hackintosh.png')">
-                                <div class="card-tag" data-i18n="projects.project1Tag">Story</div>
-                            </div>
-                            <div class="scroll-card-content">
-                                <h3 data-i18n="projects.project1Title">我的黑蘋果之旅 &amp; 配置分享</h3>
-                                <p data-i18n="projects.project1Desc">從誤刪 Windows 到完美驅動：記錄引領我走入程式與折騰世界的黑蘋果啟蒙之旅。</p>
-                            </div>
-                        </div>
-                        <!-- 卡片 2 -->
-                        <div class="scroll-card" onclick="window.open('./CarbonFootprintTracker.html', '_self')">
-                            <div class="scroll-card-thumbnail" style="background-image:url('./assets/images/CarbonFootprintTracker.png')">
-                                <div class="card-tag" data-i18n="projects.project1Tag">iOS</div>
-                            </div>
-                            <div class="scroll-card-content">
-                                <h3>碳足跡追蹤器</h3>
-                                <p>初嘗AI 輔助開發（提示詞工程 + 架構規劃 + 迭代除錯）</p>
-                            </div>
-                        </div>
-                        <!-- 卡片 3 -->
-                        <div class="scroll-card" onclick="window.open('./AssoFYP.html', '_self')">
-                            <div class="scroll-card-thumbnail" style="background-image:url('./assets/images/AssoFYP.png')">
-                                <div class="card-tag" data-i18n="projects.project1Tag">畢設</div>
-                            </div>
-                            <div class="scroll-card-content">
-                                <h3>反應訓練遊戲主機</h3>
-                                <p>為銀髮族設計的認知復健裝置</p>
-                            </div>
-                        </div>
-                        <!-- 卡片 4 -->
-                        <div class="scroll-card" onclick="window.open('./genshinimpactUGC.html', '_self')">
-                            <div class="scroll-card-thumbnail" style="background-image:url('./assets/images/千星奇域.png')">
-                                <div class="card-tag" data-i18n="projects.project1Tag">Story</div>
-                            </div>
-                            <div class="scroll-card-content">
-                                <h3>原神千星奇域开发分享</h3>
-                                <p>訓練營開發的踩坑與經驗分享</p>
-                            </div>
-                        </div>
-                        <!-- 卡片 5 -->
-                        <div class="scroll-card" onclick="window.open('games.html', '_self')">
-                            <div class="scroll-card-thumbnail" style="background-image:url(https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80)">
-                                <div class="card-tag" data-i18n="projects.project2Tag">Games</div>
-                            </div>
-                            <div class="scroll-card-content">
-                                <h3 data-i18n="projects.project2Title">小遊戲實驗室</h3>
-                                <p data-i18n="projects.project2Desc">收錄在學校開發的各種趣味網頁小遊戲，點擊立即開玩！</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="carousel-bottom-controls">
-                        <button class="nav-btn prev-btn" disabled><i class="fas fa-arrow-left"></i></button>
-                        <div id="dots-mount-point"></div>
-                        <button class="nav-btn next-btn">Next <i class="fas fa-arrow-right"></i></button>
-                    </div>
-                </div>
+            <div class="carousel-bottom-controls">
+              <button type="button" class="nav-btn prev-btn" disabled data-i18n-aria="projects.prevAria" aria-label="上一個項目">
+                <i class="fas fa-arrow-left" aria-hidden="true"></i>
+              </button>
+              <div id="dots-mount-point"></div>
+              <button type="button" class="nav-btn next-btn" data-i18n-aria="projects.nextAria" aria-label="下一個項目">
+                <span class="i18n-text" data-i18n="projects.nextBtn">下一項</span>
+                <i class="fas fa-arrow-right" aria-hidden="true"></i>
+              </button>
             </div>
+          </div>
         </div>
+      </div>
     </section>
 
     <!-- ===== PODCAST ===== -->
     <section id="PodcastHero" class="podcast-hero-section">
-        <div class="section-header">
-            <h2 class="section-title">
-                <span data-i18n="podcast.title">Podcast</span>
-                <span class="rocket-icon">🎙️</span>
-            </h2>
+      <div class="section-header">
+        <h2 class="section-title">
+          <span data-i18n="podcast.title">播客</span>
+          <span class="rocket-icon" aria-hidden="true">🎙️</span>
+        </h2>
+      </div>
+      <div class="podcast-layout">
+        <div class="podcast-left-stage">
+          <div class="podcast-stack" id="podcastStack"></div>
+          <div class="podcast-sidebar" id="podcastSidebar"></div>
         </div>
-        <div class="podcast-layout">
-            <div class="podcast-left-stage">
-                <div class="podcast-stack" id="podcastStack"></div>
-                <div class="podcast-sidebar" id="podcastSidebar"></div>
-            </div>
 
-            <div class="podcast-player-card">
-                <div class="episode-info-row">
-                    <div class="episode-cover-box">
-                        <img id="episodeCover" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Ep Cover" />
-                    </div>
-                    <div class="episode-text-content">
-                        <span id="episodeDate" class="episode-date" data-i18n="podcast.datePlaceholder">Loading date...</span>
-                        <h3 id="podcastTitle" data-i18n="podcast.titlePlaceholder">Loading latest episode...</h3>
-                        <div class="episode-desc-wrapper">
-                            <p id="podcastDesc" data-i18n="podcast.descPlaceholder">Fetching latest news stories...</p>
-                            <button id="toggleDescBtn" class="toggle-desc-btn"><i class="fas fa-chevron-down"></i></button>
-                        </div>
-                    </div>
-                </div>
-                <div class="player-controls-row">
-                    <div class="time-display" id="podcastTime">
-                        <span class="highlight-time" data-i18n="podcast.currentTime">00:00</span> / <span class="highlight-time" data-i18n="podcast.totalTime">--:--</span>
-                    </div>
-                    <button id="podcastPlayBtn" class="hero-play-btn"><i class="fas fa-play"></i></button>
-                    <div class="hero-progress-wrapper">
-                        <div class="hero-progress-bg">
-                            <div id="podcastProgress" class="hero-progress-fill"></div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="podcast-divider"></div>
-                <h4 class="playlist-header"><i class="fas fa-list-ul"></i> <span data-i18n="podcast.playlistHeader">Episodes List</span></h4>
-                <div id="podcastPlaylist" class="podcast-playlist-box">
-                    <div class="playlist-loading"><i class="fas fa-spinner fa-spin"></i> <span data-i18n="podcast.playlistLoading">Loading episodes...</span></div>
-                </div>
+        <div class="podcast-player-card">
+          <div class="episode-info-row">
+            <div class="episode-cover-box">
+              <img id="episodeCover" src="assets/images/cover-placeholder.svg" alt="播客節目封面" width="170" height="170" loading="lazy" />
             </div>
+            <div class="episode-text-content">
+              <span id="episodeDate" class="episode-date" data-i18n="podcast.datePlaceholder">加載日期...</span>
+              <h3 id="podcastTitle" data-i18n="podcast.titlePlaceholder">加載最新集...</h3>
+              <div class="episode-desc-wrapper">
+                <p id="podcastDesc" data-i18n="podcast.descPlaceholder">獲取最新新聞...</p>
+                <button type="button" id="toggleDescBtn" class="toggle-desc-btn" aria-expanded="false" aria-controls="podcastDesc" data-i18n-aria="podcast.toggleDesc" aria-label="展開或收合劇集簡介">
+                  <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="player-controls-row">
+            <div class="time-display" id="podcastTime">
+              <span class="highlight-time" data-i18n="podcast.currentTime">00:00</span> / <span class="highlight-time" data-i18n="podcast.totalTime">--:--</span>
+            </div>
+            <button type="button" id="podcastPlayBtn" class="hero-play-btn" data-i18n-aria="podcast.play" aria-label="播放播客">
+              <i class="fas fa-play" aria-hidden="true"></i>
+            </button>
+            <div class="hero-progress-wrapper" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-i18n-aria="podcast.seekLabel" aria-label="播客播放進度">
+              <div class="hero-progress-bg">
+                <div id="podcastProgress" class="hero-progress-fill"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="podcast-divider"></div>
+          <h4 class="playlist-header"><i class="fas fa-list-ul" aria-hidden="true"></i> <span data-i18n="podcast.playlistHeader">劇集列表</span></h4>
+          <div id="podcastPlaylist" class="podcast-playlist-box" role="region" aria-label="播客劇集列表">
+            <div class="playlist-loading"><i class="fas fa-spinner fa-spin" aria-hidden="true"></i> <span data-i18n="podcast.playlistLoading">加載劇集...</span></div>
+          </div>
         </div>
+      </div>
     </section>
 
     <!-- ===== MUSIC ===== -->
     <section id="Music" class="music-section">
-        <div class="section-header">
-            <h2 class="section-title">
-                <span data-i18n="music.title">音樂</span>
-                <span class="rocket-icon">🎵</span>
-            </h2>
+      <div class="section-header">
+        <h2 class="section-title">
+          <span data-i18n="music.title">音樂</span>
+          <span class="rocket-icon" aria-hidden="true">🎵</span>
+        </h2>
+      </div>
+
+      <div class="pro-player-layout">
+        <div class="pro-player-left">
+          <div class="pro-cover-container">
+            <img id="pro-cover" src="assets/images/cover-placeholder.svg" alt="當前專輯封面" width="250" height="250" loading="lazy" />
+          </div>
+          <h3 id="pro-title" data-i18n="music.noSong">未選擇歌曲</h3>
+          <p id="pro-artist">...</p>
+
+          <div class="pro-progress-bar">
+            <span id="pro-time-current">00:00</span>
+            <div id="pro-seekbar" class="hero-progress-wrapper" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-i18n-aria="music.seekLabel" aria-label="音樂播放進度">
+              <div class="hero-progress-bg">
+                <div id="pro-progress-fill" class="hero-progress-fill"></div>
+              </div>
+            </div>
+            <span id="pro-time-total">00:00</span>
+          </div>
+
+          <div class="pro-controls">
+            <button type="button" id="pro-mode-btn" title="播放模式：列表循環" aria-label="播放模式：列表循環">
+              <i class="fas fa-retweet" aria-hidden="true"></i>
+            </button>
+            <button type="button" id="pro-prev-btn" data-i18n-aria="music.prev" aria-label="上一首">
+              <i class="fas fa-step-backward" aria-hidden="true"></i>
+            </button>
+            <button type="button" id="pro-play-btn" class="play-btn-main" data-i18n-aria="music.play" aria-label="播放">
+              <i class="fas fa-play" aria-hidden="true"></i>
+            </button>
+            <button type="button" id="pro-next-btn" data-i18n-aria="music.next" aria-label="下一首">
+              <i class="fas fa-step-forward" aria-hidden="true"></i>
+            </button>
+            <button type="button" id="pro-like-btn" data-i18n-aria="music.like" aria-label="收藏歌曲" aria-pressed="false">
+              <i class="far fa-heart" aria-hidden="true"></i>
+            </button>
+          </div>
         </div>
 
-        <div class="pro-player-layout">
-            <!-- 左控制台 -->
-            <div class="pro-player-left">
-                <div class="pro-cover-container">
-                    <img id="pro-cover" src="https://via.placeholder.com/300?text=Select+a+Song" alt="Album Cover" />
-                </div>
-                <h3 id="pro-title">未選擇歌曲</h3>
-                <p id="pro-artist">...</p>
-
-                <div class="pro-progress-bar">
-                    <span id="pro-time-current">00:00</span>
-                    <input type="range" id="pro-seekbar" value="0" min="0" max="100" />
-                    <span id="pro-time-total">00:00</span>
-                </div>
-
-                <div class="pro-controls">
-                    <button id="pro-mode-btn" title="列表循環"><i class="fas fa-retweet"></i></button>
-                    <button id="pro-prev-btn"><i class="fas fa-step-backward"></i></button>
-                    <button id="pro-play-btn" class="play-btn-main"><i class="fas fa-play"></i></button>
-                    <button id="pro-next-btn"><i class="fas fa-step-forward"></i></button>
-                    <button id="pro-like-btn"><i class="far fa-heart"></i></button>
-                </div>
+        <div class="pro-player-right">
+          <div class="playlist-header-controls">
+            <h4><i class="fas fa-list-ul" aria-hidden="true"></i> <span data-i18n="music.playlistHeader">播放列表</span></h4>
+            <div class="custom-select" id="pro-sort-dropdown">
+              <button type="button" id="pro-sort-trigger" class="custom-select-trigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="pro-sort-menu" data-i18n-aria="music.sortLabel" aria-label="排序方式">
+                <span id="pro-sort-label" data-i18n="music.sortDefault">默認排序</span>
+                <i class="fas fa-chevron-down custom-select-arrow" aria-hidden="true"></i>
+              </button>
+              <ul id="pro-sort-menu" class="custom-select-menu" role="listbox" tabindex="-1" hidden>
+                <li role="option" class="custom-select-option is-selected" data-value="default" aria-selected="true">
+                  <span data-i18n="music.sortDefault">默認排序</span>
+                  <i class="fas fa-check option-check" aria-hidden="true"></i>
+                </li>
+                <li role="option" class="custom-select-option" data-value="alphabet" aria-selected="false">
+                  <span data-i18n="music.sortAlpha">A-Z (歌名)</span>
+                  <i class="fas fa-check option-check" aria-hidden="true"></i>
+                </li>
+                <li role="option" class="custom-select-option" data-value="artist" aria-selected="false">
+                  <span data-i18n="music.sortArtist">按歌手</span>
+                  <i class="fas fa-check option-check" aria-hidden="true"></i>
+                </li>
+                <li role="option" class="custom-select-option" data-value="liked" aria-selected="false">
+                  <span data-i18n="music.sortLiked">❤️ 已喜歡</span>
+                  <i class="fas fa-check option-check" aria-hidden="true"></i>
+                </li>
+              </ul>
             </div>
-
-            <!-- 右歌单 -->
-            <div class="pro-player-right">
-                <div class="playlist-header-controls">
-                    <h4><i class="fas fa-list-ul"></i> 播放列表</h4>
-                    <select id="pro-sort-select">
-                        <option value="default">默認排序</option>
-                        <option value="alphabet">A-Z (歌名)</option>
-                        <option value="artist">按歌手</option>
-                        <option value="liked">❤️ 已喜歡</option>
-                    </select>
-                </div>
-                <div id="pro-playlist" class="pro-playlist-container"></div>
-            </div>
+          </div>
+          <div id="pro-playlist-notice" class="pro-playlist-notice" role="status" aria-live="polite"></div>
+          <div id="pro-playlist" class="pro-playlist-container" role="region" aria-label="音樂播放列表"></div>
         </div>
+      </div>
     </section>
-
-    <!-- ===== MINI PLAYER ===== -->
-    <div id="mini-player" class="mini-player">
-        <div class="mini-player-inner">
-            <div class="mini-cover-wrapper">
-                <img id="mini-cover" src="https://via.placeholder.com/80" alt="cover" />
-                <div class="mini-overlay">
-                    <button id="mini-play-btn"><i class="fas fa-play" style="transform:translateX(2px);"></i></button>
-                </div>
-            </div>
-            <div class="mini-info">
-                <div id="mini-title" class="mini-title">未选择</div>
-                <div id="mini-subtitle" class="mini-subtitle">--</div>
-            </div>
-        </div>
-        <div class="mini-progress-bg">
-            <div id="mini-progress" class="mini-progress-fill"></div>
-        </div>
-    </div>
 
     <!-- ===== TOOLS ===== -->
     <section id="Link" class="link-section">
-        <div class="section-header">
-            <h2 class="section-title">
-                <span data-i18n="tools.title">實用工具</span>
-                <span class="rocket-icon">🚀</span>
-                <button id="retest-btn" class="refresh-btn" title="重新獲取網絡資訊"><i class="fas fa-sync-alt"></i></button>
-            </h2>
+      <div class="section-header">
+        <h2 class="section-title">
+          <span data-i18n="tools.title">實用工具</span>
+          <span class="rocket-icon" aria-hidden="true">🚀</span>
+          <button type="button" id="retest-btn" class="refresh-btn" data-i18n-title="tools.retestNet" data-i18n-aria="tools.retestNet" title="重新獲取網絡資訊" aria-label="重新獲取網絡資訊">
+            <i class="fas fa-sync-alt" aria-hidden="true"></i>
+          </button>
+        </h2>
+      </div>
+
+      <div class="network-dashboard" aria-live="polite">
+        <div class="dashboard-header">
+          <h3><i class="fas fa-globe-asia" aria-hidden="true"></i> <span data-i18n="tools.dashboardTitle">網絡連接信息</span></h3>
+          <div class="ip-group">
+            <span id="ip-address-v4" class="highlight-ip v4" data-i18n="tools.ipv4">IPv4: 檢測中...</span>
+            <span id="ip-address-v6" class="highlight-ip v6" style="display:none" data-i18n="tools.ipv6">IPv6: ...</span>
+          </div>
+        </div>
+        <div class="dashboard-grid">
+          <div class="info-item">
+            <span class="label" data-i18n="tools.location">國家/地區</span>
+            <span class="value" id="ip-location">...</span>
+          </div>
+          <div class="info-item">
+            <span class="label" data-i18n="tools.asn">ASN / 機構</span>
+            <div class="tags-container" id="asn-tags">
+              <span class="info-tag tag-loading" data-i18n="tools.analyzing">分析中...</span>
+            </div>
+          </div>
+          <div class="info-item">
+            <span class="label" data-i18n="tools.ipType">IP 類型</span>
+            <div class="tags-container" id="ip-tags">
+              <span class="info-tag tag-loading" data-i18n="tools.analyzing">分析中...</span>
+            </div>
+          </div>
+          <div class="info-item advanced">
+            <span class="label" data-i18n="tools.fraud">風險估算 (Risk Estimate)</span>
+            <span class="value safe-score" id="fraud-score" data-i18n="tools.calculating">計算中...</span>
+          </div>
         </div>
 
-        <div class="network-dashboard">
-            <div class="dashboard-header">
-                <h3><i class="fas fa-globe-asia"></i> <span data-i18n="tools.dashboardTitle">網絡連接信息</span></h3>
-                <div class="ip-group">
-                    <span id="ip-address-v4" class="highlight-ip v4" data-i18n="tools.ipv4">IPv4: Detecting...</span>
-                    <span id="ip-address-v6" class="highlight-ip v6" style="display:none" data-i18n="tools.ipv6">IPv6: ...</span>
-                </div>
-            </div>
-            <div class="dashboard-grid">
-                <div class="info-item">
-                    <span class="label" data-i18n="tools.location">國家/地區</span>
-                    <span class="value" id="ip-location">...</span>
-                </div>
-                <div class="info-item">
-                    <span class="label" data-i18n="tools.asn">ASN / 機構</span>
-                    <div class="tags-container" id="asn-tags">
-                        <span class="info-tag tag-loading" data-i18n="tools.analyzing">Analyzing...</span>
-                    </div>
-                </div>
-                <div class="info-item">
-                    <span class="label" data-i18n="tools.ipType">IP 類型</span>
-                    <div class="tags-container" id="ip-tags">
-                        <span class="info-tag tag-loading" data-i18n="tools.analyzing">Analyzing...</span>
-                    </div>
-                </div>
-                <div class="info-item advanced">
-                    <span class="label" data-i18n="tools.fraud">欺詐值 (Fraud Score)</span>
-                    <span class="value safe-score" id="fraud-score" data-i18n="tools.calculating">Calculating...</span>
-                </div>
-            </div>
+        <div class="dashboard-divider"></div>
 
-            <div class="dashboard-divider"></div>
-
-            <div class="detection-grid">
-                <div class="detection-column">
-                    <h4 class="detection-title" data-i18n="tools.privacy">隱私檢測</h4>
-                    <ul class="detection-list" id="privacy-list">
-                        <li id="d-vpn"><span class="d-label" data-i18n="tools.vpn">VPN</span> <i class="fas fa-spinner fa-spin status-icon neutral"></i></li>
-                        <li id="d-proxy"><span class="d-label" data-i18n="tools.proxy">代理 (Proxy)</span> <i class="fas fa-spinner fa-spin status-icon neutral"></i></li>
-                        <li id="d-tor"><span class="d-label" data-i18n="tools.tor">Tor 出口</span> <i class="fas fa-spinner fa-spin status-icon neutral"></i></li>
-                        <li id="d-relay"><span class="d-label" data-i18n="tools.relay">中繼 (Relay)</span> <i class="fas fa-spinner fa-spin status-icon neutral"></i></li>
-                        <li id="d-hosting"><span class="d-label" data-i18n="tools.hosting">託管 (Hosting)</span> <i class="fas fa-spinner fa-spin status-icon neutral"></i></li>
-                    </ul>
-                </div>
-                <div class="detection-column">
-                    <h4 class="detection-title" data-i18n="tools.network">網絡檢測</h4>
-                    <ul class="detection-list" id="network-list">
-                        <li id="d-service"><span class="d-label" data-i18n="tools.serviceType">服務類型</span> <span class="d-value" id="service-type-val" data-i18n="tools.detecting">Detecting...</span></li>
-                        <li id="d-anycast"><span class="d-label" data-i18n="tools.anycast">AnyCast</span> <i class="fas fa-spinner fa-spin status-icon neutral"></i></li>
-                        <li id="d-mobile"><span class="d-label" data-i18n="tools.mobile">移動網絡</span> <i class="fas fa-spinner fa-spin status-icon neutral"></i></li>
-                        <li id="d-edu"><span class="d-label" data-i18n="tools.edu">教育網</span> <i class="fas fa-spinner fa-spin status-icon neutral"></i></li>
-                        <li id="d-satellite"><span class="d-label" data-i18n="tools.satellite">衛星網絡</span> <i class="fas fa-spinner fa-spin status-icon neutral"></i></li>
-                    </ul>
-                </div>
-            </div>
+        <div class="detection-grid">
+          <div class="detection-column">
+            <h4 class="detection-title" data-i18n="tools.privacy">隱私檢測</h4>
+            <ul class="detection-list" id="privacy-list">
+              <li id="d-vpn"><span class="d-label" data-i18n="tools.vpn">VPN</span> <i class="fas fa-spinner fa-spin status-icon neutral" aria-hidden="true"></i></li>
+              <li id="d-proxy"><span class="d-label" data-i18n="tools.proxy">代理 (Proxy)</span> <i class="fas fa-spinner fa-spin status-icon neutral" aria-hidden="true"></i></li>
+              <li id="d-tor"><span class="d-label" data-i18n="tools.tor">Tor 出口</span> <i class="fas fa-spinner fa-spin status-icon neutral" aria-hidden="true"></i></li>
+              <li id="d-relay"><span class="d-label" data-i18n="tools.relay">中繼 (Relay)</span> <i class="fas fa-spinner fa-spin status-icon neutral" aria-hidden="true"></i></li>
+              <li id="d-hosting"><span class="d-label" data-i18n="tools.hosting">託管 (Hosting)</span> <i class="fas fa-spinner fa-spin status-icon neutral" aria-hidden="true"></i></li>
+            </ul>
+          </div>
+          <div class="detection-column">
+            <h4 class="detection-title" data-i18n="tools.network">網絡檢測</h4>
+            <ul class="detection-list" id="network-list">
+              <li id="d-service"><span class="d-label" data-i18n="tools.serviceType">服務類型</span> <span class="d-value" id="service-type-val" data-i18n="tools.detecting">檢測中...</span></li>
+              <li id="d-anycast"><span class="d-label" data-i18n="tools.anycast">AnyCast</span> <i class="fas fa-spinner fa-spin status-icon neutral" aria-hidden="true"></i></li>
+              <li id="d-mobile"><span class="d-label" data-i18n="tools.mobile">移動網絡</span> <i class="fas fa-spinner fa-spin status-icon neutral" aria-hidden="true"></i></li>
+              <li id="d-edu"><span class="d-label" data-i18n="tools.edu">教育網</span> <i class="fas fa-spinner fa-spin status-icon neutral" aria-hidden="true"></i></li>
+              <li id="d-satellite"><span class="d-label" data-i18n="tools.satellite">衛星網絡</span> <i class="fas fa-spinner fa-spin status-icon neutral" aria-hidden="true"></i></li>
+            </ul>
+          </div>
         </div>
+      </div>
 
-        <div class="link-dashboard-action">
-            <button id="retest-ping-btn" class="ping-refresh-btn" title="重新測試延遲">
-                <i class="fas fa-sync-alt"></i> <span>重新測試延遲</span>
-            </button>
-        </div>
+      <div class="link-dashboard-action">
+        <button type="button" id="retest-ping-btn" class="ping-refresh-btn" data-i18n-title="tools.retestPing" title="重新測試延遲">
+          <i class="fas fa-sync-alt" aria-hidden="true"></i> <span data-i18n="tools.retestPing">重新測試延遲</span>
+        </button>
+      </div>
 
-        <div class="link-container">
-            <div class="link-card cf-card" data-test-url="https://1.1.1.1/favicon.ico" onclick="window.open('https://1.1.1.1', '_blank')">
-                <div class="card-overlay"></div>
-                <h3><i class="fa-solid fa-cloud"></i> <span data-i18n="tools.linkCloudflare">CloudFlare IP</span></h3>
-                <div class="network-status"><span class="status-dot"></span><span class="latency-text" data-i18n="tools.linkStatus">Testing...</span></div>
-            </div>
-            <div class="link-card google-card" data-test-url="https://www.google.com/favicon.ico" onclick="window.open('https://www.google.com', '_blank')">
-                <div class="card-overlay"></div>
-                <h3><i class="fab fa-google"></i> <span data-i18n="tools.linkGoogle">Google</span></h3>
-                <div class="network-status"><span class="status-dot"></span><span class="latency-text" data-i18n="tools.linkStatus">Testing...</span></div>
-            </div>
-            <div class="link-card github-card" data-test-url="https://github.com/favicon.ico" onclick="window.open('https://github.com', '_blank')">
-                <div class="card-overlay"></div>
-                <h3><i class="fab fa-github"></i> <span data-i18n="tools.linkGithub">GitHub</span></h3>
-                <div class="network-status"><span class="status-dot"></span><span class="latency-text" data-i18n="tools.linkStatus">Testing...</span></div>
-            </div>
-            <div class="link-card youtube-card" data-test-url="https://www.youtube.com/favicon.ico" onclick="window.open('https://www.youtube.com', '_blank')">
-                <div class="card-overlay"></div>
-                <h3><i class="fab fa-youtube"></i> <span data-i18n="tools.linkYoutube">YouTube</span></h3>
-                <div class="network-status"><span class="status-dot"></span><span class="latency-text" data-i18n="tools.linkStatus">Testing...</span></div>
-            </div>
-            <div class="link-card bilibili-card" data-test-url="https://www.bilibili.com/favicon.ico" onclick="window.open('https://www.bilibili.com', '_blank')">
-                <div class="card-overlay"></div>
-                <h3><i class="fab fa-bilibili"></i> <span data-i18n="tools.linkBilibili">Bilibili</span></h3>
-                <div class="network-status"><span class="status-dot"></span><span class="latency-text" data-i18n="tools.linkStatus">Testing...</span></div>
-            </div>
-            <div class="link-card chatgpt-card" data-test-url="https://openai.com/favicon.ico" onclick="window.open('https://chat.openai.com', '_blank')">
-                <div class="card-overlay"></div>
-                <h3><i class="fas fa-robot"></i> <span data-i18n="tools.linkChatgpt">ChatGPT</span></h3>
-                <div class="network-status"><span class="status-dot"></span><span class="latency-text" data-i18n="tools.linkStatus">Testing...</span></div>
-            </div>
-        </div>
+      <div class="link-container">
+        <a class="link-card cf-card" href="https://1.1.1.1" target="_blank" rel="noopener noreferrer" data-test-url="https://1.1.1.1/favicon.ico">
+          <h3><i class="fa-solid fa-cloud" aria-hidden="true"></i> <span data-i18n="tools.linkCloudflare">CloudFlare IP</span></h3>
+          <div class="network-status"><span class="status-dot" aria-hidden="true"></span><span class="latency-text" data-i18n="tools.linkStatus">測試中...</span></div>
+        </a>
+        <a class="link-card google-card" href="https://www.google.com" target="_blank" rel="noopener noreferrer" data-test-url="https://www.google.com/favicon.ico">
+          <h3><i class="fab fa-google" aria-hidden="true"></i> <span data-i18n="tools.linkGoogle">Google</span></h3>
+          <div class="network-status"><span class="status-dot" aria-hidden="true"></span><span class="latency-text" data-i18n="tools.linkStatus">測試中...</span></div>
+        </a>
+        <a class="link-card github-card" href="https://github.com" target="_blank" rel="noopener noreferrer" data-test-url="https://github.com/favicon.ico">
+          <h3><i class="fab fa-github" aria-hidden="true"></i> <span data-i18n="tools.linkGithub">GitHub</span></h3>
+          <div class="network-status"><span class="status-dot" aria-hidden="true"></span><span class="latency-text" data-i18n="tools.linkStatus">測試中...</span></div>
+        </a>
+        <a class="link-card youtube-card" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" data-test-url="https://www.youtube.com/favicon.ico">
+          <h3><i class="fab fa-youtube" aria-hidden="true"></i> <span data-i18n="tools.linkYoutube">YouTube</span></h3>
+          <div class="network-status"><span class="status-dot" aria-hidden="true"></span><span class="latency-text" data-i18n="tools.linkStatus">測試中...</span></div>
+        </a>
+        <a class="link-card bilibili-card" href="https://www.bilibili.com" target="_blank" rel="noopener noreferrer" data-test-url="https://www.bilibili.com/favicon.ico">
+          <h3><i class="fab fa-bilibili" aria-hidden="true"></i> <span data-i18n="tools.linkBilibili">Bilibili</span></h3>
+          <div class="network-status"><span class="status-dot" aria-hidden="true"></span><span class="latency-text" data-i18n="tools.linkStatus">測試中...</span></div>
+        </a>
+        <a class="link-card chatgpt-card" href="https://chat.openai.com" target="_blank" rel="noopener noreferrer" data-test-url="https://openai.com/favicon.ico">
+          <h3><i class="fas fa-robot" aria-hidden="true"></i> <span data-i18n="tools.linkChatgpt">ChatGPT</span></h3>
+          <div class="network-status"><span class="status-dot" aria-hidden="true"></span><span class="latency-text" data-i18n="tools.linkStatus">測試中...</span></div>
+        </a>
+      </div>
     </section>
+  </main>
 
-    <!-- ===== FOOTER ===== -->
-    <footer class="site-footer">
-        <div class="footer-container">
-            <div class="footer-section">
-                <h4 data-i18n="footer.copyrightTitle">Copyright</h4>
-                <p data-i18n="footer.copyright">© 2025 oops. 保留一切權利.</p>
-            </div>
-            <div class="footer-section">
-                <h4 data-i18n="footer.signalTitle">信号追踪</h4>
-                <div class="social-links">
-                    <a href="mailto:mail@oops.us.kg"><i class="fab fa-google"></i>：<span data-i18n="footer.email">mail@oops.us.kg</span></a>
-                    <a href="https://github.com/s121091"><i class="fab fa-github"></i>：<span data-i18n="footer.github">s121091</span></a>
-                </div>
-            </div>
+  <!-- ===== MINI PLAYER ===== -->
+  <aside id="mini-player" class="mini-player" aria-label="迷你播放器">
+    <div class="mini-player-inner">
+      <div class="mini-cover-wrapper">
+        <img id="mini-cover" src="assets/images/cover-placeholder.svg" alt="迷你播放器封面" width="48" height="48" />
+        <div class="mini-overlay">
+          <button type="button" id="mini-play-btn" aria-label="播放或暫停">
+            <i class="fas fa-play" style="transform:translateX(2px);" aria-hidden="true"></i>
+          </button>
         </div>
-    </footer>
+      </div>
+      <div class="mini-info">
+        <div id="mini-title" class="mini-title" data-i18n="music.noSong">未選擇歌曲</div>
+        <div id="mini-subtitle" class="mini-subtitle">--</div>
+      </div>
+    </div>
+    <div class="mini-progress-bg">
+      <div id="mini-progress" class="mini-progress-fill"></div>
+    </div>
+  </aside>
 
-    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
-    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
-    <script src="script.js"></script>
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-section">
+        <h4 data-i18n="footer.copyrightTitle">版權</h4>
+        <p data-i18n="footer.copyright">© 2026 oops. 保留一切權利.</p>
+      </div>
+      <div class="footer-section">
+        <h4 data-i18n="footer.navTitle">導航鏈接</h4>
+        <ul class="footer-links">
+          <li><a href="#Ps" data-i18n="footer.navHome">返回首頁</a></li>
+          <li><a href="games/index.html" data-i18n="footer.navGames">小遊戲實驗室</a></li>
+          <li><a href="notes/hci/index.html" data-i18n="footer.navHci">HCI 筆記</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4 data-i18n="footer.signalTitle">信號追蹤</h4>
+        <div class="social-links">
+          <a href="mailto:mail@oops.us.kg"><i class="fas fa-envelope" aria-hidden="true"></i> <span data-i18n="footer.email">mail@oops.us.kg</span></a>
+          <a href="https://github.com/s121091" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> <span data-i18n="footer.github">s121091</span></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
 </body>
 </html>

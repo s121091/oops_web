@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="原神千星奇域編輯器開發實錄：節點圖邏輯、字典負載限制與面板公式推導複盤。" />
+  <title>千星編輯器開發實錄 | oops</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg" />
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link" data-i18n="skipLink">跳至主要內容</a>
+
+  <nav aria-label="主導航">
+    <a href="../index.html" class="username" data-i18n="username">oops</a>
+    <div id="primaryNavLinks" class="nav-links">
+      <a href="../index.html#Ps" data-i18n="nav.home">個人卡片</a>
+      <a href="../index.html#Projects" data-i18n="nav.projects">項目&amp;隨筆</a>
+      <a href="../index.html#PodcastHero" data-i18n="nav.podcast">播客</a>
+      <a href="../index.html#Music" data-i18n="nav.music">音樂</a>
+      <a href="../index.html#Link" data-i18n="nav.tools">實用工具</a>
+      <a href="../notes/hci/index.html" data-i18n="nav.hci">HCI</a>
+    </div>
+    <div class="nav-actions">
+      <button type="button" class="lang-switch" data-action="toggle-lang" data-i18n="langSwitch" aria-label="Switch to English">EN</button>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primaryNavLinks" aria-label="開啟導航選單">
+        <i class="fas fa-bars" aria-hidden="true"></i>
+      </button>
+    </div>
+  </nav>
+
+  <main id="main-content" class="journey-container">
+    <a href="../index.html" class="back-home-btn">
+      <i class="fas fa-arrow-left" aria-hidden="true"></i> <span data-i18n="common.backHome">返回主頁</span>
+    </a>
+
+    <div class="journey-header">
+      <h1 data-i18n="ugc.title">原神「訓練營」</h1>
+      <p class="subtitle" data-i18n="ugc.subtitle">-- 千星奇域開發記 --</p>
+    </div>
+
+    <div class="article-grid">
+      <aside class="article-sidebar" aria-label="專案摘要">
+        <div class="article-card status-card">
+          <h2><i class="fas fa-project-diagram" aria-hidden="true"></i> <span data-i18n="ugc.statusTitle">專案狀態</span></h2>
+          <ul class="hardware-list">
+            <li><strong>狀態：</strong><span class="status-badge--paused">⚡ 爛尾(待重啟)</span></li>
+            <li><strong>開發時長：</strong>約 4 週</li>
+            <li><strong>開發模式：</strong>經典模式</li>
+            <li><strong>主要瓶頸：</strong>聖遺物 API 未開放</li>
+          </ul>
+          <a href="https://youtu.be/e-zn0_ymh2I" target="_blank" rel="noopener noreferrer" class="github-btn">
+            <i class="fab fa-youtube" aria-hidden="true"></i> <span data-i18n="ugc.demoBtn">查看項目演示</span>
+          </a>
+        </div>
+
+        <div class="article-card tech-card">
+          <h2><i class="fas fa-code" aria-hidden="true"></i> <span data-i18n="ugc.techTitle">技術棧</span></h2>
+          <div class="thanks-tags">
+            <span class="thanks-tag">千星編輯器</span>
+            <span class="thanks-tag">節點圖</span>
+            <span class="thanks-tag">字典 &amp; 結構體</span>
+            <span class="thanks-tag">懸浮交互頁</span>
+            <span class="thanks-tag">經典模式</span>
+          </div>
+        </div>
+
+        <div class="article-card video-card">
+          <h2><i class="fas fa-headphones" aria-hidden="true"></i> <span data-i18n="ugc.bgmTitle">好歌推薦</span></h2>
+          <p class="video-desc" data-i18n="ugc.bgmDesc">點擊播放</p>
+          <div class="video-wrapper">
+            <iframe
+              title="Bilibili 背景音樂播放器：灰澈 x Jimce何"
+              loading="lazy"
+              src="https://www.bilibili.com/blackboard/html5mobileplayer.html?isOutside=true&aid=21174982&bvid=BV1ZW411g7Di&cid=34768747&p=1&danmaku=0&muted=0"
+              allowfullscreen></iframe>
+          </div>
+          <div class="video-credit">
+            BGM: 灰澈 x Jimce何 - <a href="https://www.bilibili.com/video/BV1ZW411g7Di/" target="_blank" rel="noopener noreferrer">Source</a>
+          </div>
+        </div>
+      </aside>
+
+      <div class="article-content">
+        <article class="article-card story-card">
+          <h2>為什麼想做這個？</h2>
+          <p>從原神私服消失之後，我一直有一個需求：我想要一個地方，可以在我原本的角色面板基礎上，直接測試專武的傷害差距。</p>
+          <p>看測評影片、看攻略文章，永遠是「別人的面板」。千個玩家有千種練度，只有親手裝上武器、親手砍出傷害，才知道這把武器對自己值不值得抽。畢竟抽專武不是一筆小錢。</p>
+          <p>你可能會說：「現在 UGC 裡面有木樁啊，進去測不就好了？」但目前的木樁關卡，大多需要玩家自己拿計算機，手動輸入攻擊力、暴擊率、暴擊傷害……非常繁瑣。沒有一個關卡是「選武器 → 自動換面板 → 直接砍」。</p>
+          <p>所以我想做一個東西：原神版的「訓練營」。後來想想，反正都要做武器系統了，不如連命座也一起做，這樣大家還能試試命座的提升到底有沒有用。</p>
+
+          <div class="blog-image">
+            <img src="../assets/images/projects/genshin-ugc/ui-1.jpg" alt="千星訓練營 UI 設計圖 1：武器選擇介面" loading="lazy" />
+            <img src="../assets/images/projects/genshin-ugc/ui-2.jpg" alt="千星訓練營 UI 設計圖 2：角色面板配置" loading="lazy" />
+            <img src="../assets/images/projects/genshin-ugc/ui-3.jpg" alt="千星訓練營 UI 設計圖 3：頁籤切換" loading="lazy" />
+            <img src="../assets/images/projects/genshin-ugc/ui-4.jpg" alt="千星訓練營 UI 設計圖 4：訓練場預覽" loading="lazy" />
+            <div class="image-caption">▲ UI 界面設計</div>
+          </div>
+
+          <h2>我覺得我可以做出來</h2>
+          <p>開發前期，我先從最簡單的 UI 控件開始。千星的 UI 編輯器其實不難，稍微摸一下就會了。但因為我選的是經典模式，所以第一個坑就來了：開關按鈕只能放在「懸浮交互頁」裡面，而且必須綁定變量才能使用。我一開始不知道這件事，卡了很久。</p>
+          <p>另外，我起初不知道素材庫可以做通用模板。比如做一個文本框，綁定變量 <code>{1}</code>，就能實現同一套素材顯示不同文字。結果我創建了大量重複的美術文件，後期維護非常痛苦。</p>
+
+          <h2>節點圖才是真正的噩夢</h2>
+          <p>UI 弄完之後，進入節點圖開發。這是最難的部分。我猜項目組是為了照顧不會寫代碼的開發者，也為了避免一些安全問題，所以才用節點圖代替代碼。但對我來說，這基本上等於重新學一門語言。我反反覆覆地去翻開發者文檔，試錯，再翻，再試錯。</p>
+
+          <div class="blog-image">
+            <img src="../assets/images/projects/genshin-ugc/node-graph.jpg" alt="千星編輯器節點圖邏輯連線截圖" loading="lazy" />
+            <div class="image-caption">▲ 節點圖</div>
+          </div>
+
+          <h3>第一個問題：獲取實體</h3>
+          <p>假設我把節點圖掛在角色身上，那「獲取實體」應該拿到的就是角色實體吧？結果不是。拿到的是一個不知道是什麼的實體 ID。為什麼不知道？因為日誌只會返回一串數字，而你沒辦法用這串數字去反查它是誰。你只能猜。</p>
+          <p>後來我找到了兩個方法可以拿到角色實體：一個是用「實體創建時」事件觸發節點，把輸出的實體保存下來；另一個是用「獲取在場所有角色列表」，然後取列表的第 0 位。</p>
+
+          <h3>第二個問題：效果系統</h3>
+          <p>當我要實現角色數值修改時，第一時間想到的是「添加單位狀態」——這聽起來就是 Buff 系統吧？結果不行。效果只對造物和物品起效，對玩家角色無效。武器也不能綁定效果。這條路直接封死。</p>
+
+          <h3>第三個問題：字典的運算佔用</h3>
+          <p>因為訓練營要覆蓋所有可能性，所以我需要建立角色信息庫和武器信息庫。千星只提供兩種儲存方式：字典和結構體。字典上限是 100 個鍵，而原神角色超過 100 個，所以我需要開兩本字典。每個鍵對應一個結構體，裡面存角色名稱、元素屬性、武器類型。這勉強還能處理。</p>
+          <p>但武器庫就不一樣了。246 把武器，每把 25 條數據，全部塞進字典，開局就消耗將近 50,000 點負載。結果就是：根本進不了關卡。</p>
+
+          <div class="blog-image">
+            <img src="../assets/images/projects/genshin-ugc/asset-overflow.jpg" alt="編輯器資產上限錯誤日誌" loading="lazy" />
+            <img src="../assets/images/projects/genshin-ugc/load-overflow-1.jpg" alt="編輯器負載爆表日誌截圖 1" loading="lazy" />
+            <img src="../assets/images/projects/genshin-ugc/load-overflow-2.jpg" alt="編輯器負載爆表日誌截圖 2" loading="lazy" />
+            <div class="image-caption">▲ 負載爆炸的回傳日誌</div>
+          </div>
+
+          <p>後來我的解法是分字典加延遲載入。先建立單手劍字典，延遲 1 秒，再建立雙手劍字典，再延遲 1 秒，再建立法器……但這個方法時好時壞。有時不加延遲也能跑，有時加了延遲還是爆。</p>
+          <p>有兩個問題我一直沒搞懂。第一，節點圖中 A 執行完再執行 B，這本身就是順序執行了，那延遲到底起到了什麼作用？第二，官方從來沒有解釋過負載到底是怎麼計算的，日誌裡的負載值到底代表什麼。</p>
+
+          <h3>小插曲：UI 卡頓</h3>
+          <p>本來 UI 那邊的設計是一種武器開一個單選項窗口，然後用節點圖判斷當前角色是什麼武器類型，再來顯隱對應的窗口。結果發現窗口太多，界面會非常卡頓。後來換成了頁籤的方式來顯示武器列表。</p>
+
+          <h2>真正讓我放棄的原因</h2>
+          <p>到這裡，其實已經解決了不少問題。但最終讓我決定放棄的，是一個我無法繞過的限制。</p>
+          <p>武器詞條能修改的屬性有限：攻擊力、防禦力、生命值、暴擊率、暴擊傷害、物理傷害加成。元素充能效率和元素精通沒辦法改。這代表有一部分武器注定無法被模擬。</p>
+          <p>但最致命的不是這個，而是攻擊力的計算。上面我提過，因為我們只能基於角色原有面板做加法，所以我們要考慮的不只是武器白值和武器副詞條，還要考慮聖遺物的影響。</p>
+
+          <div class="blog-image">
+            <div class="formula-section">
+              <h3 class="formula-heading">
+                <i class="fas fa-calculator" aria-hidden="true"></i> 攻擊力計算公式（只做加法模式）
+              </h3>
+              <p class="formula-intro">
+                由於千星編輯器不允許讀取聖遺物內部數據，我們只能基於角色「舊面板」做增量加法。
+                以下是換武器時，最終面板攻擊力的完整計算邏輯。
+              </p>
+
+              <div class="formula-notice">
+                <span class="formula-notice-icon" aria-hidden="true">⚠️</span>
+                <div>
+                  <div class="formula-notice-title">重要：本公式為「妥協版」</div>
+                  <div class="formula-notice-body">
+                    由於<strong>千星編輯器未開放聖遺物數據讀取接口</strong>，我們無法取得「聖遺物攻擊力%」與「羽毛固定值」。<br />
+                    因此本公式使用 <code>舊攻擊力 ÷ 舊總白值</code> 作為「黑盒平均倍率」來替代，<br />
+                    這會導致計算結果與遊戲實際值之間存在 <strong class="term-red">約 0.5%～1.5% 的誤差</strong>（詳見下方實測對照）。
+                  </div>
+                </div>
+              </div>
+
+              <div class="formula-vars">
+                <h4>📌 變數定義</h4>
+                <div class="formula-var-grid">
+                  <div><code>舊攻擊力</code> 換武器前的面板總攻擊力</div>
+                  <div><code>舊總白值</code> 角色基礎 + 舊武器基礎</div>
+                  <div><code>舊武器白值</code> 舊武器的基礎攻擊力</div>
+                  <div><code>新武器白值</code> 新武器的基礎攻擊力</div>
+                  <div><code>基礎權重</code> 根據星級&amp;白值查表（如 0.331）</div>
+                  <div><code>新技能%</code> 新武器技能攻擊力%（小數）</div>
+                  <div><code>舊技能%</code> 舊武器技能攻擊力%（小數，需扣掉）</div>
+                </div>
+              </div>
+
+              <div class="formula-step-group">
+                <h4>🧮 第一步：算出基礎值</h4>
+                <div class="formula-step">
+                  <div class="formula-step-label">角色基礎攻擊力</div>
+                  <div class="formula-step-eq">角色基礎 = 舊總白值 - 舊武器白值</div>
+                </div>
+                <div class="formula-step">
+                  <div class="formula-step-label">換上新武器後的總白值</div>
+                  <div class="formula-step-eq">新總白值 = 角色基礎 + 新武器白值</div>
+                </div>
+                <div class="formula-step">
+                  <div class="formula-step-label">副詞條轉換（攻擊力%）</div>
+                  <div class="formula-step-eq">副詞條% = 基礎權重 × 1.5</div>
+                </div>
+              </div>
+
+              <div class="formula-step-group">
+                <h4>⚡ 第二步：總增量公式（核心）</h4>
+                <div class="formula-core">
+                  <div class="formula-core-kicker">—— 增量公式 ——</div>
+                  <div class="formula-core-eq">
+                    總增量 =
+                    <span class="term-red">(新白值 - 舊白值)</span> ×
+                    <span class="term-blue">(舊攻擊力 ÷ 舊總白值)</span> +
+                    <span class="term-green">(新總白值)</span> ×
+                    <span class="term-purple">(副詞條% + 新技能%)</span> -
+                    <span class="term-orange">(舊總白值 × 舊技能%)</span>
+                  </div>
+                  <div class="formula-legend">
+                    <span><strong class="term-red">●</strong> 白值提升</span>
+                    <span><strong class="term-blue">●</strong> 聖遺物放大倍率（黑盒）</span>
+                    <span><strong class="term-green">●</strong> 新白值基礎</span>
+                    <span><strong class="term-purple">●</strong> 百分比總和</span>
+                    <span><strong class="term-orange">●</strong> 扣除舊技能</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="formula-terminal">
+                <div class="formula-terminal-top">
+                  <span>📋 最終面板</span>
+                  <span class="formula-terminal-comment">// 只做加法</span>
+                </div>
+                <div class="formula-terminal-eq">新攻擊力 = 舊攻擊力 + 總增量</div>
+                <div class="formula-terminal-note">
+                  ⚠️ 其中「總增量」必須是正數（因為我們只做加法，不扣舊武器副詞條）
+                </div>
+              </div>
+
+              <div class="formula-example">
+                <h4>📝 實戰帶入（狼的末路範例）</h4>
+                <div class="formula-example-code">
+                  舊攻擊力 = 2562.22<br />
+                  舊總白值 = 907，舊武器白值 = 565，新武器白值 = 608<br />
+                  基礎權重 = 0.3315 → 副詞條% = 0.49725 (49.7%)<br />
+                  新技能% = 0.20 (狼末精1)，舊技能% = 0<br /><br />
+                  角色基礎 = 907 - 565 = 342<br />
+                  新總白值 = 342 + 608 = 950<br /><br />
+                  <span class="term-red">白值增量</span> = (608 - 565) × (2562.22 ÷ 907) = 43 × 2.8247 = <strong>121.5</strong><br />
+                  <span class="term-purple">百分比增量</span> = 950 × (0.49725 + 0.20) = 950 × 0.69725 = <strong>662.4</strong><br />
+                  總增量 = 121.5 + 662.4 = <strong>783.9</strong><br />
+                  <strong class="term-orange">計算結果 = 2562.22 + 783.9 = 3346.1</strong>
+                </div>
+
+                <div class="formula-diff">
+                  <div class="formula-diff-grid">
+                    <div style="text-align: right;">
+                      <div class="formula-diff-label">公式計算結果</div>
+                      <div class="formula-diff-calc">3346.1</div>
+                    </div>
+                    <div class="formula-diff-neq" aria-hidden="true">≠</div>
+                    <div style="text-align: left;">
+                      <div class="formula-diff-label">遊戲實際數值</div>
+                      <div class="formula-diff-real">3329</div>
+                    </div>
+                  </div>
+                  <div class="formula-diff-meta">
+                    ⚠️ 偏差：<strong>+17.1</strong> 點攻擊力（誤差約 <strong>0.5%</strong>）
+                  </div>
+                  <div class="formula-diff-sub">
+                    偏差來源：「舊攻擊力 ÷ 舊總白值」黑盒倍率包含羽毛固定值（+311），導致白值提升部分的估算略高於實際。
+                  </div>
+                </div>
+                <p class="formula-intro" style="margin-top: 12px; margin-bottom: 0; font-size: 0.85rem;">
+                  * 實際測試使用 <strong>狼的末路（精煉 1 階）</strong>，舊武器為 565 白值無技能武器。
+                </p>
+              </div>
+            </div>
+            <div class="image-caption">▲ 攻擊力計算公式</div>
+          </div>
+
+          <p>比如，原武器白值是 100，副詞條是攻擊力提升 20%。那最終的計算不是單純的：新攻擊力 = 原攻擊力 - 舊武器白值 + 新武器白值 +（最終白值 × 0.2）。還要再加上聖遺物提供的白值，以及最終白值乘以聖遺物提供的攻擊力提升百分比。</p>
+          <p>問題就卡在這裡了。千星沒有提供獲取角色聖遺物數值的接口。我沒辦法直接讀到「聖遺物提供了多少白值」和「聖遺物提供了多少攻擊力%」。</p>
+          <p>我唯一能做的，是從總攻擊力反推出聖遺物的「總貢獻」——但我沒辦法拆開那兩項。而這兩項對換武器後的最終面板影響是不一樣的。所以，我沒辦法做到準確的面板修改。</p>
+
+          <h2>我決定放棄了</h2>
+          <p>很遺憾，這個項目爛尾了。因為攻擊力的計算需要結合聖遺物的百分比加成，而千星沒有提供讀取聖遺物數據的接口，所以無法精確算出換武器後的最終攻擊力面板。</p>
+          <p>但回頭看，這個失敗其實在開發前期就注定了：我沒有先確認「聖遺物數據能不能讀取」，就開始做 UI 和武器庫了。</p>
+
+          <h2>但我還是學到了很多</h2>
+          <p>雖然項目爛尾了，但這段經歷還是很值得。我學到了 GUI 式開發的思維方式，學會了字典和結構體的多層嵌套與查詢，學會了在工具限制下做性能優化，也學會了判斷一個功能到底可不可行。</p>
+          <p>下次如果再做類似的項目，我會先確認所有數據接口是否可用，先做一個最小可行性的原型，而不是一開始就想著覆蓋所有武器和所有角色。</p>
+
+          <h2>最後</h2>
+          <p>這段和千星編輯器「鬥智鬥勇」的經歷真的很過癮。我也徹底摸清了這套工具的上下限，知道了下一次該怎麼做。</p>
+          <p>期待未來官方能開放更多 API，也許到那時，我會把這個「100% 完美的私人定製傷害模擬器」真正做出來。但在那之前，先讓這個項目好好躺著吧。</p>
+        </article>
+
+        <div class="article-card thanks-card">
+          <h2><i class="fas fa-heart" aria-hidden="true"></i> <span data-i18n="ugc.thanksTitle">致謝</span></h2>
+          <p>感謝這段時間一起討論技術的朋友們，以及千星編輯器官網社群中提供線索的開發者：</p>
+          <div class="thanks-tags">
+            <a href="https://developer.mihoyo.com/" target="_blank" rel="noopener noreferrer" class="thanks-tag">千星編輯器官網</a>
+            <a href="https://www.miyoushe.com/" target="_blank" rel="noopener noreferrer" class="thanks-tag">米游社開發者板塊</a>
+            <span class="thanks-tag">UGC 開發者群</span>
+            <span class="thanks-tag">Bilibili 技術區</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-section">
+        <h4 data-i18n="footer.copyrightTitle">版權</h4>
+        <p data-i18n="footer.copyright">© 2026 oops. 保留一切權利.</p>
+      </div>
+      <div class="footer-section">
+        <h4 data-i18n="footer.navTitle">導航鏈接</h4>
+        <ul class="footer-links">
+          <li><a href="../index.html" data-i18n="footer.navHome">返回首頁</a></li>
+          <li><a href="../games/index.html" data-i18n="footer.navGames">小遊戲實驗室</a></li>
+          <li><a href="../notes/hci/index.html" data-i18n="footer.navHci">HCI 筆記</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4 data-i18n="footer.signalTitle">信號追蹤</h4>
+        <div class="social-links">
+          <a href="mailto:mail@oops.us.kg"><i class="fas fa-envelope" aria-hidden="true"></i> <span data-i18n="footer.email">mail@oops.us.kg</span></a>
+          <a href="https://github.com/s121091" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> <span data-i18n="footer.github">s121091</span></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

@@ -1,46 +1,49 @@
 <!DOCTYPE html>
-<html>
-    <head>
-        <title>Random Animal Slideshow with “No Repeat” Rule</title>
-        <script src="script.js"></script>
-        <link rel="stylesheet" href="style.css">
-    </head>
-    <body>
-        <!-- Main control table -->
-        <table>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Random Animal Slideshow with a No-Repeat rule and direct Wikipedia discovery links." />
+  <title>Random Animal Slideshow | oops</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/images/favicon.svg" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="top-nav">
+    <a href="../../index.html" class="brand">oops | Lab</a>
+    <a href="../index.html" class="back-link">
+      <i class="fas fa-arrow-left" aria-hidden="true"></i> Back to Mini Games Lab
+    </a>
+  </header>
 
-            <!-- First row: action buttons -->
-            <tr>
-                <td>
-                    <input type="button" id="Show" value="Show Random Animal" onclick="Show()">
-                    &emsp;
-                    <input type="button" id="Restart" value="Restart Slideshow" onclick="Restart()">
-                    <br><br>
-                </td>
-                <td>
-                    
-                </td>
-            </tr>
+  <main>
+    <section class="animal-card" aria-label="Random Animal Slideshow">
+      <h1>Random Animal Slideshow</h1>
+      <p class="subtitle">“No Repeat” Shuffled Deck • 6 Animals Per Round</p>
 
-            <!-- Second row: image display area and info button -->
-            <tr>
-                <td>
-                    <div id="Output">
-                        No animal shown yet
-                    </div>
-                </td>
-                <td>
-                    <input type="button" id="animalsInfo" value="Click to see the animal's description" onclick="AnimalsInfo()">
-                </td>
-            </tr>
+      <div class="action-bar">
+        <button type="button" id="showBtn" class="btn-primary">Show Random Animal</button>
+        <button type="button" id="restartBtn" class="btn-outline">Restart Slideshow</button>
+      </div>
 
-            <!-- Third row: animal name and counter display -->
-            <tr>
-                <td>
-                    <p><span id="imageName"></span></p>
-                    <p> Animals shown in this round: <span id="imageCounter">0</span> / 6</p>
-                </td>
-            </tr>
-        </table>    
-    </body>
+      <div class="display-area" aria-live="polite">
+        <div id="output" class="image-frame">
+          <span class="placeholder-text">No animal shown yet</span>
+        </div>
+        <div class="animal-meta">
+          <h2 id="imageName" class="animal-name">Ready to explore</h2>
+          <p class="counter-label">
+            Animals shown in this round: <strong id="imageCounter">0</strong> / 6
+          </p>
+          <a id="wikiLink" class="btn-wiki is-disabled" href="#output" aria-disabled="true">
+            <i class="fab fa-wikipedia-w" aria-hidden="true"></i> Read on Wikipedia
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
 </html>

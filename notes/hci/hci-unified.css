@@ -1,0 +1,314 @@
+/* ==========================================================================
+   oops | Unified HCI Notes Theme (Matches Personal Site Aesthetic & WCAG AA)
+   ========================================================================== */
+
+body[data-hci-legacy] {
+  --bg: #F7F8F9;
+  --bg-dark: #F7F8F9;
+  --bg-page: #F7F8F9;
+  --bg-card: #FFFFFF;
+  --card-bg: #FFFFFF;
+  --bg-section: #FFFFFF;
+  --bg-sidebar: #FFFFFF;
+  --bg-subtle: #F8FAFC;
+  --bg-header: #FFF7F4;
+  --bg-sub: #FFF7F4;
+  --bg-accent-soft: #FFF7F4;
+
+  --border-color: #E5E7EB;
+  --border-light: #E5E7EB;
+  --card-border: #E5E7EB;
+  --border-hover: #D1D5DB;
+
+  --text-main: #2E3038;
+  --text-secondary: #374151;
+  --text-sec: #374151;
+  --text-muted: #595959;
+
+  --primary: #D33807;
+  --primary-vibrant: #F9541C;
+  --primary-soft: #FFF7F4;
+  --accent: #D33807;
+  --accent-blue: #D33807;
+  --accent-indigo: #4F46E5;
+  --accent-purple: #6D28D9;
+  --accent-green: #15803D;
+  --accent-emerald: #15803D;
+  --accent-amber: #A16207;
+  --accent-rose: #B91C1C;
+  --accent-glow: rgba(249, 84, 28, 0.22);
+
+  --emerald: #15803D;
+  --amber: #A16207;
+  --rose: #B91C1C;
+  --purple: #6D28D9;
+  --green: #15803D;
+  --green-soft: #DCFCE7;
+  --red: #B91C1C;
+  --red-soft: #FEE2E2;
+  --amber-soft: #FEF3C7;
+  --purple-soft: #EDE9FE;
+
+  --shadow-sm: 0 4px 10px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 10px 26px rgba(0, 0, 0, 0.07);
+
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang TC', 'Microsoft JhengHei', sans-serif !important;
+  background-color: #F7F8F9 !important;
+  color: #2E3038 !important;
+  padding-top: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+/* Unified Frosted Top Bar */
+.hci-back-nav {
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  height: 60px;
+  padding: 0 5%;
+  background: rgba(247, 248, 249, 0.9);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 0.94rem;
+}
+
+.hci-back-nav a {
+  color: #2E3038 !important;
+  text-decoration: none;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 10px;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.hci-back-nav a:hover {
+  color: #D33807 !important;
+  background: #FFF7F4;
+}
+
+/* Header & Badges */
+body[data-hci-legacy] header {
+  background: linear-gradient(135deg, #FFFFFF 0%, #FFF7F4 100%) !important;
+  border: none !important;
+  border-bottom: 1px solid #E5E7EB !important;
+  color: #2E3038 !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+
+body[data-hci-legacy="dark"] header {
+  border-radius: 20px;
+  border: 1px solid #E5E7EB !important;
+}
+
+body[data-hci-legacy] header h1 {
+  color: #2E3038 !important;
+}
+
+body[data-hci-legacy] header .subtitle,
+body[data-hci-legacy] header p {
+  color: #595959 !important;
+}
+
+body[data-hci-legacy] .badge {
+  background: #FFF7F4 !important;
+  color: #D33807 !important;
+  border: 1px solid rgba(249, 84, 28, 0.35) !important;
+}
+
+body[data-hci-legacy] .badge.hot {
+  background: #FEF3C7 !important;
+  color: #92400E !important;
+  border-color: #FCD34D !important;
+}
+
+body[data-hci-legacy] .badge.ok {
+  background: #DCFCE7 !important;
+  color: #166534 !important;
+  border-color: #86EFAC !important;
+}
+
+/* Sticky Sub-Nav & Tabs */
+body[data-hci-legacy] .nav-bar {
+  background: rgba(255, 255, 255, 0.92) !important;
+  border-bottom: 1px solid #E5E7EB !important;
+  top: 60px !important;
+}
+
+body[data-hci-legacy] .nav-tabs {
+  gap: 8px;
+}
+
+body[data-hci-legacy] .nav-btn,
+body[data-hci-legacy] .tab-btn {
+  background: #FFFFFF !important;
+  color: #595959 !important;
+  border: 1px solid #E5E7EB !important;
+  border-radius: 12px !important;
+  font-weight: 600 !important;
+}
+
+body[data-hci-legacy] .nav-btn:hover,
+body[data-hci-legacy] .tab-btn:hover {
+  color: #D33807 !important;
+  border-color: #F9541C !important;
+  background: #FFF7F4 !important;
+}
+
+body[data-hci-legacy] .nav-btn.active,
+body[data-hci-legacy] .tab-btn.active {
+  background: #F9541C !important;
+  color: #FFFFFF !important;
+  border-color: #F9541C !important;
+  box-shadow: 0 4px 14px rgba(249, 84, 28, 0.25) !important;
+}
+
+/* Unified Cards, Banners & Typography */
+body[data-hci-legacy] .card,
+body[data-hci-legacy] .doc-section,
+body[data-hci-legacy] .sidebar {
+  background: #FFFFFF !important;
+  border: 1px solid #E5E7EB !important;
+  border-radius: 20px !important;
+  box-shadow: var(--shadow-sm) !important;
+  color: #374151 !important;
+}
+
+body[data-hci-legacy] .essence-banner {
+  background: linear-gradient(135deg, #FFFFFF 0%, #FFF7F4 100%) !important;
+  border: 2px solid rgba(249, 84, 28, 0.35) !important;
+  border-radius: 18px !important;
+}
+
+body[data-hci-legacy] .essence-title {
+  color: #D33807 !important;
+}
+
+body[data-hci-legacy] .essence-item {
+  background: #FFFFFF !important;
+  border: 1px solid #E5E7EB !important;
+}
+
+body[data-hci-legacy] .card h2 {
+  color: #D33807 !important;
+}
+
+body[data-hci-legacy] .card h3 {
+  color: #2E3038 !important;
+}
+
+body[data-hci-legacy] ul.clean-list li {
+  color: #374151 !important;
+}
+
+body[data-hci-legacy] ul.clean-list li::before {
+  color: #F9541C !important;
+}
+
+body[data-hci-legacy] .tag {
+  background: #FFF7F4 !important;
+  color: #D33807 !important;
+  border: 1px solid rgba(249, 84, 28, 0.25) !important;
+}
+
+body[data-hci-legacy] .highlight-box,
+body[data-hci-legacy] .info-panel,
+body[data-hci-legacy] .metric-box {
+  background: #F8FAFC !important;
+  border-color: #E5E7EB !important;
+  color: #374151 !important;
+}
+
+/* Interactive Buttons, Quiz Options & Range Sliders */
+body[data-hci-legacy] .action-btn {
+  background: #FFFFFF !important;
+  color: #D33807 !important;
+  border: 1.5px solid #F9541C !important;
+  border-radius: 12px !important;
+  font-weight: 700 !important;
+}
+
+body[data-hci-legacy] .action-btn:hover,
+body[data-hci-legacy] .action-btn.active-btn,
+body[data-hci-legacy] .action-btn.blue-active {
+  background: #D33807 !important;
+  color: #FFFFFF !important;
+  border-color: #D33807 !important;
+}
+
+body[data-hci-legacy] .quiz-opt {
+  background: #F8FAFC !important;
+  color: #2E3038 !important;
+  border: 1px solid #E5E7EB !important;
+}
+
+body[data-hci-legacy] .quiz-opt:hover {
+  border-color: #F9541C !important;
+  background: #FFF7F4 !important;
+}
+
+body[data-hci-legacy] .quiz-opt.correct {
+  background: #DCFCE7 !important;
+  color: #166534 !important;
+  border-color: #22C55E !important;
+}
+
+body[data-hci-legacy] .quiz-opt.wrong {
+  background: #FEE2E2 !important;
+  color: #991B1B !important;
+  border-color: #EF4444 !important;
+}
+
+body[data-hci-legacy] input[type="range"] {
+  accent-color: #F9541C;
+}
+
+/* Tables */
+body[data-hci-legacy] th {
+  background: #FFF7F4 !important;
+  color: #D33807 !important;
+  border-color: #E5E7EB !important;
+}
+
+body[data-hci-legacy] td {
+  border-color: #E5E7EB !important;
+  color: #374151 !important;
+}
+
+/* Dark Showcase Containers for Light-Line SVGs & Dark Interactive Stages */
+body[data-hci-legacy="dark"] .svg-box {
+  background: #F8FAFC !important;
+  border: 1px solid #E5E7EB !important;
+  border-radius: 14px !important;
+  color: #374151 !important;
+}
+
+body[data-hci-legacy="dark"] .svg-box > svg:not([style*="background:#fff"]):not([style*="background:#f8fafc"]):not([style*="background: #fff"]):not([style*="background: #f8fafc"]) {
+  background: #1A1E2C !important;
+  border-radius: 12px;
+  padding: 10px;
+}
+
+body[data-hci-legacy="dark"] .fitts-arena,
+body[data-hci-legacy="dark"] .gestalt-demo {
+  background: #1A1E2C !important;
+  border-color: #334155 !important;
+  color: #F8FAFC !important;
+}
+
+/* Ultimate Notes Sidebar Active Link */
+body[data-hci-legacy] .toc-link.active,
+body[data-hci-legacy] .toc-link:hover {
+  background: #FFF7F4 !important;
+  color: #D33807 !important;
+}
+
+:focus-visible {
+  outline: 3px solid #D33807 !important;
+  outline-offset: 2px;
+}

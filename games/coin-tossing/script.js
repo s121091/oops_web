@@ -1,379 +1,501 @@
-const i18n = {
-    'zh-TW': {
-        langSwitch: 'EN', backHome: '返回主頁', pageTitle: 'Biased Coin Tossing Lab',
-        subtitle: '-- 概率論與折騰的奇妙碰撞 --',
-        alertWarning: '賭博無必勝，折騰有極限。如果發現自己對概率遊戲產生依賴，請及時尋求幫助。',
-        hotline: '香港戒賭中心熱線: +852 2426 6262', visitSite: '訪問戒賭輔導網站 <i class="fas fa-external-link-alt"></i>',
-        paramTitle: '<i class="fas fa-sliders-h"></i> 實驗參數設置',
-        modeRandom: '隨機', modeFixed: '自定義概率', tossNum: '拋擲數量',
-        accumulateHint: '* 每次點擊拋擲將會把數量「累積」到總數據中', nonAccumulateHint: '* 自定義模式不累積，每次均為獨立拋擲',
-        probHeads: '正面概率 (Heads)', probTails: '反面概率 (Tails)', randomHint: '* 隨機模式下強制使用 50% 真實隨機率',
-        btnReset: '<i class="fas fa-undo"></i> 重置', btnTossAcc: '拋擲', btnToss: '拋擲',
-        fallacyTitle: '<i class="fas fa-brain"></i> 認知突破：大數法則與賭徒謬誤',
-        fallacyP1: '下一投出現正面的理論概率：',
-        fallacyP2: '<br><br>不管您之前连续抛出了多少次，下一投出现正面的理论概率永远是50%，因为硬币并没有记忆。<br><br>所以每一次抛掷都是<strong>完全独立的事件</strong>。<br><br>但人们常误以为「越抛不中，下次中奖机率越大」，但透过右侧的常态分布你可以清楚发现，这只是认知的偏差。',
-        boardTitle: '<i class="fas fa-chart-pie"></i> 結果看板',
-        totalTosses: '總計拋擲', currentTosses: '本次拋擲', accHeads: '累積正面', accTails: '累積反面',
-        singleHeads: '本次正面', singleTails: '本次反面', maxStreak: '最長連擊', luckEval: '運氣評估',
-        rawStreamTitle: '<i class="fas fa-terminal"></i> 歷史數據流 (Raw Stream)',
-        waitingData: '等待拋擲數據寫入...', dataTooLarge: '(數據量過大，僅展示最後 1500 筆)',
-        unitToss: '拋', unitTimes: '次', chartTitle: '常態分佈理論值 vs 實際落點', xAxis: '正面出現次數',
-        luckSSR1: '歐氣爆表 (SSR)', luckSR: '手氣極佳 (SR)', luckSSR2: '天選非酋 (SSR)', luckR: '手氣略背 (R)', luckN: '正常水平 (N)',
-        yAxis: '出現概率 (Probability)', tooltipProb: '發生概率約' // ✨ 新增 Y 軸與 Tooltip 翻譯 ✨
+(() => {
+  'use strict';
+
+  const i18n = {
+    zh: {
+      langSwitch: 'EN',
+      skipLink: '跳至主要內容',
+      backHome: '返回小遊戲實驗室',
+      pageTitle: 'Biased Coin Tossing Lab',
+      subtitle: '-- 概率論與折騰的奇妙碰撞 --',
+      alertWarning: '賭博無必勝，折騰有極限。如果發現自己對概率遊戲產生依賴，請及時尋求幫助。',
+      hotline: '香港戒賭中心熱線: +852 2426 6262',
+      visitSite: '訪問戒賭輔導網站',
+      paramTitle: '實驗參數設置',
+      modeRandom: '隨機',
+      modeFixed: '自定義概率',
+      tossNum: '拋擲數量',
+      accumulateHint: '* 每次點擊拋擲將會把數量「累積」到總數據中',
+      nonAccumulateHint: '* 自定義模式不累積，每次均為獨立拋擲',
+      probHeads: '正面概率 (Heads)',
+      probTails: '反面概率 (Tails)',
+      randomHint: '* 隨機模式下強制使用 50% 真實隨機率',
+      btnReset: '重置',
+      btnTossAcc: '拋擲',
+      btnToss: '拋擲',
+      fallacyTitle: '認知突破：大數法則與賭徒謬誤',
+      fallacyP1: '下一投出現正面的理論概率：',
+      fallacyP2: '無論先前連續拋出多少次相同結果，下一次出現正面的理論概率永遠是 50%，因為硬幣並沒有記憶，每一次拋擲都是完全獨立的事件。',
+      boardTitle: '結果看板',
+      totalTosses: '總計拋擲',
+      currentTosses: '本次拋擲',
+      accHeads: '累積正面',
+      accTails: '累積反面',
+      singleHeads: '本次正面',
+      singleTails: '本次反面',
+      maxStreak: '最長連擊',
+      luckEval: '運氣評估',
+      rawStreamTitle: '歷史數據流 (Raw Stream)',
+      waitingData: '等待拋擲數據寫入...',
+      dataTooLarge: '(數據量過大，僅展示最後 1500 筆)',
+      unitToss: '拋',
+      unitTimes: '次',
+      chartTitle: '常態分佈理論值 vs 實際落點',
+      xAxis: '正面出現次數',
+      luckSSR1: '歐氣爆表 (SSR)',
+      luckSR: '手氣極佳 (SR)',
+      luckSSR2: '天選非酋 (SSR)',
+      luckR: '手氣略背 (R)',
+      luckN: '正常水平 (N)',
+      yAxis: '出現概率 (Probability)',
+      tooltipProb: '發生概率約',
+      errInvalid: '拋擲數量不可低於 {min}，且概率須介於 0.0 到 1.0 之間。'
     },
-    'en': {
-        langSwitch: '中文', backHome: 'Back to Home', pageTitle: 'Biased Coin Tossing Lab',
-        subtitle: '-- Where Probability Meets Tinkering --',
-        alertWarning: 'Gambling has no guaranteed win. If you find yourself addicted, please seek help immediately.',
-        hotline: 'HK Gamblers Recovery Hotline: +852 2426 6262', visitSite: 'Visit Recovery Website <i class="fas fa-external-link-alt"></i>',
-        paramTitle: '<i class="fas fa-sliders-h"></i> Parameters',
-        modeRandom: 'Random', modeFixed: 'Custom Prob.', tossNum: 'Number of Tosses',
-        accumulateHint: '* Each toss will be ACCUMULATED to the total data', nonAccumulateHint: '* Custom mode does NOT accumulate. Independent rolls.',
-        probHeads: 'Heads Probability', probTails: 'Tails Probability', randomHint: '* Forced 50% true random probability in Random mode',
-        btnReset: '<i class="fas fa-undo"></i> Reset', btnTossAcc: 'Toss', btnToss: 'Toss Coin',
-        fallacyTitle: '<i class="fas fa-brain"></i> Gambler\'s Fallacy',
-        fallacyP1: 'Theoretical probability for next toss: ',
-        fallacyP2: '<br><br>No matter how many times you have thrown it in a row before, the theoretical probability of the next positive one is always 50%, because the coin has no memory. <br><br>Therefore, each throw is <strong>a completely independent event</strong>. <br><br>However, people often mistakenly think that "the more you miss, the greater the chance of winning the next prize", but through the normal distribution on the right, you can clearly find that this is just a cognitive deviation.',
-        boardTitle: '<i class="fas fa-chart-pie"></i> Dashboard',
-        totalTosses: 'Total Tosses', currentTosses: 'Current Tosses', accHeads: 'Total Heads', accTails: 'Total Tails',
-        singleHeads: 'Current Heads', singleTails: 'Current Tails', maxStreak: 'Max Streak', luckEval: 'Luck Rating',
-        rawStreamTitle: '<i class="fas fa-terminal"></i> Raw Stream',
-        waitingData: 'Waiting for data...', dataTooLarge: '(Data too large, displaying last 1500 records)',
-        unitToss: 'toss', unitTimes: 'x', chartTitle: 'Normal Distribution vs Actual Landing', xAxis: 'Number of Heads',
-        luckSSR1: 'Extremely Lucky (SSR)', luckSR: 'Very Lucky (SR)', luckSSR2: 'Extremely Unlucky (SSR)', luckR: 'Unlucky (R)', luckN: 'Normal (N)',
-        yAxis: 'Probability', tooltipProb: 'Probability ≈' // ✨ Add Y-axis and Tooltip translation ✨
+    en: {
+      langSwitch: '中文',
+      skipLink: 'Skip to main content',
+      backHome: 'Back to Mini Games Lab',
+      pageTitle: 'Biased Coin Tossing Lab',
+      subtitle: '-- Where Probability Meets Tinkering --',
+      alertWarning: 'Gambling has no guaranteed win. If you notice signs of dependency, please seek help.',
+      hotline: 'HK Gamblers Recovery Hotline: +852 2426 6262',
+      visitSite: 'Visit Recovery Website',
+      paramTitle: 'Parameters',
+      modeRandom: 'Random',
+      modeFixed: 'Custom Prob.',
+      tossNum: 'Number of Tosses',
+      accumulateHint: '* Each click accumulates tosses into the total dataset',
+      nonAccumulateHint: '* Custom mode resets each run as an independent experiment',
+      probHeads: 'Heads Probability',
+      probTails: 'Tails Probability',
+      randomHint: '* Forced 50% cryptographic random probability in Random mode',
+      btnReset: 'Reset',
+      btnTossAcc: 'Toss',
+      btnToss: 'Toss Coin',
+      fallacyTitle: "Law of Large Numbers & Gambler's Fallacy",
+      fallacyP1: 'Theoretical probability for next toss:',
+      fallacyP2: 'No matter how many times you saw heads or tails in a row, the next toss is still 50%, because coins have no memory and each toss is independent.',
+      boardTitle: 'Dashboard',
+      totalTosses: 'Total Tosses',
+      currentTosses: 'Current Tosses',
+      accHeads: 'Total Heads',
+      accTails: 'Total Tails',
+      singleHeads: 'Current Heads',
+      singleTails: 'Current Tails',
+      maxStreak: 'Max Streak',
+      luckEval: 'Luck Rating',
+      rawStreamTitle: 'Raw Stream',
+      waitingData: 'Waiting for data...',
+      dataTooLarge: '(Dataset too large; showing the last 1500 records)',
+      unitToss: ' toss',
+      unitTimes: 'x',
+      chartTitle: 'Normal Distribution vs Actual Landing',
+      xAxis: 'Number of Heads',
+      luckSSR1: 'Extremely Lucky (SSR)',
+      luckSR: 'Very Lucky (SR)',
+      luckSSR2: 'Extremely Unlucky (SSR)',
+      luckR: 'Unlucky (R)',
+      luckN: 'Normal (N)',
+      yAxis: 'Probability',
+      tooltipProb: 'Probability ≈',
+      errInvalid: 'Toss count must be at least {min} and probability between 0.0 and 1.0.'
     }
-};
+  };
 
-let currentLang = 'zh-TW';
+  let currentLang = localStorage.getItem('lang') || 'zh';
+  let globalHistory = [];
+  let chartInstance = null;
+  let currentMode = 'random';
 
-function toggleLanguage() {
-    currentLang = currentLang === 'zh-TW' ? 'en' : 'zh-TW';
-    document.querySelector('.lang-switch').innerText = i18n[currentLang].langSwitch;
-    
-    document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.getAttribute('data-i18n');
-        if (i18n[currentLang][key]) {
-            el.innerHTML = i18n[currentLang][key];
-        }
+  const numInput = document.getElementById('input_tosses_num');
+  const rangeInput = document.getElementById('input_tosses_range');
+  const probInput = document.getElementById('input_probability');
+  const probRange = document.getElementById('input_prob_range');
+  const tailsProbInput = document.getElementById('input_tails_probability');
+  const tailsProbRange = document.getElementById('input_tails_prob_range');
+  const formError = document.getElementById('form_error');
+
+  function dict() {
+    return i18n[currentLang] || i18n.zh;
+  }
+
+  function showFormError(msg) {
+    if (!formError) return;
+    if (!msg) {
+      formError.textContent = '';
+      formError.classList.remove('show');
+    } else {
+      formError.textContent = msg;
+      formError.classList.add('show');
+    }
+  }
+
+  function applyStaticTranslations() {
+    const t = dict();
+    document.documentElement.lang = currentLang === 'zh' ? 'zh-Hant' : 'en';
+    const langBtn = document.getElementById('lang-switch');
+    if (langBtn) langBtn.textContent = t.langSwitch;
+
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const key = el.getAttribute('data-i18n');
+      if (t[key] !== undefined) el.textContent = t[key];
     });
+  }
 
-    updateModeLabels();
-    if(globalHistory.length > 0) {
-        updateDashboard(parseFloat(probInput.value)); // Refresh chart and luck text
+  function updateModeLabels() {
+    const t = dict();
+    const accHint = document.getElementById('acc_hint');
+    const btnToss = document.getElementById('btn_toss_text');
+    const lHeads = document.getElementById('label_heads')?.querySelector('span');
+    const lTails = document.getElementById('label_tails')?.querySelector('span');
+    const lTotal = document.getElementById('label_total')?.querySelector('span');
+
+    if (currentMode === 'random') {
+      if (accHint) accHint.textContent = t.accumulateHint;
+      if (btnToss) btnToss.textContent = t.btnTossAcc;
+      if (lHeads) lHeads.textContent = t.accHeads;
+      if (lTails) lTails.textContent = t.accTails;
+      if (lTotal) lTotal.textContent = t.totalTosses;
+    } else {
+      if (accHint) accHint.textContent = t.nonAccumulateHint;
+      if (btnToss) btnToss.textContent = t.btnToss;
+      if (lHeads) lHeads.textContent = t.singleHeads;
+      if (lTails) lTails.textContent = t.singleTails;
+      if (lTotal) lTotal.textContent = t.currentTosses;
     }
-}
+  }
 
-// --- 全局狀態 ---
-let globalHistory = []; 
-let chartInstance = null;
-let currentMode = 'random'; // 預設模式為 'random'
+  function toggleLanguage() {
+    currentLang = currentLang === 'zh' ? 'en' : 'zh';
+    localStorage.setItem('lang', currentLang);
+    applyStaticTranslations();
+    updateModeLabels();
+    if (globalHistory.length > 0) {
+      updateDashboard(parseFloat(probInput.value));
+    }
+  }
 
-const numInput = document.getElementById("input_tosses_num");
-const rangeInput = document.getElementById("input_tosses_range");
-const probInput = document.getElementById("input_probability");
-const probRange = document.getElementById("input_prob_range");
-const tailsProbInput = document.getElementById("input_tails_probability");
-const tailsProbRange = document.getElementById("input_tails_prob_range");
-
-numInput.addEventListener('input', (e) => { rangeInput.value = e.target.value; });
-rangeInput.addEventListener('input', (e) => { numInput.value = e.target.value; });
-
-function syncProb(source) {
+  function syncProb(source) {
     let val = parseFloat(source.value);
     if (isNaN(val)) return;
-    if (val < 0) val = 0; if (val > 1) val = 1;
-    
-    let heads, tails;
+    val = Math.max(0, Math.min(1, val));
+
+    let heads;
+    let tails;
     if (source.id.includes('tails')) {
-        tails = val; heads = 1 - tails;
+      tails = val;
+      heads = 1 - tails;
     } else {
-        heads = val; tails = 1 - heads;
+      heads = val;
+      tails = 1 - heads;
     }
     heads = Math.round(heads * 100) / 100;
     tails = Math.round(tails * 100) / 100;
-    
-    probInput.value = heads; probRange.value = heads;
-    tailsProbInput.value = tails; tailsProbRange.value = tails;
-}
 
-probInput.addEventListener('input', (e) => syncProb(e.target));
-probRange.addEventListener('input', (e) => syncProb(e.target));
-tailsProbInput.addEventListener('input', (e) => syncProb(e.target));
-tailsProbRange.addEventListener('input', (e) => syncProb(e.target));
+    probInput.value = String(heads);
+    probRange.value = String(heads);
+    tailsProbInput.value = String(tails);
+    tailsProbRange.value = String(tails);
+  }
 
-document.addEventListener('DOMContentLoaded', () => {
-    setMode('random');
-});
+  function resetAll() {
+    globalHistory = [];
+    showFormError('');
+    const t = dict();
 
-// --- 動態標籤更新 ---
-function updateModeLabels() {
-    const accHint = document.getElementById("acc_hint");
-    const btnToss = document.getElementById("btn_toss_text");
-    const lHeads = document.getElementById("label_heads");
-    const lTails = document.getElementById("label_tails");
-    const lTotal = document.getElementById("label_total");
+    const lockProb = currentMode === 'random';
+    probInput.disabled = lockProb;
+    probRange.disabled = lockProb;
+    tailsProbInput.disabled = lockProb;
+    tailsProbRange.disabled = lockProb;
 
-    if (currentMode === 'random') {
-        accHint.innerHTML = i18n[currentLang].accumulateHint;
-        btnToss.innerHTML = i18n[currentLang].btnTossAcc;
-        lHeads.innerHTML = `<i class="fas fa-circle highlight-text"></i> <span data-i18n="accHeads">${i18n[currentLang].accHeads}</span>`;
-        lTails.innerHTML = `<i class="fas fa-circle" style="color:#cbd5e1;"></i> <span data-i18n="accTails">${i18n[currentLang].accTails}</span>`;
-        lTotal.innerHTML = `<i class="fas fa-layer-group" style="color: #64748b;"></i> <span data-i18n="totalTosses">${i18n[currentLang].totalTosses}</span>`;
-    } else {
-        accHint.innerHTML = i18n[currentLang].nonAccumulateHint;
-        btnToss.innerHTML = i18n[currentLang].btnToss;
-        lHeads.innerHTML = `<i class="fas fa-circle highlight-text"></i> <span data-i18n="singleHeads">${i18n[currentLang].singleHeads}</span>`;
-        lTails.innerHTML = `<i class="fas fa-circle" style="color:#cbd5e1;"></i> <span data-i18n="singleTails">${i18n[currentLang].singleTails}</span>`;
-        lTotal.innerHTML = `<i class="fas fa-layer-group" style="color: #64748b;"></i> <span data-i18n="currentTosses">${i18n[currentLang].currentTosses}</span>`;
+    document.getElementById('total_tosses_badge').textContent = `0${t.unitToss}`;
+    document.getElementById('res_heads').textContent = `0${t.unitTimes}`;
+    document.getElementById('res_tails').textContent = `0${t.unitTimes}`;
+    document.getElementById('res_streak').textContent = `0${t.unitTimes}`;
+
+    const luckEl = document.getElementById('res_luck');
+    luckEl.textContent = '-';
+    luckEl.style.color = 'var(--secondary-color)';
+
+    const streamBox = document.getElementById('history_stream');
+    streamBox.textContent = '';
+    const wait = document.createElement('span');
+    wait.className = 'waiting-msg';
+    wait.textContent = t.waitingData;
+    streamBox.appendChild(wait);
+
+    if (chartInstance) {
+      chartInstance.destroy();
+      chartInstance = null;
     }
-}
+  }
 
-// --- 模式切換邏輯 ---
-function setMode(mode) {
-    resetAll(); // 切換模式強制清空
+  function setMode(mode) {
     currentMode = mode;
-    document.getElementById("btn_mode_fixed").classList.remove('active');
-    document.getElementById("btn_mode_random").classList.remove('active');
-    document.getElementById(`btn_mode_${mode}`).classList.add('active');
+    resetAll();
 
-    const probHint = document.getElementById("prob_hint");
+    const randBtn = document.getElementById('btn_mode_random');
+    const fixBtn = document.getElementById('btn_mode_fixed');
+    randBtn?.classList.toggle('active', mode === 'random');
+    randBtn?.setAttribute('aria-pressed', String(mode === 'random'));
+    fixBtn?.classList.toggle('active', mode === 'fixed');
+    fixBtn?.setAttribute('aria-pressed', String(mode === 'fixed'));
+
+    const probHint = document.getElementById('prob_hint');
+    const notice = document.getElementById('gamblers_fallacy_notice');
 
     if (mode === 'random') {
-        numInput.min = 1; rangeInput.min = 1;
-        numInput.value = 1; rangeInput.value = 1;
-        probInput.value = 0.5; probRange.value = 0.5;
-        tailsProbInput.value = 0.5; tailsProbRange.value = 0.5;
-        
-        probInput.disabled = true; probRange.disabled = true;
-        tailsProbInput.disabled = true; tailsProbRange.disabled = true;
-        
-        probHint.style.display = 'block';
-        document.getElementById("gamblers_fallacy_notice").style.display = "block";
+      numInput.min = '1';
+      rangeInput.min = '1';
+      numInput.value = '1';
+      rangeInput.value = '1';
+      probInput.value = '0.5';
+      probRange.value = '0.5';
+      tailsProbInput.value = '0.5';
+      tailsProbRange.value = '0.5';
+      probInput.disabled = true;
+      probRange.disabled = true;
+      tailsProbInput.disabled = true;
+      tailsProbRange.disabled = true;
+      if (probHint) probHint.style.display = 'block';
+      if (notice) notice.style.display = 'block';
     } else {
-        // 自定義機率模式，強迫拋擲數量從 2 起步
-        numInput.min = 2; rangeInput.min = 2;
-        if (parseInt(numInput.value) < 2) {
-            numInput.value = 2; rangeInput.value = 2;
-        }
-        probInput.disabled = false; probRange.disabled = false;
-        tailsProbInput.disabled = false; tailsProbRange.disabled = false;
-        
-        probHint.style.display = 'none';
-        document.getElementById("gamblers_fallacy_notice").style.display = "none";
+      numInput.min = '2';
+      rangeInput.min = '2';
+      if (parseInt(numInput.value, 10) < 2) {
+        numInput.value = '2';
+        rangeInput.value = '2';
+      }
+      probInput.disabled = false;
+      probRange.disabled = false;
+      tailsProbInput.disabled = false;
+      tailsProbRange.disabled = false;
+      if (probHint) probHint.style.display = 'none';
+      if (notice) notice.style.display = 'none';
     }
     updateModeLabels();
-}
+  }
 
-function generateResult(prob) {
+  function generateResult(prob) {
     if (currentMode === 'random') {
-        const array = new Uint32Array(1);
-        window.crypto.getRandomValues(array);
-        return (array[0] / 4294967295) < 0.5 ? "H" : "T";
-    } else {
-        return Math.random() < prob ? "H" : "T";
+      const array = new Uint32Array(1);
+      window.crypto.getRandomValues(array);
+      return array[0] / 4294967296 < 0.5 ? 'H' : 'T';
     }
-}
+    return Math.random() < prob ? 'H' : 'T';
+  }
 
-function normalPDF(x, mu, sigma) {
+  function normalPDF(x, mu, sigma) {
     if (sigma === 0) return x === mu ? 1 : 0;
-    return (1 / (sigma * Math.sqrt(2 * Math.PI))) * Math.exp(-0.5 * Math.pow((x - mu) / sigma, 2));
-}
+    return (1 / (sigma * Math.sqrt(2 * Math.PI))) * Math.exp(-0.5 * ((x - mu) / sigma) ** 2);
+  }
 
-// --- 啟動模擬流程 ---
-function startSimulation() {
-    const tossesToAdd = parseInt(numInput.value);
+  function startSimulation() {
+    const tossesToAdd = parseInt(numInput.value, 10);
     const prob = parseFloat(probInput.value);
+    const minToss = parseInt(numInput.min, 10);
 
-    if (isNaN(tossesToAdd) || tossesToAdd < parseInt(numInput.min) || isNaN(prob) || prob < 0 || prob > 1) {
-        alert(`Oops! 拋擲數量不可低於 ${numInput.min}，且概率介於 0.0 到 1.0 之間！`);
-        return;
+    if (isNaN(tossesToAdd) || tossesToAdd < minToss || isNaN(prob) || prob < 0 || prob > 1) {
+      showFormError(dict().errInvalid.replace('{min}', String(minToss)));
+      return;
     }
+    showFormError('');
 
-    // 自定義模式：不累計，每次重新開始
+    // Fixed mode is independent per run and stays editable for subsequent runs
     if (currentMode === 'fixed') {
-        globalHistory = [];
-    }
-
-    if (globalHistory.length === 0) {
-        probInput.disabled = true; probRange.disabled = true;
-        tailsProbInput.disabled = true; tailsProbRange.disabled = true;
+      globalHistory = [];
     }
 
     for (let i = 0; i < tossesToAdd; i++) {
-        globalHistory.push(generateResult(prob));
+      globalHistory.push(generateResult(prob));
     }
 
     updateDashboard(prob);
-}
+  }
 
-function updateDashboard(prob) {
+  function updateDashboard(prob) {
     const totalTosses = globalHistory.length;
     if (totalTosses === 0) return;
+    const t = dict();
 
-    let headsCount = 0; let currentStreak = 0; let maxStreak = 0;
-    let lastResult = ""; let htmlBuffer = "";
+    let headsCount = 0;
+    let currentStreak = 0;
+    let maxStreak = 0;
+    let lastResult = '';
 
-    for (let i = 0; i < totalTosses; i++) {
-        const result = globalHistory[i];
-        if (result === "H") headsCount++;
+    const streamBox = document.getElementById('history_stream');
+    streamBox.textContent = '';
 
-        if (result === lastResult) { currentStreak++; } 
-        else { currentStreak = 1; lastResult = result; }
-        if (currentStreak > maxStreak) { maxStreak = currentStreak; }
-
-        if (totalTosses - i <= 1500) {
-            htmlBuffer += `<span class="tag-${result.toLowerCase()}">${result}</span>`;
-        }
-    }
-
-    const tailsCount = totalTosses - headsCount;
-
-    document.getElementById("total_tosses_badge").innerHTML = `${totalTosses}<span data-i18n="unitToss">${i18n[currentLang].unitToss}</span>`;
-    document.getElementById("res_heads").innerHTML = `${headsCount}<span data-i18n="unitTimes">${i18n[currentLang].unitTimes}</span> (${(headsCount/totalTosses*100).toFixed(1)}%)`;
-    document.getElementById("res_tails").innerHTML = `${tailsCount}<span data-i18n="unitTimes">${i18n[currentLang].unitTimes}</span> (${(tailsCount/totalTosses*100).toFixed(1)}%)`;
-    document.getElementById("res_streak").innerHTML = `${maxStreak}<span data-i18n="unitTimes">${i18n[currentLang].unitTimes}</span>`;
-
-    // Z-Score 運氣評估
-    const expected = totalTosses * (currentMode === 'random' ? 0.5 : prob);
-    const variance = totalTosses * (currentMode === 'random' ? 0.5 : prob) * (1 - (currentMode === 'random' ? 0.5 : prob));
-    const stdDev = Math.sqrt(variance);
-    
-    let luckKey = "luckN"; let luckColor = "var(--secondary-color)";
-    if (stdDev > 0) {
-        const zScore = (headsCount - expected) / stdDev;
-        if (zScore > 2.5) { luckKey = "luckSSR1"; luckColor = "#FF6B35"; }
-        else if (zScore > 1.5) { luckKey = "luckSR"; luckColor = "#facc15"; }
-        else if (zScore < -2.5) { luckKey = "luckSSR2"; luckColor = "#3b82f6"; }
-        else if (zScore < -1.5) { luckKey = "luckR"; luckColor = "#94a3b8"; }
-    }
-    const luckEl = document.getElementById("res_luck");
-    luckEl.innerHTML = `<span data-i18n="${luckKey}">${i18n[currentLang][luckKey]}</span>`;
-    luckEl.style.color = luckColor;
-
-    const streamBox = document.getElementById("history_stream");
     if (totalTosses > 1500) {
-        streamBox.innerHTML = `<div style="width: 100%; color: #888; font-size: 0.85rem; padding-bottom: 8px;" data-i18n="dataTooLarge">${i18n[currentLang].dataTooLarge}</div>` + htmlBuffer;
-    } else {
-        streamBox.innerHTML = htmlBuffer;
+      const warn = document.createElement('div');
+      warn.style.width = '100%';
+      warn.style.color = '#CBD5E1';
+      warn.style.fontSize = '0.85rem';
+      warn.style.paddingBottom = '8px';
+      warn.textContent = t.dataTooLarge;
+      streamBox.appendChild(warn);
     }
+
+    const frag = document.createDocumentFragment();
+    for (let i = 0; i < totalTosses; i++) {
+      const result = globalHistory[i];
+      if (result === 'H') headsCount++;
+
+      if (result === lastResult) currentStreak++;
+      else {
+        currentStreak = 1;
+        lastResult = result;
+      }
+      if (currentStreak > maxStreak) maxStreak = currentStreak;
+
+      if (totalTosses - i <= 1500) {
+        const tag = document.createElement('span');
+        tag.className = `tag-${result.toLowerCase()}`;
+        tag.textContent = result;
+        frag.appendChild(tag);
+      }
+    }
+    streamBox.appendChild(frag);
     streamBox.scrollTop = streamBox.scrollHeight;
 
-    updateDistributionChart(totalTosses, prob, headsCount, expected, stdDev);
-}
+    const tailsCount = totalTosses - headsCount;
+    document.getElementById('total_tosses_badge').textContent = `${totalTosses}${t.unitToss}`;
+    document.getElementById('res_heads').textContent = `${headsCount}${t.unitTimes} (${((headsCount / totalTosses) * 100).toFixed(1)}%)`;
+    document.getElementById('res_tails').textContent = `${tailsCount}${t.unitTimes} (${((tailsCount / totalTosses) * 100).toFixed(1)}%)`;
+    document.getElementById('res_streak').textContent = `${maxStreak}${t.unitTimes}`;
 
-// --- 核心：繪製常態分佈理論值 vs 實際落點 (移除歷史軌跡) ---
-function updateDistributionChart(N, p, actualHeads, mu, sigma) {
+    const pUsed = currentMode === 'random' ? 0.5 : prob;
+    const expected = totalTosses * pUsed;
+    const stdDev = Math.sqrt(totalTosses * pUsed * (1 - pUsed));
+
+    let luckKey = 'luckN';
+    let luckColor = 'var(--secondary-color)';
+    if (stdDev > 0) {
+      const zScore = (headsCount - expected) / stdDev;
+      if (zScore > 2.5) { luckKey = 'luckSSR1'; luckColor = '#D33807'; }
+      else if (zScore > 1.5) { luckKey = 'luckSR'; luckColor = '#A16207'; }
+      else if (zScore < -2.5) { luckKey = 'luckSSR2'; luckColor = '#1D4ED8'; }
+      else if (zScore < -1.5) { luckKey = 'luckR'; luckColor = '#475569'; }
+    }
+    const luckEl = document.getElementById('res_luck');
+    luckEl.textContent = t[luckKey];
+    luckEl.style.color = luckColor;
+
+    updateDistributionChart(totalTosses, headsCount, expected, stdDev);
+  }
+
+  function updateDistributionChart(N, actualHeads, mu, sigma) {
+    if (typeof Chart === 'undefined') return;
     const ctx = document.getElementById('distributionChart').getContext('2d');
-    
-    // X軸動態縮放：顯示期望值周圍 4 個標準差
+    const t = dict();
+
     let minX = Math.max(0, Math.floor(mu - 4 * sigma));
     let maxX = Math.min(N, Math.ceil(mu + 4 * sigma));
-    
-    if (N <= 20) { minX = 0; maxX = N; } 
-    
+    if (N <= 20) {
+      minX = 0;
+      maxX = N;
+    }
+
     const labels = [];
     const dataNormal = [];
-    let actualY = normalPDF(actualHeads, mu, sigma);
+    const actualY = normalPDF(actualHeads, mu, sigma);
 
     for (let x = minX; x <= maxX; x++) {
-        labels.push(x);
-        dataNormal.push(normalPDF(x, mu, sigma));
+      labels.push(x);
+      dataNormal.push(normalPDF(x, mu, sigma));
     }
 
-    const chartTitle = i18n[currentLang].chartTitle;
-    const xAxisLabel = i18n[currentLang].xAxis;
-    const currentLabel = currentLang === 'zh-TW' ? '最新落點 (Actual)' : 'Current (Actual)';
-    const expectedLabel = currentLang === 'zh-TW' ? '理論分佈曲線 (Expected)' : 'Expected Curve';
-    const yAxisLabel = i18n[currentLang].yAxis;
-    const tooltipProbText = i18n[currentLang].tooltipProb;
+    const currentLabel = currentLang === 'zh' ? '最新落點 (Actual)' : 'Current (Actual)';
+    const expectedLabel = currentLang === 'zh' ? '理論分佈曲線 (Expected)' : 'Expected Curve';
 
     if (!chartInstance) {
-        chartInstance = new Chart(ctx, {
-            type: 'line',
-            data: {
-                labels: labels,
-                datasets: [
-                    {
-                        label: currentLabel,
-                        data: labels.map(x => (x === actualHeads ? actualY : null)),
-                        borderColor: '#FF6B35', backgroundColor: '#FF6B35',
-                        pointRadius: 8, pointBorderColor: '#fff', pointBorderWidth: 2, pointHoverRadius: 10,
-                        type: 'scatter', order: 1
-                    },
-                    {
-                        label: expectedLabel,
-                        data: dataNormal,
-                        borderColor: '#cbd5e1', backgroundColor: 'rgba(203, 213, 225, 0.2)',
-                        borderWidth: 2, fill: true, pointRadius: 0, tension: 0.4, order: 2
-                    }
-                ]
+      chartInstance = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels,
+          datasets: [
+            {
+              label: currentLabel,
+              data: labels.map((x) => (x === actualHeads ? actualY : null)),
+              borderColor: '#F9541C',
+              backgroundColor: '#F9541C',
+              pointRadius: 8,
+              pointBorderColor: '#fff',
+              pointBorderWidth: 2,
+              pointHoverRadius: 10,
+              type: 'scatter',
+              order: 1
             },
-            options: {
-                responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false },
-                animation: false, // ✨ 關閉動畫，讓落點每次直接浮現在目標位置，不再從底部拉上來 ✨
-                plugins: { 
-                    legend: { 
-                        position: 'top',
-                        onClick: function(e, legendItem, legend) {
-                            if (legendItem.datasetIndex === 1) return; // 鎖定理論曲線不給點擊隱藏
-                            Chart.defaults.plugins.legend.onClick.call(this, e, legendItem, legend);
-                        }
-                    },
-                    title: { display: true, text: chartTitle, font: { size: 14 } },
-                    tooltip: { // ✨ 添加通俗易懂的懸停解釋 ✨
-                        callbacks: {
-                            label: function(context) {
-                                return `${context.dataset.label}: ${tooltipProbText} ${(context.parsed.y * 100).toFixed(2)}%`;
-                            }
-                        }
-                    }
-                },
-                scales: {
-                    x: { title: { display: true, text: xAxisLabel }, grid: { display: false } },
-                    y: { display: true, title: { display: true, text: yAxisLabel }, beginAtZero: true } // ✨ 開啟 Y 軸並加上標題 ✨
-                }
+            {
+              label: expectedLabel,
+              data: dataNormal,
+              borderColor: '#94A3B8',
+              backgroundColor: 'rgba(148, 163, 184, 0.22)',
+              borderWidth: 2,
+              fill: true,
+              pointRadius: 0,
+              tension: 0.4,
+              order: 2
             }
-        });
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          animation: false,
+          plugins: {
+            legend: {
+              position: 'top',
+              onClick(e, legendItem, legend) {
+                if (legendItem.datasetIndex === 1) return;
+                Chart.defaults.plugins.legend.onClick.call(this, e, legendItem, legend);
+              }
+            },
+            title: { display: true, text: t.chartTitle, font: { size: 14 } },
+            tooltip: {
+              callbacks: {
+                label: (context) => `${context.dataset.label}: ${t.tooltipProb} ${(context.parsed.y * 100).toFixed(2)}%`
+              }
+            }
+          },
+          scales: {
+            x: { title: { display: true, text: t.xAxis }, grid: { display: false } },
+            y: { display: true, title: { display: true, text: t.yAxis }, beginAtZero: true }
+          }
+        }
+      });
     } else {
-        chartInstance.options.plugins.title.text = chartTitle;
-        chartInstance.options.scales.x.title.text = xAxisLabel;
-        chartInstance.options.scales.y.title.text = yAxisLabel;
-        chartInstance.data.datasets[0].label = currentLabel;
-        chartInstance.data.datasets[1].label = expectedLabel;
-
-        // 更新 Tooltip 的語言
-        chartInstance.options.plugins.tooltip.callbacks.label = function(context) {
-            return `${context.dataset.label}: ${tooltipProbText} ${(context.parsed.y * 100).toFixed(2)}%`;
-        };
-
-        chartInstance.data.labels = labels;
-        chartInstance.data.datasets[0].data = labels.map(x => (x === actualHeads ? actualY : null));
-        chartInstance.data.datasets[1].data = dataNormal;
-        chartInstance.update();
+      chartInstance.options.plugins.title.text = t.chartTitle;
+      chartInstance.options.scales.x.title.text = t.xAxis;
+      chartInstance.options.scales.y.title.text = t.yAxis;
+      chartInstance.data.datasets[0].label = currentLabel;
+      chartInstance.data.datasets[1].label = expectedLabel;
+      chartInstance.options.plugins.tooltip.callbacks.label = (context) =>
+        `${context.dataset.label}: ${t.tooltipProb} ${(context.parsed.y * 100).toFixed(2)}%`;
+      chartInstance.data.labels = labels;
+      chartInstance.data.datasets[0].data = labels.map((x) => (x === actualHeads ? actualY : null));
+      chartInstance.data.datasets[1].data = dataNormal;
+      chartInstance.update();
     }
-}
+  }
 
-function resetAll() {
-    globalHistory = []; 
-    
-    if (currentMode === 'fixed') {
-        probInput.disabled = false; probRange.disabled = false;
-        tailsProbInput.disabled = false; tailsProbRange.disabled = false;
-    }
-    
-    document.getElementById("total_tosses_badge").innerHTML = `0<span data-i18n="unitToss">${i18n[currentLang].unitToss}</span>`;
-    document.getElementById("res_heads").innerHTML = `0<span data-i18n="unitTimes">${i18n[currentLang].unitTimes}</span>`;
-    document.getElementById("res_tails").innerHTML = `0<span data-i18n="unitTimes">${i18n[currentLang].unitTimes}</span>`;
-    document.getElementById("res_streak").innerHTML = `0<span data-i18n="unitTimes">${i18n[currentLang].unitTimes}</span>`;
-    
-    const luckEl = document.getElementById("res_luck");
-    luckEl.innerHTML = "-"; luckEl.style.color = "var(--secondary-color)";
-    
-    document.getElementById("history_stream").innerHTML = `<span style="color: #666; font-size: 0.95rem;" data-i18n="waitingData">${i18n[currentLang].waitingData}</span>`;
-    
-    if (chartInstance) {
-        chartInstance.destroy();
-        chartInstance = null;
-    }
-}
+  document.addEventListener('DOMContentLoaded', () => {
+    numInput.addEventListener('input', (e) => { rangeInput.value = e.target.value; });
+    rangeInput.addEventListener('input', (e) => { numInput.value = e.target.value; });
+    probInput.addEventListener('input', (e) => syncProb(e.target));
+    probRange.addEventListener('input', (e) => syncProb(e.target));
+    tailsProbInput.addEventListener('input', (e) => syncProb(e.target));
+    tailsProbRange.addEventListener('input', (e) => syncProb(e.target));
+
+    document.getElementById('lang-switch')?.addEventListener('click', toggleLanguage);
+    document.getElementById('btn_mode_random')?.addEventListener('click', () => setMode('random'));
+    document.getElementById('btn_mode_fixed')?.addEventListener('click', () => setMode('fixed'));
+    document.getElementById('btn_reset')?.addEventListener('click', resetAll);
+    document.getElementById('btn_toss')?.addEventListener('click', startSimulation);
+
+    applyStaticTranslations();
+    setMode('random');
+  });
+})();

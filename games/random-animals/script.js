@@ -1,163 +1,116 @@
-// Global variables to track the slideshow state
-var counter = 0;                // Tracks the number of animals shown in the current round
-var array_selecter = [];        // Stores the indices of animals already shown to prevent repetition
-var randomNumber = 0;           // Temporarily stores the generated random decimal
-var selecter = 0;               // Stores the rounded random integer (0-5)
-var currentAnimalUrl = "";      // Stores the Wikipedia URL of the currently displayed animal
+(() => {
+  'use strict';
 
-// Main function triggered when the "Show Random Animal" button is clicked
-// Selects and displays a random animal without repetition in a round of 6.
-function Show() {
+  const ANIMALS = [
+    {
+      name: 'Giant Panda',
+      img: 'images/giant-panda.jpg',
+      alt: 'Giant Panda eating bamboo',
+      url: 'https://en.wikipedia.org/wiki/Giant_panda'
+    },
+    {
+      name: 'Procyon Lotor (Raccoon)',
+      img: 'images/procyon-lotor.jpg',
+      alt: 'Raccoon (Procyon lotor) looking forward',
+      url: 'https://en.wikipedia.org/wiki/Raccoon'
+    },
+    {
+      name: 'Arctic Fox',
+      img: 'images/arctic-fox.jpg',
+      alt: 'White Arctic Fox in snowy habitat',
+      url: 'https://en.wikipedia.org/wiki/Arctic_fox'
+    },
+    {
+      name: 'Quokka',
+      img: 'images/quokka.jpg',
+      alt: 'Smiling Quokka marsupial',
+      url: 'https://en.wikipedia.org/wiki/Quokka'
+    },
+    {
+      name: 'Sea Otter',
+      img: 'images/sea-otter.jpg',
+      alt: 'Sea Otter floating in water',
+      url: 'https://en.wikipedia.org/wiki/Sea_otter'
+    },
+    {
+      name: 'Adélie Penguin',
+      img: 'images/adelie-penguin.jpg',
+      alt: 'Adélie Penguin standing on ice',
+      url: 'https://en.wikipedia.org/wiki/Ad%C3%A9lie_penguin'
+    }
+  ];
 
-    // Checks if the completed animals shown are less than 6.
-    // If true, proceeds to select and show a new animal.
-    // If false, resets the tracking arrays and counters.
-    if (counter < 6) {
+  let deck = [];
+  let shownCount = 0;
 
-        randomNumber = Math.random() * 6;       // Generate a random integer between 0 and 5
-        selecter = Math.floor(randomNumber);    // Rounds down the 'randomNumber' to the nearest integer
+  function shuffleDeck() {
+    const indices = ANIMALS.map((_, i) => i);
+    for (let i = indices.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [indices[i], indices[j]] = [indices[j], indices[i]];
+    }
+    deck = indices;
+    shownCount = 0;
+  }
 
-        // Declares a local variable 'isDuplicate' to track if the selected animal has already been shown.
-        var isDuplicate = false;
+  document.addEventListener('DOMContentLoaded', () => {
+    const output = document.getElementById('output');
+    const nameEl = document.getElementById('imageName');
+    const counterEl = document.getElementById('imageCounter');
+    const wikiLink = document.getElementById('wikiLink');
+    const showBtn = document.getElementById('showBtn');
+    const restartBtn = document.getElementById('restartBtn');
 
-        // Loops through the 'array_selecter' array to check for duplicate animal indices.
-        for (var i = 0; i < array_selecter.length; i++) {
+    shuffleDeck();
 
-            // Checks if the current array element matches the selected integer.
-            // If true, marks 'isDuplicate' as true and breaks the loop.
-            if (array_selecter[i] == selecter) {
-                isDuplicate = true;
-                break;
-            }
-        }
+    function showNextAnimal() {
+      if (deck.length === 0) shuffleDeck();
+      const idx = deck.pop();
+      const animal = ANIMALS[idx];
+      shownCount++;
 
-        // Checks if the selected animal is not a duplicate.
-        // If true, displays the animal and updates the state.
-        // If false, recursively calls the Show() function to draw a new integer.
-        if (isDuplicate == false) {
-            
-            // Evaluates the 'selecter' value and calls the corresponding function to display the image and name.
-            switch (selecter) {
-                case 0:
-                    print_image0();
-                    break;
-                case 1:
-                    print_image1();
-                    break;
-                case 2:
-                    print_image2();
-                    break;
-                case 3:
-                    print_image3();
-                    break;
-                case 4:
-                    print_image4();
-                    break;
-                case 5:
-                    print_image5();
-                    break;
-            }
+      output.textContent = '';
+      const img = document.createElement('img');
+      img.src = animal.img;
+      img.alt = animal.alt;
+      output.appendChild(img);
 
-            counter++;                          // Increments the 'counter' variable by 1.
-            array_selecter.push(selecter);      // Appends the 'selecter' parameter to the 'array_selecter' array.
+      nameEl.textContent = animal.name;
+      counterEl.textContent = String(shownCount);
 
-        } else { 
-            Show();     // If the animal was already shown, call Show() again to draw a new one
-        }
-
-    } else {
-        // Clears the 'array_selecter' array and resets the 'counter' to 0.
-        array_selecter = [];
-        counter = 0;
-        
-        // Calls the Show() function to immediately show the first animal of the new round.
-        Show();
+      wikiLink.href = animal.url;
+      wikiLink.target = '_blank';
+      wikiLink.rel = 'noopener noreferrer';
+      wikiLink.classList.remove('is-disabled');
+      wikiLink.removeAttribute('aria-disabled');
     }
 
-    // Calls the print_counter() function to update the displayed number of animals shown.
-    print_counter();
-}
+    function restartSlideshow() {
+      shuffleDeck();
+      output.textContent = '';
+      const span = document.createElement('span');
+      span.className = 'placeholder-text';
+      span.textContent = 'No animal shown yet';
+      output.appendChild(span);
 
+      nameEl.textContent = 'Ready to explore';
+      counterEl.textContent = '0';
 
-// Functions to display specific animal images, names, and Wikipedia URL
-// Updates the HTML elements to display the Giant Panda image and name.
-// Assigns the corresponding Wikipedia URL to the 'currentAnimalUrl' instance variable.
-function print_image0() {
-    document.getElementById("Output").innerHTML = "<img src='GiantPanda.png'>";
-    document.getElementById("imageName").innerHTML = "Giant Panda";
-    currentAnimalUrl = "https://en.wikipedia.org/wiki/Giant_panda";
-}
-
-function print_image1() {
-    document.getElementById("Output").innerHTML = "<img src='Procyonlotor.png'>";
-    document.getElementById("imageName").innerHTML = "Procyon Lotor";
-    currentAnimalUrl = "https://en.wikipedia.org/wiki/Raccoon";
-}
-
-function print_image2() {
-    document.getElementById("Output").innerHTML = "<img src='Arcticfox.png'>";
-    document.getElementById("imageName").innerHTML = "Arctic Fox";
-    currentAnimalUrl = "https://en.wikipedia.org/wiki/Arctic_fox";
-}
-
-function print_image3() {
-    document.getElementById("Output").innerHTML = "<img src='Quokka.png'>";
-    document.getElementById("imageName").innerHTML = "Quokka";
-    currentAnimalUrl = "https://en.wikipedia.org/wiki/Quokka";
-}
-
-function print_image4() {
-    document.getElementById("Output").innerHTML = "<img src='SeaOtter.png'>";
-    document.getElementById("imageName").innerHTML = "Sea Otter";
-    currentAnimalUrl = "https://en.wikipedia.org/wiki/Sea_otter";
-}
-
-function print_image5() {
-    document.getElementById("Output").innerHTML = "<img src='AdeliePenguin.png'>";
-    document.getElementById("imageName").innerHTML = "Adelie Penguin";
-    currentAnimalUrl = "https://en.wikipedia.org/wiki/Ad%C3%A9lie_penguin";
-}
-
-// Resets the slideshow to its initial empty state
-function Restart(){
-    // Assigns default strings and values to the HTML elements.
-    document.getElementById("Output").innerHTML = "No animal shown yet";
-    document.getElementById("imageName").innerHTML = "";
-    document.getElementById("imageCounter").innerHTML = 0;
-    
-    // Clears the tracking array, counter, and URL.
-    array_selecter = [];
-    counter = 0;
-    currentAnimalUrl = "";
-}
-
-// Gets the current value of the counter field and updates the HTML element.
-function print_counter() {
-    document.getElementById("imageCounter").innerHTML = counter;
-}
-
-// Checks if a valid animal URL exists and opens it in a new tab.
-function AnimalsInfo() {
-
-    // Checks if the 'currentAnimalUrl' field is not an empty string.
-    if (currentAnimalUrl !== "") {
-        openLink(currentAnimalUrl);     // If true, calls the openLink() method.
-    } else {
-        // If false, displays a prompt message requiring the user to show an animal first.
-        document.getElementById("imageName").innerHTML = "Please show an animal first!";
+      wikiLink.href = '#output';
+      wikiLink.removeAttribute('target');
+      wikiLink.removeAttribute('rel');
+      wikiLink.classList.add('is-disabled');
+      wikiLink.setAttribute('aria-disabled', 'true');
     }
-}
 
-/**
- * Creates a HyperLink to open the URL in a new tab
- * @param url The target URL to be opened.
- */
-function openLink(url) {
-    var newHyperLink = document.createElement("a");
-    newHyperLink.href = url;
-    newHyperLink.target = "_blank";
-    newHyperLink.style.display = "none";
-    document.body.appendChild(newHyperLink);
-    newHyperLink.click();
-    document.body.removeChild(newHyperLink);
-}
+    wikiLink.addEventListener('click', (e) => {
+      if (wikiLink.classList.contains('is-disabled')) {
+        e.preventDefault();
+        nameEl.textContent = 'Please show an animal first!';
+      }
+    });
+
+    showBtn.addEventListener('click', showNextAnimal);
+    restartBtn.addEventListener('click', restartSlideshow);
+  });
+})();
